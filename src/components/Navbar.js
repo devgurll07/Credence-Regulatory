@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { services } from "../data/services";
 import { menuTabs, groupsFor } from "../data/catalog";
+import AuthButtons from "./AuthButtons";
 
 const tabs = [
   ...menuTabs.map((t) => ({ label: t.label, groups: groupsFor(t.key) })),
@@ -106,10 +107,7 @@ export default function Navbar() {
           </ul>
 
           <div className="hidden items-center gap-3 xl:flex">
-            <Link href="/login" className="text-sm font-medium hover:text-gold">Login</Link>
-            <Link href="/signup" className="rounded border border-navy px-3 py-2 text-sm font-medium hover:bg-navy hover:text-white">
-              Sign up
-            </Link>
+           <AuthButtons />
             <Link href="/contact" className="rounded bg-gold px-4 py-2 text-sm font-semibold text-white hover:opacity-90">
               Talk to an Expert
             </Link>
@@ -142,10 +140,9 @@ export default function Navbar() {
                 </div>
               </details>
             ))}
-            <div className="flex gap-3 pt-4">
-              <Link href="/login" onClick={close} className="rounded border border-navy px-4 py-2">Login</Link>
-              <Link href="/signup" onClick={close} className="rounded border border-navy px-4 py-2">Sign up</Link>
-            </div>
+           <div className="pt-4">
+  <AuthButtons variant="mobile" onNavigate={close} />
+</div>
             <Link href="/contact" onClick={close} className="mt-4 block rounded bg-gold px-5 py-3 text-center font-semibold text-white">
               Talk to an Expert
             </Link>

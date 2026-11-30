@@ -32,7 +32,7 @@ export default function ResetPassword() {
     setLoading(false);
     if (error) return setError("Could not update the password. Please request a new reset link.");
     setDone(true);
-    setTimeout(() => router.replace("/account"), 1500);
+    setTimeout(() => router.replace("/"), 1500);
   }
 
   const input = "w-full rounded border border-gray-300 px-4 py-3 focus:border-gold focus:outline-none";

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { supabaseBrowser } from "../../lib/supabaseClient";
 import BlogAdmin from "../../components/BlogAdmin";
+import UsersTab from "../../components/admin/UsersTab";
 
 const STATUSES = ["New", "In progress", "Closed"];
 const badge = {
@@ -345,7 +346,14 @@ export default function AdminDashboard() {
     );
   }
 
-  const tabs = [["overview", "Overview"], ["enquiries", "Enquiries"], ["blog", "Blog"], ["reviews", "Reviews"]];
+  const tabs = [
+    ["overview", "Overview"],
+    ["enquiries", "Enquiries"],
+    ["users", "Users"],
+    ["blog", "Blog"],
+    ["reviews", "Reviews"],
+  ];
+
   return (
     <main className="min-h-screen bg-cream">
       <header className="bg-navy text-white">
@@ -361,12 +369,12 @@ export default function AdminDashboard() {
       </header>
 
       <div className="mx-auto max-w-7xl px-6 py-8">
-        <div className="mb-8 flex gap-2 border-b border-black/10">
+        <div className="mb-8 flex gap-2 overflow-x-auto border-b border-black/10">
           {tabs.map(([key, label]) => (
             <button
               key={key}
               onClick={() => setTab(key)}
-              className={`-mb-px border-b-2 px-5 py-3 font-semibold ${tab === key ? "border-gold text-ink" : "border-transparent text-gray-500"}`}
+              className={`-mb-px whitespace-nowrap border-b-2 px-5 py-3 font-semibold ${tab === key ? "border-gold text-ink" : "border-transparent text-gray-500"}`}
             >
               {label}
             </button>
@@ -375,8 +383,9 @@ export default function AdminDashboard() {
 
         {tab === "overview" && <Overview authFetch={authFetch} onDenied={onDenied} />}
         {tab === "enquiries" && <Enquiries authFetch={authFetch} onDenied={onDenied} />}
-        {tab === "reviews" && <Reviews authFetch={authFetch} onDenied={onDenied} />}
+        {tab === "users" && <UsersTab authFetch={authFetch} onDenied={onDenied} />}
         {tab === "blog" && <BlogAdmin authFetch={authFetch} onDenied={onDenied} />}
+        {tab === "reviews" && <Reviews authFetch={authFetch} onDenied={onDenied} />}
       </div>
     </main>
   );
