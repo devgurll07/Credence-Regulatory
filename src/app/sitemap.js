@@ -1,7 +1,7 @@
 import { allServices } from "../data/allServices";
 import { countryPages } from "../data/countryPages";
 import { countryContent } from "../data/countries";
-import { supabase } from "../lib/supabase";
+import { getPosts } from "../lib/blog";
 
 const base = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 
@@ -26,11 +26,7 @@ export default async function sitemap() {
     ])
     .map((p) => ({ url: `${base}${p}`, lastModified: new Date() }));
 
-  let posts = [];
-  try {
-    const { data } = await supabase.from("blog_posts").select("slug, updated_at").eq("published", true);
-    posts = (data || []).map((p) => ({ url: `${base}/blog/${p.slug}`, lastModified: new Date(p.updated_at) }));
-  } catch {}
+  const posts = (await getPosts()).map((p) => ({ url: `${base}/blog/${p.slug}`, lastModified: new Date(p.updated_at || p.published_at) }));
 
   return [...pages, ...svc, ...countries, ...posts];
 }

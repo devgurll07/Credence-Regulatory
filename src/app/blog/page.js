@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Search } from "lucide-react";
-import { supabase } from "../../lib/supabase";
+import { getPosts } from "../../lib/blog";
 import "../../components/home.css";
 import "../../components/service.css";
 
@@ -9,8 +9,6 @@ export const metadata = {
   title: "Blog | Credence Regulatory",
   description: "Guides and updates on company registration, trademarks, compliance, trade and more.",
 };
-
-const fields = "slug, title, excerpt, category, cover_url, published_at, featured";
 
 const day = (d) => new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
 
@@ -44,24 +42,13 @@ export default async function BlogPage({ searchParams }) {
   const search = String(q || "").replace(/[%_,()]/g, "").slice(0, 60);
   const filtering = Boolean(category || search);
 
-  let query = supabase
-    .from("blog_posts")
-    .select(fields)
-    .eq("published", true)
-    .order("published_at", { ascending: false })
-    .limit(60);
-  if (category) query = query.eq("category", category);
-  if (search) query = query.ilike("title", `%${search}%`);
-
-  const [{ data }, { data: cats }] = await Promise.all([
-    query,
-    supabase.from("blog_posts").select("category").eq("published", true),
-  ]);
-
-  const posts = data || [];
+  const all = await getPosts();
+  const posts = all.filter(
+    (p) => (!category || p.category === category) && (!search || `${p.title} ${p.excerpt || ""}`.toLowerCase().includes(search.toLowerCase()))
+  );
   const featured = filtering ? [] : posts.filter((p) => p.featured);
   const rest = filtering ? posts : posts.filter((p) => !p.featured);
-  const categories = [...new Set((cats || []).map((c) => c.category).filter(Boolean))];
+  const categories = [...new Set(all.map((p) => p.category).filter(Boolean))];
 
   return (
     <main className="cr-home cr-theme">

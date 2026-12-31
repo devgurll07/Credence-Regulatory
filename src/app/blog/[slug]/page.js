@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
-import { supabase } from "../../../lib/supabase";
+import { getPost, getPosts } from "../../../lib/blog";
 import BlogContent from "../../../components/BlogContent";
 import EnquiryForm from "../../../components/EnquiryForm";
 import { allServices } from "../../../data/allServices";
@@ -32,11 +32,6 @@ function Row({ href, title, text }) {
   );
 }
 
-async function getPost(slug) {
-  const { data } = await supabase.from("blog_posts").select("*").eq("slug", slug).eq("published", true).single();
-  return data;
-}
-
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const post = await getPost(slug);
@@ -44,7 +39,7 @@ export async function generateMetadata({ params }) {
   return {
     title: `${post.title} | Credence Regulatory`,
     description: post.excerpt || undefined,
-    openGraph: { title: post.title, description: post.excerpt || undefined, type: "article", ...(post.cover_url ? { images: [post.cover_url] } : {}) },
+    openGraph: { title: post.title, description: post.excerpt || undefined, type: "article", ...(post.cover_url ? { images: [new URL(post.cover_url, site).href] } : {}) },
   };
 }
 
@@ -53,18 +48,9 @@ export default async function BlogPost({ params }) {
   const post = await getPost(slug);
   if (!post) notFound();
 
-  let related = [];
-  if (post.category) {
-    const { data } = await supabase
-      .from("blog_posts")
-      .select("slug, title, excerpt")
-      .eq("published", true)
-      .eq("category", post.category)
-      .neq("slug", slug)
-      .order("published_at", { ascending: false })
-      .limit(3);
-    related = data || [];
-  }
+  // Same category first, then the newest of the others
+  const others = (await getPosts()).filter((p) => p.slug !== post.slug);
+  const related = [...others.filter((p) => p.category === post.category), ...others.filter((p) => p.category !== post.category)].slice(0, 4);
 
   const url = `${site}/blog/${post.slug}`;
   const words = post.content.split(/\s+/).length;
@@ -78,7 +64,7 @@ export default async function BlogPost({ params }) {
     author: { "@type": "Organization", name: post.author || "Credence Regulatory" },
     publisher: { "@type": "Organization", name: "Credence Regulatory" },
     mainEntityOfPage: url,
-    ...(post.cover_url ? { image: post.cover_url } : {}),
+    ...(post.cover_url ? { image: new URL(post.cover_url, site).href } : {}),
   };
   const enc = encodeURIComponent;
   const share = "cr-nav-btn cr-nav-line";
