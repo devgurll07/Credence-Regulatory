@@ -336,7 +336,8 @@ export async function createGlobe({ canvas, small, getLayout, getProgress, onRea
     scroll += (getProgress() - scroll) * k;
     look.lerp(aim, 1 - Math.exp(-dt * 2.5));
 
-    const p = ease(Math.min(Math.max(scroll, 0), 1));
+    // On desktop the globe reaches the centre at 60% of the scroll, then turns slowly behind the message.
+    const p = ease(Math.min(Math.max(box.pinned ? scroll / 0.6 : scroll, 0), 1));
     // Pinned (desktop): the globe glides to the centre and grows. Otherwise it only grows a little.
     const x = box.pinned ? mix(box.x, box.w * 0.5, p) : box.x;
     const y = box.pinned ? mix(box.y, box.h * 0.6, p) : box.y;

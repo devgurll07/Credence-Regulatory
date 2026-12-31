@@ -3,9 +3,11 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowRight, ChevronDown, Globe, Mail, Phone } from "lucide-react";
 import { services } from "../data/services";
 import { menuTabs, groupsFor } from "../data/catalog";
 import AuthButtons from "./AuthButtons";
+import "./navbar.css";
 
 const tabs = [
   ...menuTabs.map((t) => ({ label: t.label, groups: groupsFor(t.key) })),
@@ -34,42 +36,42 @@ const tabs = [
   },
 ];
 
-const topLink =
-  "flex items-center gap-1 py-5 text-sm font-medium transition hover:text-gold";
-
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
 
   return (
     <>
-      <div className="hidden bg-navy text-xs text-gray-300 md:block">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-2">
-          <p>🌍 Global Business Compliance Partner</p>
+      <div className="cr-nav-top hidden text-xs font-medium md:block">
+        <div className="mx-auto flex h-8 max-w-[84rem] items-center justify-between px-6">
+          <p className="flex items-center gap-1.5">
+            <Globe className="h-3.5 w-3.5" aria-hidden="true" /> Global Business Compliance Partner
+          </p>
           <div className="flex gap-6">
-            <a href="tel:+917042032325" className="hover:text-white">📞 +91 7042032325 📞 +91 9211706854</a>
-            <a href="mailto:sails.credenceregulatory@gmail.com" className="hover:text-white">
-              ✉ sales.credenceregulatory@gmail.com
+            <a href="tel:+917042032325"><Phone className="h-3.5 w-3.5" aria-hidden="true" /> +91 7042032325</a>
+            <a href="tel:+919211706854"><Phone className="h-3.5 w-3.5" aria-hidden="true" /> +91 9211706854</a>
+            <a href="mailto:sails.credenceregulatory@gmail.com">
+              <Mail className="h-3.5 w-3.5" aria-hidden="true" /> sales.credenceregulatory@gmail.com
             </a>
           </div>
         </div>
       </div>
 
-      <header className="sticky top-0 z-40 bg-white text-ink shadow-sm">
-        <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6">
-          <Link href="/" onClick={close} className="py-3">
-           <Image src="/logo.png" alt="Credence Regulatory" width={180} height={48} priority className="h-auto w-36 sm:w-44" />
+      <header className="cr-nav sticky top-0 z-40">
+        <nav className="cr-nav-row mx-auto flex max-w-[84rem] items-center justify-between gap-4 px-4 sm:px-6">
+          <Link href="/" onClick={close} className="shrink-0">
+            <Image src="/logo-nav.png" alt="Credence Regulatory" width={592} height={180} sizes="180px" priority className="h-auto w-[150px] lg:w-[168px]" />
           </Link>
 
           {/* Desktop mega menu */}
-          <ul className="hidden items-center gap-6 xl:flex">
+          <ul className="hidden items-center gap-4 xl:flex 2xl:gap-6">
             {tabs.map((tab) => (
-              <li key={tab.label} className="group">
-                <button className={topLink} aria-haspopup="true">
-                  {tab.label} <span className="text-[10px]">▾</span>
+              <li key={tab.label} className="cr-nav-item group">
+                <button className="cr-nav-link" aria-haspopup="true">
+                  {tab.label} <ChevronDown aria-hidden="true" />
                 </button>
 
-                <div className="invisible absolute left-0 right-0 top-full border-t border-gold/30 bg-white opacity-0 shadow-xl transition-all duration-200 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+                <div className="invisible absolute left-0 right-0 top-full border-t border-[#b98d4c]/30 bg-white opacity-0 shadow-xl transition-all duration-200 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
                   <div className="mx-auto max-w-7xl px-6 py-8">
                     <div
                       className="grid gap-8"
@@ -77,7 +79,7 @@ export default function Navbar() {
                     >
                       {tab.groups.map((g) => (
                         <div key={g.title}>
-                          <p className="border-b border-gold/30 pb-2 text-xs font-bold uppercase tracking-widest text-gold">
+                          <p className="cr-nav-title border-b pb-2 text-xs font-bold uppercase tracking-widest">
                             {g.title}
                           </p>
                           <ul
@@ -87,7 +89,7 @@ export default function Navbar() {
                           >
                             {g.items.map((it) => (
                               <li key={it.href}>
-                                <Link href={it.href} className="block rounded py-1.5 text-[15px] text-gray-700 hover:text-gold">
+                                <Link href={it.href} className="cr-nav-sub block rounded py-1.5 text-[15px] text-gray-700">
                                   {it.title}
                                 </Link>
                               </li>
@@ -96,9 +98,9 @@ export default function Navbar() {
                         </div>
                       ))}
                     </div>
-                    <div className="mt-6 flex items-center justify-between rounded-lg bg-cream px-5 py-3 text-sm">
+                    <div className="mt-6 flex items-center justify-between rounded-lg bg-[#fbf5e9] px-5 py-3 text-sm">
                       <span className="text-gray-600">Not sure which service you need?</span>
-                      <Link href="/contact" className="font-semibold text-gold">Talk to an expert →</Link>
+                      <Link href="/contact" className="font-semibold text-[#8a6424] hover:underline">Talk to an expert →</Link>
                     </div>
                   </div>
                 </div>
@@ -107,9 +109,9 @@ export default function Navbar() {
           </ul>
 
           <div className="hidden items-center gap-3 xl:flex">
-           <AuthButtons />
-            <Link href="/contact" className="rounded bg-gold px-4 py-2 text-sm font-semibold text-white hover:opacity-90">
-              Talk to an Expert
+            <AuthButtons />
+            <Link href="/contact" className="cr-nav-btn cr-nav-solid">
+              Talk to an Expert <ArrowRight aria-hidden="true" />
             </Link>
           </div>
 
@@ -120,14 +122,14 @@ export default function Navbar() {
 
         {/* Mobile menu */}
         {open && (
-          <div className="max-h-[80vh] overflow-y-auto border-t px-6 pb-6 pt-2 xl:hidden">
+          <div className="relative max-h-[80vh] overflow-y-auto border-t bg-white px-6 pb-6 pt-2 xl:hidden">
             {tabs.map((tab) => (
               <details key={tab.label} className="border-b py-3">
                 <summary className="cursor-pointer font-semibold">{tab.label}</summary>
                 <div className="mt-3 space-y-4 pl-2">
                   {tab.groups.map((g) => (
                     <div key={g.title}>
-                      <p className="text-xs font-bold uppercase tracking-widest text-gold">{g.title}</p>
+                      <p className="text-xs font-bold uppercase tracking-widest text-[#8a6424]">{g.title}</p>
                       <ul className="mt-2 space-y-2">
                         {g.items.map((it) => (
                           <li key={it.href}>
@@ -140,10 +142,10 @@ export default function Navbar() {
                 </div>
               </details>
             ))}
-           <div className="pt-4">
-  <AuthButtons variant="mobile" onNavigate={close} />
-</div>
-            <Link href="/contact" onClick={close} className="mt-4 block rounded bg-gold px-5 py-3 text-center font-semibold text-white">
+            <div className="pt-4">
+              <AuthButtons variant="mobile" onNavigate={close} />
+            </div>
+            <Link href="/contact" onClick={close} className="cr-nav-btn cr-nav-solid mt-4 w-full">
               Talk to an Expert
             </Link>
           </div>

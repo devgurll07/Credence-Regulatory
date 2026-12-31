@@ -99,6 +99,19 @@ function Words({ text, start = 0, className = "" }) {
   ));
 }
 
+const companies = [
+  {
+    name: "Deenis Law Chamber",
+    about: "Legal services and documentation",
+    href: "https://www.deenislawchamber.com/",
+  },
+  {
+    name: "JDN Corporate Tech India LLP",
+    about: "Licences, certifications and web services",
+    href: "https://www.jdntechindia.com/",
+  },
+];
+
 const Arrow = () => (
   <span className="cr-hero-arrow" aria-hidden="true">
     <Icon><path d="M5 12h14M13 6l6 6-6 6" /></Icon>
@@ -197,6 +210,41 @@ export default function Hero() {
               </Link>
             ))}
           </nav>
+        </div>
+
+        {/* Shown over the globe once it has moved to the centre. On phones it is a normal block under the hero. */}
+        <div className="cr-hero-end">
+          <h2 className="cr-hero-step text-balance font-[family-name:var(--font-playfair)] text-[2.1rem] font-medium leading-[1.12] tracking-[-0.01em] text-white sm:text-5xl lg:text-[clamp(2.4rem,min(4.4vw,7.4svh),4.25rem)]">
+            Global compliance, <span className="text-[#e3c48d]">simplified.</span>
+            <br />
+            Business, <span className="text-[#e3c48d]">without borders.</span>
+          </h2>
+          <p className="cr-hero-step mx-auto mt-4 max-w-[38rem] text-base leading-relaxed text-[#dbe2f1] sm:text-lg">
+            Company setup, trademarks, licences, attestation and international trade, all through one team.
+          </p>
+
+          <div className="cr-hero-step mt-8 lg:mt-[clamp(1.5rem,5svh,3rem)]">
+            <p className="text-sm font-medium text-[#e3c48d]">Our sister companies</p>
+            <svg className="cr-hero-link" viewBox="0 0 720 56" fill="none" aria-hidden="true">
+              <path d="M150 50C270 2 450 2 570 50" pathLength="1" />
+              <circle cx="150" cy="50" r="4" />
+              <circle cx="570" cy="50" r="4" />
+            </svg>
+            <ul className="cr-hero-companies">
+              {companies.map((c) => (
+                <li key={c.href}>
+                  <a href={c.href} target="_blank" rel="noopener noreferrer">
+                    <span className="cr-hero-company">{c.name}</span>
+                    <span className="mt-1.5 block text-sm text-[#c9d2e6]">{c.about}</span>
+                    <span className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-[#e3c48d]">
+                      Visit website
+                      <Icon className="cr-hero-out h-4 w-4"><path d="M7 17 17 7M9 7h8v8" /></Icon>
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
     </section>

@@ -40,12 +40,23 @@ export default function HeroGlobe() {
         x += el.offsetLeft;
         y += el.offsetTop;
       }
-      return { w: stage.offsetWidth, h: stage.offsetHeight, x, y, r: slot.offsetWidth * SPHERE, pinned: pinned() };
+      return { w: stage.offsetWidth, h: canvas.offsetHeight, x, y, r: slot.offsetWidth * SPHERE, pinned: pinned() };
     }
 
     const onScroll = () => {
-      if (pinned()) hero.style.setProperty("--scroll", getProgress().toFixed(4));
+      const p = getProgress();
+      if (pinned()) hero.style.setProperty("--scroll", p.toFixed(4));
       else hero.style.removeProperty("--scroll");
+      if (pinned() && p > 0.5) hero.setAttribute("data-scene", "end");
+      else hero.removeAttribute("data-scene");
+    };
+    // Tab key: scroll to the part of the hero that holds the focused link.
+    const onFocus = (e) => {
+      if (!pinned() || !e.target.matches(":focus-visible")) return;
+      const wantsEnd = Boolean(e.target.closest(".cr-hero-end"));
+      if (wantsEnd === getProgress() > 0.5) return;
+      const top = hero.getBoundingClientRect().top + window.scrollY - (parseFloat(getComputedStyle(stage).top) || 0);
+      window.scrollTo({ top: wantsEnd ? top + (hero.offsetHeight - stage.offsetHeight) * 0.85 : 0 });
     };
     const play = () => {
       if (!globe) return;
@@ -98,6 +109,8 @@ export default function HeroGlobe() {
     seen.observe(stage);
     sized.observe(stage);
     sized.observe(slot);
+    sized.observe(canvas);
+    hero.addEventListener("focusin", onFocus);
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("pointermove", onPointer, { passive: true });
     document.addEventListener("visibilitychange", play);
@@ -109,6 +122,7 @@ export default function HeroGlobe() {
       seen.disconnect();
       sized.disconnect();
       window.removeEventListener("load", queue);
+      hero.removeEventListener("focusin", onFocus);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("pointermove", onPointer);
       document.removeEventListener("visibilitychange", play);
