@@ -10,7 +10,7 @@ const sections = [
   { title: "Reviews and Feedback", text: "Reviews submitted through this website are checked before publishing. We may decline or remove reviews that are abusive, false or unrelated to our services." },
   { title: "Intellectual Property", text: "The content, design and logo of this website belong to Credence Regulatory and may not be copied or reused without permission." },
   { title: "Limitation of Liability", text: "To the extent permitted by law, Credence Regulatory is not liable for losses arising from the use of this website or from reliance on its general information." },
-  { title: "Contact", text: "For questions about these terms, contact us at sails.credenceregulatory@gmail.com or +91 7042032325." },
+  { title: "Contact", text: "For questions about these terms, contact us at sales.credenceregulatory@gmail.com or +91 7042032325." },
 ];
 
 export default function Page() {

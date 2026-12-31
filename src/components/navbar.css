@@ -3,7 +3,7 @@
 :root { --cr-nav-h: 4.25rem; } /* the hero reads this height too */
 @media (min-width: 1024px) { :root { --cr-nav-h: 4.75rem; } }
 
-.cr-nav-top, .cr-nav {
+.cr-nav-top, .cr-nav, .cr-theme {
   --gold-1: #f4e3c1;
   --gold-2: #e3c48d;
   --gold-3: #cda464;

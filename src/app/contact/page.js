@@ -23,7 +23,7 @@ export default function ContactPage() {
             <li>📞 <a href="tel:+917042032325" className="hover:text-gold">+91 7042032325</a></li>
              <li>📞 <a href="tel:+919211706854" className="hover:text-gold">+91 9211706854</a></li>
             <li>💬 <a href="https://wa.me/918800672422" className="hover:text-gold">+91 8800672422 (WhatsApp)</a></li>
-            <li>✉️ <a href="mailto:sails.credenceregulatory@gmail.com" className="hover:text-gold">sails.credenceregulatory@gmail.com</a></li>
+            <li>✉️ <a href="mailto:sales.credenceregulatory@gmail.com" className="hover:text-gold">sales.credenceregulatory@gmail.com</a></li>
           </ul>
         </div>
 

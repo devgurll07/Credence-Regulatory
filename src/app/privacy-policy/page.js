@@ -8,7 +8,7 @@ const sections = [
   { title: "Who We Share It With", text: "We share information only with service providers who help us run the website and our services, such as hosting and database providers, and with authorities where required by law or needed to complete a service you requested." },
   { title: "Cookies and Analytics", text: "Our website may use cookies or similar technologies to understand how visitors use the site and to improve it." },
   { title: "Data Retention and Security", text: "We keep your information for as long as needed to provide our services and meet legal obligations. We take reasonable steps to protect it, but no online system can be guaranteed to be fully secure." },
-  { title: "Your Choices", text: "You may ask us to access, correct or delete the information you have shared with us by contacting us at sails.credenceregulatory@gmail.com." },
+  { title: "Your Choices", text: "You may ask us to access, correct or delete the information you have shared with us by contacting us at sales.credenceregulatory@gmail.com." },
   { title: "Changes to This Policy", text: "We may update this policy from time to time. The latest version will always be available on this page." },
 ];
 

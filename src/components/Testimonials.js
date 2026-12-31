@@ -1,7 +1,6 @@
 import { supabase } from "../lib/supabase";
 import { testimonials } from "../data/testimonials";
 import ReviewsSlider from "./ReviewsSlider";
-import AnimatedBg from "./AnimatedBg";
 
 async function getApproved() {
   try {
@@ -29,9 +28,8 @@ export default async function Testimonials() {
   if (reviews.length === 0) return null;
 
   return (
-    <section className="relative overflow-hidden bg-cream">
-      <AnimatedBg variant="light" />
-      <div className="relative z-10 mx-auto max-w-7xl px-4 py-12 sm:px-6 md:py-20">
+    <section className="cr-dark">
+      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 md:py-24">
         <ReviewsSlider reviews={reviews} />
       </div>
     </section>

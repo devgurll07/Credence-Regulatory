@@ -1,0 +1,131 @@
+/* Navy and gold theme for the home page sections, footer and floating buttons.
+   Classes start with "cr-". Other pages are not affected. */
+
+/* The shared colour names get navy and gold values inside the home page only */
+.cr-home {
+  --color-ink: #0b1430;
+  --color-navy: #0b1a3e;
+  --color-navy-light: #16336f;
+  --color-gold: #8a6424;
+  --color-cream: #f3f5fa;
+  color: #3b4562;
+}
+.cr-home .dots-light { background-image: radial-gradient(rgba(11, 26, 62, 0.07) 1px, transparent 1px); }
+.cr-home .dots-light + div { display: none; }
+
+.cr-title {
+  font-family: var(--font-playfair);
+  font-size: clamp(1.9rem, 3.6vw, 3rem);
+  font-weight: 500;
+  line-height: 1.14;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  color: #0b1430;
+}
+/* The shared FAQ heading, matched to the other headings on this page */
+.cr-home h2.font-bold { font-size: clamp(1.9rem, 3.6vw, 3rem); font-weight: 500; line-height: 1.14; letter-spacing: -0.01em; }
+.cr-title + p { text-wrap: balance; }
+.cr-dark {
+  background:
+    radial-gradient(50rem 30rem at 85% 0%, rgba(30, 58, 128, 0.5), transparent 70%),
+    linear-gradient(180deg, #071029, #050b1e);
+  color: #c9d2e6;
+}
+.cr-dark .cr-title { color: #fff; }
+.cr-dark .cr-title span { color: var(--gold-2); }
+
+/* The navbar button effect also runs when the whole card around the button is hovered */
+.cr-card .cr-nav-btn { min-height: 2.6rem; }
+@media (hover: hover) {
+  .cr-card:hover .cr-nav-btn::before { transform: translate(-50%, -62%); }
+  .cr-card:hover .cr-nav-solid { color: #1b1405; box-shadow: 0 10px 26px -10px rgba(205, 164, 100, 0.9); }
+  .cr-card:hover .cr-nav-solid svg { color: #1b1405; transform: translateX(4px); }
+}
+/* Gold button for dark backgrounds, filled with white on hover */
+.cr-btn-gold { background: var(--gold-bar); color: #1b1405; }
+.cr-btn-gold::before { background: #fff; }
+.cr-btn-gold svg { width: 1rem; height: 1rem; transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+.cr-btn-big { min-height: 3.25rem; padding: 0 1.75rem; font-size: 1rem; }
+.cr-line-light { color: #fff; box-shadow: inset 0 0 0 1px rgba(227, 196, 141, 0.6); }
+.cr-line-light::before { background: var(--gold-bar); }
+@media (hover: hover) {
+  .cr-btn-gold:hover svg { transform: translateX(4px); }
+  .cr-line-light:hover { color: #1b1405; }
+}
+.cr-theme :focus-visible { outline: 2px solid #b98d4c; outline-offset: 3px; }
+
+/* ---------- Numbers ---------- */
+.cr-numbers { border-radius: 1.25rem; overflow: hidden; box-shadow: 0 30px 60px -35px rgba(5, 11, 30, 0.8); }
+.cr-number { font-family: var(--font-playfair); font-variant-numeric: lining-nums; line-height: 1; color: #fff; }
+
+/* ---------- Service cards with images ---------- */
+.cr-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 1.1rem;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(11, 26, 62, 0.09), 0 18px 40px -30px rgba(11, 20, 48, 0.55);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s ease;
+}
+.cr-card-img { position: relative; overflow: hidden; background: #071029; }
+.cr-card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
+.cr-card-name { padding: 0.85rem 1.5rem; font-size: 1.15rem; font-weight: 600; color: #fff; background: #0b1430; }
+/* A gold route is drawn under the image, like the navbar links */
+.cr-card-img::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: linear-gradient(90deg, #b98d4c, #f4e3c1, #b98d4c);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.cr-card:focus-visible .cr-card-img::after { transform: none; }
+@media (hover: hover) {
+  .cr-card:hover { transform: translateY(-6px); box-shadow: 0 0 0 1px rgba(185, 141, 76, 0.6), 0 30px 50px -30px rgba(11, 20, 48, 0.7); }
+  .cr-card:hover .cr-card-img img { transform: scale(1.06); }
+  .cr-card:hover .cr-card-img::after { transform: none; }
+}
+
+/* ---------- Ticker ---------- */
+.cr-ticker { background: linear-gradient(100deg, #f4e3c1 0%, #e3c48d 45%, #cda464 100%); color: #1b1405; }
+
+/* ---------- Steps joined by a route ---------- */
+.cr-steps li { position: relative; padding-bottom: 1.75rem; }
+.cr-steps li:last-child { padding-bottom: 0; }
+.cr-steps li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 1.375rem;
+  top: 2.75rem;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(180deg, #b98d4c, rgba(185, 141, 76, 0.25));
+}
+.cr-step-no {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: #0b1430;
+  color: #e3c48d;
+  font-family: var(--font-playfair);
+  font-size: 1.15rem;
+  font-variant-numeric: lining-nums;
+  box-shadow: 0 0 0 4px #fff, 0 0 0 5px #cda464;
+}
+
+/* ---------- Closing call to action ---------- */
+.cr-cta { position: relative; isolation: isolate; overflow: hidden; background: #050b1e; color: #c9d2e6; }
+.cr-cta img { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
+.cr-cta::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(5, 11, 30, 0.45), rgba(5, 11, 30, 0.72)); }
+.cr-cta .cr-title { color: #fff; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cr-card, .cr-card *, .cr-card *::before, .cr-card *::after { transition: none !important; }
+}

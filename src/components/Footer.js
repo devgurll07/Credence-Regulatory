@@ -2,15 +2,15 @@ import Image from "next/image";
 import Link from "next/link";
 import { services } from "../data/services";
 
-const link = "hover:text-white hover:underline";
+const link = "transition-colors hover:text-[#e3c48d] hover:underline underline-offset-4";
 
 export default function Footer() {
   return (
-   <footer className="bg-gradient-to-br from-navy to-navy-light text-white/85">
+   <footer className="border-t border-[#e3c48d]/40 bg-[#050b1e] text-[#c9d2e6]">
       <div className="mx-auto grid max-w-7xl gap-8 px-4 py-12 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:gap-10 lg:py-14">
         <div>
-          <div className="inline-block rounded bg-white px-3 py-2">
-            <Image src="/logo.png" alt="Credence Regulatory" width={160} height={42} className="h-auto w-32" />
+          <div className="inline-block rounded-lg bg-white px-3.5 py-2.5">
+            <Image src="/logo-nav.png" alt="Credence Regulatory" width={592} height={180} sizes="160px" className="h-auto w-36" />
           </div>
           <p className="mt-4 text-sm">
             Global business setup, compliance, trademark and professional services for international businesses.
@@ -19,7 +19,7 @@ export default function Footer() {
         </div>
 
         <div>
-          <h4 className="mb-4 font-semibold text-white">Services</h4>
+          <h4 className="mb-4 font-semibold text-[#e3c48d]">Services</h4>
           <ul className="space-y-2 text-sm">
             {services.map((s) => (
               <li key={s.slug}>
@@ -30,7 +30,7 @@ export default function Footer() {
         </div>
 
         <div>
-          <h4 className="mb-4 font-semibold text-white">Company</h4>
+          <h4 className="mb-4 font-semibold text-[#e3c48d]">Company</h4>
           <ul className="space-y-2 text-sm">
             <li><Link href="/blog" className={link}>Blog</Link></li>
             <li><Link href="/about" className={link}>About</Link></li>
@@ -42,7 +42,7 @@ export default function Footer() {
         </div>
 
         <div>
-          <h4 className="mb-4 font-semibold text-white">Contact Us</h4>
+          <h4 className="mb-4 font-semibold text-[#e3c48d]">Contact Us</h4>
           <ul className="space-y-2 text-sm">
             <li>Phone: <a href="tel:+917042032325" className={link}>+91 7042032325</a></li>
             <li>Phone: <a href="tel:+919211706854" className={link}>+91 9211706854</a></li>

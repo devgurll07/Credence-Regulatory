@@ -50,7 +50,7 @@ export default function Navbar() {
           <div className="flex gap-6">
             <a href="tel:+917042032325"><Phone className="h-3.5 w-3.5" aria-hidden="true" /> +91 7042032325</a>
             <a href="tel:+919211706854"><Phone className="h-3.5 w-3.5" aria-hidden="true" /> +91 9211706854</a>
-            <a href="mailto:sails.credenceregulatory@gmail.com">
+            <a href="mailto:sales.credenceregulatory@gmail.com">
               <Mail className="h-3.5 w-3.5" aria-hidden="true" /> sales.credenceregulatory@gmail.com
             </a>
           </div>

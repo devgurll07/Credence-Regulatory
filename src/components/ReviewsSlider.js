@@ -7,22 +7,22 @@ import Stars from "./Stars";
 function Card({ r }) {
   const initial = (r.name || "?").trim().charAt(0).toUpperCase();
   return (
-    <figure className="flex h-full flex-col rounded-2xl border border-gold/15 bg-white p-5 shadow-sm">
+    <figure className="flex h-full flex-col rounded-2xl bg-white p-6 text-[#3b4562] ring-1 ring-[#e3c48d]/30 transition duration-300 hover:ring-2 hover:ring-[#e3c48d]">
       <Stars rating={r.rating || 5} className="text-lg" />
-      <blockquote className="mt-3 flex-1 break-words text-sm leading-relaxed text-[#2a2850]">
+      <blockquote className="mt-3 flex-1 break-words leading-relaxed">
         &ldquo;{r.quote}&rdquo;
       </blockquote>
       <figcaption className="mt-4 flex items-center gap-3">
         {r.photo ? (
           <Image src={r.photo} alt={r.name} width={44} height={44} className="h-11 w-11 shrink-0 rounded-full object-cover" />
         ) : (
-          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gold/15 font-semibold text-gold">
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#0b1430] font-semibold text-[#e3c48d]">
             {initial}
           </span>
         )}
         <span className="min-w-0">
           <span className="block truncate font-semibold text-ink">{r.name}</span>
-          {r.country && <span className="block text-xs text-gray-500">{r.country}</span>}
+          {r.country && <span className="block text-sm">{r.country}</span>}
         </span>
       </figcaption>
     </figure>
@@ -56,21 +56,20 @@ export default function ReviewsSlider({ reviews }) {
   }, [paused, showAll, reviews.length]);
 
   const arrow =
-    "flex h-10 w-10 items-center justify-center rounded-full border border-gold/40 bg-white text-lg text-ink shadow-sm transition hover:bg-gold hover:text-white";
+    "cr-nav-btn cr-line-light h-11 w-11 !px-0 text-lg";
 
   return (
     <div>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-sm font-semibold uppercase tracking-widest text-gold">Client Reviews</p>
-          <h2 className="mt-2 font-[family-name:var(--font-playfair)] text-2xl font-bold text-ink sm:text-3xl md:text-4xl">
+          <h2 className="cr-title">
             What Our Clients Say
           </h2>
           {average && (
             <div className="mt-3 flex flex-wrap items-center gap-2 sm:gap-3">
               <Stars rating={Math.round(average * 2) / 2} className="text-xl sm:text-2xl" />
-              <span className="text-xl font-bold text-ink sm:text-2xl">{average.toFixed(1)} / 5</span>
-              <span className="text-sm text-gray-500">
+              <span className="text-xl font-semibold text-white sm:text-2xl">{average.toFixed(1)} / 5</span>
+              <span className="text-sm">
                 based on total review{rated.length > 1 ? "s" : ""}
               </span>
             </div>
@@ -113,7 +112,7 @@ export default function ReviewsSlider({ reviews }) {
         <div className="mt-6 text-center sm:mt-8">
           <button
             onClick={() => setShowAll(!showAll)}
-            className="rounded-full bg-gold px-8 py-3 font-semibold text-white shadow transition hover:opacity-90"
+            className="cr-nav-btn cr-btn-gold cr-btn-big"
           >
             {showAll ? "Show Less" : "View All Reviews"}
           </button>

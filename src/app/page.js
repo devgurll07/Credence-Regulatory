@@ -1,4 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import Reveal from "../components/Reveal";
 import VideoBox from "../components/VideoBox";
 import ServicesGrid from "../components/ServicesGrid";
@@ -9,8 +11,7 @@ import ReviewForm from "../components/ReviewForm";
 import Hero from "../components/Hero";
 import { generalFaqs } from "../data/faqs";
 import ClientLogos from "../components/ClientLogos";
-import CertificateGallery from "../components/CertificateGallery";
-import { certificates } from "../data/certificates";
+import "../components/home.css";
 
 
 export const revalidate = 300;
@@ -33,49 +34,41 @@ const steps = [
 
 export default function Home() {
   return (
-    <main>
+    <main className="cr-home cr-theme">
       <Hero />
       <Stats />
       <ClientLogos />
       <Testimonials />
 
       {/* TICKER */}
-      <section className="overflow-hidden bg-gradient-to-r from-navy to-navy-light py-4 text-sm text-white/90">
+      <section className="cr-ticker overflow-hidden py-4 text-sm font-semibold">
         <div className="animate-marquee flex w-max gap-12 whitespace-nowrap">
           {[...ticker, ...ticker].map((t, i) => (
-            <span key={i}>◆ {t}</span>
+            <span key={i} aria-hidden={i >= ticker.length || undefined}>◆&nbsp; {t}</span>
           ))}
         </div>
       </section>
 
       {/* SERVICES */}
-      <div className="bg-white">
+      <div className="bg-cream">
         <ServicesGrid />
       </div>
 
       {/* HOW WE WORK */}
-      <section className="bg-cream">
-        <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 py-12 sm:px-6 md:grid-cols-2 md:gap-12 md:py-20">
+      <section className="bg-white">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 sm:px-6 md:py-24 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
           <Reveal>
-            <VideoBox
-              title="How We Work"
-              src="/videos/How_We_Work.mp4"
-            />
+            <VideoBox title="How We Work" src="/videos/How_We_Work.mp4" poster="/images/home/how-we-work.webp" />
           </Reveal>
           <Reveal>
-            <p className="text-sm font-semibold uppercase tracking-widest text-gold">How We Work</p>
-            <h2 className="mt-2 font-[family-name:var(--font-playfair)] text-2xl font-bold text-ink sm:text-3xl">
-              A Simple, Transparent Process
-            </h2>
-            <ol className="mt-6 space-y-5 md:mt-8">
+            <h2 className="cr-title">A Simple, Transparent Process</h2>
+            <ol className="cr-steps mt-8">
               {steps.map((st, i) => (
-                <li key={st.title} className="flex gap-4">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gold font-bold text-white">
-                    {i + 1}
-                  </span>
-                  <div>
-                    <p className="font-semibold text-ink">{st.title}</p>
-                    <p className="text-sm text-[#2a2850]">{st.text}</p>
+                <li key={st.title} className="flex gap-5">
+                  <span className="cr-step-no">{i + 1}</span>
+                  <div className="pt-1.5">
+                    <p className="text-lg font-semibold text-ink">{st.title}</p>
+                    <p className="mt-0.5">{st.text}</p>
                   </div>
                 </li>
               ))}
@@ -84,20 +77,18 @@ export default function Home() {
         </div>
       </section>
 
-      <FaqSection faqs={generalFaqs} background="bg-white" aside={<ReviewForm />} />
+      <FaqSection faqs={generalFaqs} background="bg-cream" aside={<ReviewForm />} />
 
       {/* CTA */}
-      <section className="bg-gradient-to-r from-navy to-navy-light text-white">
-        <div className="mx-auto max-w-4xl px-4 py-12 text-center sm:px-6 md:py-16">
-          <h2 className="font-[family-name:var(--font-playfair)] text-2xl font-bold sm:text-3xl md:text-4xl">
-            Planning to Expand to a New Country?
-          </h2>
-          <p className="mt-3 text-white/85">Speak to our experts and get a clear plan for your requirement.</p>
-          <Link
-            href="/contact"
-            className="mt-8 inline-block rounded-full bg-white px-8 py-3 font-semibold text-ink shadow-lg transition hover:-translate-y-0.5"
-          >
-            Talk to an Expert
+      <section className="cr-cta">
+        <Image src="/images/home/cta-earth.webp" alt="" width={1920} height={640} sizes="100vw" />
+        <div className="mx-auto max-w-4xl px-4 py-20 text-center sm:px-6 md:py-28">
+          <h2 className="cr-title">Planning to Expand to a New Country?</h2>
+          <p className="mt-4 text-white/90 sm:text-lg">
+            Speak to our experts and get a clear plan for your requirement.
+          </p>
+          <Link href="/contact" className="cr-nav-btn cr-btn-gold cr-btn-big mt-8">
+            Talk to an Expert <ArrowRight aria-hidden="true" />
           </Link>
         </div>
       </section>

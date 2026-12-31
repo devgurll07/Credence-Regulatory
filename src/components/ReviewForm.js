@@ -28,11 +28,11 @@ export default function ReviewForm() {
     }
   }
 
-  const input = "w-full rounded border border-gray-300 px-4 py-3 text-gray-800 focus:border-gold focus:outline-none";
+  const input = "w-full rounded-lg border border-[#0b1a3e]/20 bg-white px-4 py-3 text-[#0b1430] placeholder:text-[#5d6784] focus:border-[#b98d4c] focus:outline-none focus:ring-2 focus:ring-[#e3c48d]/50";
 
   return (
-    <form onSubmit={handleSubmit} className="mx-auto max-w-xl space-y-4 rounded-xl bg-white p-6 shadow-md ring-1 ring-black/5">
-      <h3 className="text-center font-[family-name:var(--font-playfair)] text-2xl font-bold text-ink">
+    <form onSubmit={handleSubmit} className="mx-auto max-w-xl space-y-4 rounded-xl bg-white p-6 ring-1 ring-[#0b1a3e]/10 sm:p-8">
+      <h3 className="text-center font-[family-name:var(--font-playfair)] text-2xl font-medium text-ink">
         Share Your Experience
       </h3>
 
@@ -44,7 +44,7 @@ export default function ReviewForm() {
             onClick={() => setRating(n)}
             onMouseEnter={() => setHover(n)}
             aria-label={`${n} star${n > 1 ? "s" : ""}`}
-            className={n <= (hover || rating) ? "text-amber-400" : "text-gray-300"}
+            className={n <= (hover || rating) ? "text-[#d9a441]" : "text-gray-300"}
           >
             ★
           </button>
@@ -59,7 +59,7 @@ export default function ReviewForm() {
       <button
         type="submit"
         disabled={status === "sending"}
-        className="w-full rounded bg-gold px-6 py-3 font-semibold text-white hover:opacity-90 disabled:opacity-60"
+        className="cr-nav-btn cr-nav-solid cr-btn-big w-full disabled:opacity-60"
       >
         {status === "sending" ? "Submitting..." : "Submit Review"}
       </button>

@@ -6,7 +6,7 @@ export default function Stars({ rating = 5, className = "text-lg" }) {
         return (
           <span key={n} className="relative inline-block text-gray-300">
             ★
-            <span className="absolute left-0 top-0 overflow-hidden text-amber-400" style={{ width: `${fill}%` }}>
+            <span className="absolute left-0 top-0 overflow-hidden text-[#d9a441]" style={{ width: `${fill}%` }}>
               ★
             </span>
           </span>
