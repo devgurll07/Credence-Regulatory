@@ -4,33 +4,37 @@
 @media (min-width: 1024px) { :root { --cr-nav-h: 4.75rem; } }
 
 .cr-nav-top, .cr-nav, .cr-theme {
-  --gold-1: #f4e3c1;
-  --gold-2: #e3c48d;
-  --gold-3: #cda464;
-  --bronze: #8a6424;
+  /* Colours of the Credence logo */
+  --brand-blue: #2d68f2;
+  --brand-violet: #8b3bea;
+  --brand-pink: #fa78b5;
+  --brand-light: #b9a4ff; /* accent on navy */
+  --brand-deep: #6a2cc4; /* accent text on white */
   --night: #0b1430;
-  --gold-bar: linear-gradient(100deg, var(--gold-1) 0%, var(--gold-2) 45%, var(--gold-3) 100%);
+  --brand-bar: linear-gradient(100deg, #2558d8, #7a2fd6);
+  --brand-line: linear-gradient(90deg, var(--brand-blue), var(--brand-violet) 55%, var(--brand-pink));
 }
 
-/* ---------- Gold top bar ---------- */
-.cr-nav-top { background: var(--gold-bar); color: #1b1405; }
+/* ---------- Top bar ---------- */
+.cr-nav-top { background: var(--brand-bar); color: #fff; }
 .cr-nav-top a { display: inline-flex; align-items: center; gap: 0.4rem; transition: opacity 0.25s ease; }
 .cr-nav-top a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
-/* ---------- Navbar: the same gold continues here and fades into white ---------- */
+/* ---------- Navbar: the top bar colour fades into white, and the logo colours close it ---------- */
 .cr-nav { background: #fff; color: var(--night); box-shadow: 0 10px 30px -22px rgba(11, 20, 48, 0.55); }
 .cr-nav::before {
   content: "";
   position: absolute;
   inset: 0 0 auto;
   height: var(--cr-nav-h);
-  background: var(--gold-bar);
-  mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.62) 22%, rgba(0, 0, 0, 0.26) 50%, transparent 88%);
+  background: var(--brand-bar);
+  mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.42) 9%, rgba(0, 0, 0, 0.14) 24%, transparent 46%);
   pointer-events: none;
 }
+.cr-nav::after { content: ""; position: absolute; inset: auto 0 0; top: calc(var(--cr-nav-h) - 3px); height: 3px; background: var(--brand-line); pointer-events: none; }
 .cr-nav-row { position: relative; height: var(--cr-nav-h); }
 
-/* ---------- Menu items: a gold route is drawn under the label, with a light at its tip ---------- */
+/* ---------- Menu items: a route in the logo colours is drawn under the label, with a light at its tip ---------- */
 .cr-nav-link {
   position: relative;
   display: flex;
@@ -52,7 +56,7 @@
   width: 100%;
   height: 2px;
   border-radius: 2px;
-  background: linear-gradient(90deg, rgba(185, 141, 76, 0.15), #b98d4c);
+  background: var(--brand-line);
   transform: scaleX(0);
   transform-origin: left;
 }
@@ -61,20 +65,20 @@
   height: 7px;
   margin: 0 0 -2.5px -3.5px;
   border-radius: 50%;
-  background: #fff6e2;
-  box-shadow: 0 0 0 2px #b98d4c, 0 0 12px 3px rgba(205, 164, 100, 0.85);
+  background: #fff;
+  box-shadow: 0 0 0 2px var(--brand-violet), 0 0 12px 3px rgba(250, 120, 181, 0.8);
   opacity: 0;
 }
-.cr-nav-link svg { width: 0.85rem; height: 0.85rem; color: var(--bronze); transition: transform 0.4s ease; }
+.cr-nav-link svg { width: 0.85rem; height: 0.85rem; color: var(--brand-deep); transition: transform 0.4s ease; }
 .cr-nav-item:hover .cr-nav-link::before, .cr-nav-item:focus-within .cr-nav-link::before { transform: none; }
 .cr-nav-item:hover .cr-nav-link::after, .cr-nav-item:focus-within .cr-nav-link::after { left: 100%; opacity: 1; }
 .cr-nav-item:hover .cr-nav-link svg, .cr-nav-item:focus-within .cr-nav-link svg { transform: rotate(180deg); }
-.cr-nav :focus-visible { outline: 2px solid var(--bronze); outline-offset: 3px; border-radius: 4px; }
+.cr-nav :focus-visible { outline: 2px solid var(--brand-deep); outline-offset: 3px; border-radius: 4px; }
 
 /* ---------- Dropdown ---------- */
-.cr-nav-title { color: var(--bronze); border-color: rgba(185, 141, 76, 0.35); }
+.cr-nav-title { color: var(--brand-deep); border-color: rgba(139, 59, 234, 0.3); }
 .cr-nav-sub { position: relative; transition: color 0.25s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
-.cr-nav-sub:hover { color: var(--bronze); transform: translateX(6px); }
+.cr-nav-sub:hover { color: var(--brand-deep); transform: translateX(6px); }
 
 /* ---------- Buttons ---------- */
 .cr-nav-btn {
@@ -109,14 +113,14 @@
 .cr-nav-line { color: var(--night); box-shadow: inset 0 0 0 1px rgba(11, 20, 48, 0.45); }
 .cr-nav-line::before { background: var(--night); }
 .cr-nav-solid { background: var(--night); color: #fff; }
-.cr-nav-solid::before { background: var(--gold-bar); }
-.cr-nav-solid svg { width: 1rem; height: 1rem; color: var(--gold-2); transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), color 0.3s ease; }
+.cr-nav-solid::before { background: var(--brand-bar); }
+.cr-nav-solid svg { width: 1rem; height: 1rem; color: var(--brand-light); transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), color 0.3s ease; }
 
 @media (hover: hover) {
   .cr-nav-btn:hover::before { transform: translate(-50%, -62%); }
   .cr-nav-line:hover { color: #fff; }
-  .cr-nav-solid:hover { color: #1b1405; box-shadow: 0 10px 26px -10px rgba(205, 164, 100, 0.9); }
-  .cr-nav-solid:hover svg { color: #1b1405; transform: translateX(4px); }
+  .cr-nav-solid:hover { box-shadow: 0 10px 26px -10px rgba(122, 47, 214, 0.85); }
+  .cr-nav-solid:hover svg { color: #fff; transform: translateX(4px); }
 }
 @media (prefers-reduced-motion: reduce) {
   .cr-nav *, .cr-nav *::before, .cr-nav *::after { transition: none !important; }

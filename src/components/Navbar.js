@@ -71,7 +71,7 @@ export default function Navbar() {
                   {tab.label} <ChevronDown aria-hidden="true" />
                 </button>
 
-                <div className="invisible absolute left-0 right-0 top-full border-t border-[#b98d4c]/30 bg-white opacity-0 shadow-xl transition-all duration-200 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+                <div className="invisible absolute left-0 right-0 top-full border-t border-[#8b3bea]/30 bg-white opacity-0 shadow-xl transition-all duration-200 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
                   <div className="mx-auto max-w-7xl px-6 py-8">
                     <div
                       className="grid gap-8"
@@ -98,9 +98,9 @@ export default function Navbar() {
                         </div>
                       ))}
                     </div>
-                    <div className="mt-6 flex items-center justify-between rounded-lg bg-[#fbf5e9] px-5 py-3 text-sm">
+                    <div className="mt-6 flex items-center justify-between rounded-lg bg-[#f4f0ff] px-5 py-3 text-sm">
                       <span className="text-gray-600">Not sure which service you need?</span>
-                      <Link href="/contact" className="font-semibold text-[#8a6424] hover:underline">Talk to an expert →</Link>
+                      <Link href="/contact" className="font-semibold text-[#6a2cc4] hover:underline">Talk to an expert →</Link>
                     </div>
                   </div>
                 </div>
@@ -129,7 +129,7 @@ export default function Navbar() {
                 <div className="mt-3 space-y-4 pl-2">
                   {tab.groups.map((g) => (
                     <div key={g.title}>
-                      <p className="text-xs font-bold uppercase tracking-widest text-[#8a6424]">{g.title}</p>
+                      <p className="text-xs font-bold uppercase tracking-widest text-[#6a2cc4]">{g.title}</p>
                       <ul className="mt-2 space-y-2">
                         {g.items.map((it) => (
                           <li key={it.href}>

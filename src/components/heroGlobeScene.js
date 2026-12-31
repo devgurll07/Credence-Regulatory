@@ -53,7 +53,7 @@ const earthFragment = /* glsl */ `
   uniform sampler2D uColor, uLights, uHeight;
   uniform vec3 uSun, uEye;
   varying vec3 vN; varying vec3 vP; varying vec2 vUv;
-  const vec3 GOLD = vec3(1.0, 0.66, 0.30);
+  const vec3 WARM = vec3(1.0, 0.72, 0.42); // city lights and dusk
   float noise(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
   void main() {
     vec3 n = normalize(vN);
@@ -73,18 +73,18 @@ const earthFragment = /* glsl */ `
     float light = smoothstep(-0.12, 1.0, day);
     float facing = max(dot(n, eye), 0.0);
 
-    // Land leans to warm bronze and the sea to midnight blue, to match the navy and gold page
-    base = mix(mix(base, vec3(dot(base, vec3(0.3, 0.59, 0.11))) * vec3(1.18, 0.98, 0.72), 0.5), base * vec3(0.7, 0.72, 0.8), sea);
+    // Land is softened and the sea leans to midnight blue, to match the navy page
+    base = mix(mix(base, vec3(dot(base, vec3(0.3, 0.59, 0.11))) * vec3(1.06, 0.98, 0.88), 0.5), base * vec3(0.7, 0.72, 0.8), sea);
     vec3 col = base * (vec3(0.07, 0.085, 0.13) + 1.35 * light);
     // Warm band where day turns to night
     float dusk = smoothstep(-0.25, 0.05, day) * (1.0 - smoothstep(0.05, 0.42, day));
-    col += base * GOLD * dusk * 0.5 * (1.0 - sea);
+    col += base * WARM * dusk * 0.5 * (1.0 - sea);
     // Soft sun glint on the sea
     vec3 h = normalize(uSun + eye);
     col += vec3(0.75, 0.82, 1.0) * pow(max(dot(n, h), 0.0), 42.0) * sea * 0.03 * light;
     // City lights: strong at night, still faintly visible by day
     float city = smoothstep(0.03, 0.6, texture2D(uLights, vUv).r);
-    col += GOLD * city * mix(3.4, 0.25, smoothstep(-0.05, 0.4, day));
+    col += WARM * city * mix(3.4, 0.25, smoothstep(-0.05, 0.4, day));
     // Air near the edge of the disc
     float rim = pow(1.0 - facing, 4.2);
     col += vec3(0.09, 0.20, 0.52) * rim * (0.16 + 0.85 * smoothstep(-0.35, 0.7, dot(n, uSun)));
@@ -107,7 +107,7 @@ const airFragment = /* glsl */ `
     float glow = pow(1.0 - t, 4.6);
     float sun = smoothstep(-0.55, 0.95, dot(near / d, uSun));
     vec3 col = mix(vec3(0.05, 0.12, 0.34), vec3(0.34, 0.50, 0.88), sun) * glow * (0.18 + 0.58 * sun);
-    col += vec3(1.0, 0.72, 0.36) * pow(1.0 - t, 14.0) * pow(sun, 3.0) * 0.6;
+    col += vec3(0.72, 0.58, 1.0) * pow(1.0 - t, 14.0) * pow(sun, 3.0) * 0.6;
     col += (noise(gl_FragCoord.xy) - 0.5) / 255.0 * step(0.002, glow);
     gl_FragColor = vec4(max(col, 0.0), 0.0);
   }`;
@@ -134,7 +134,9 @@ const routeFragment = /* glsl */ `
     float trail = step(0.0, behind) * exp(-behind * 9.0);
     float spark = exp(-behind * behind * 5200.0);
     float a = (0.20 + trail * 0.72) * ends * smoothstep(-0.25, 0.3, vFront);
-    vec3 col = vec3(0.90, 0.68, 0.36) * a + vec3(1.0, 0.93, 0.78) * spark * ends * 0.9;
+    // Each route takes one of the three logo colours
+    vec3 tone = vSeed < 0.34 ? vec3(0.34, 0.56, 1.0) : vSeed < 0.72 ? vec3(0.66, 0.42, 1.0) : vec3(1.0, 0.50, 0.76);
+    vec3 col = tone * a * 1.25 + mix(tone, vec3(1.0), 0.75) * spark * ends * 0.95;
     gl_FragColor = vec4(col, 0.0);
   }`;
 
@@ -148,28 +150,28 @@ const hubFragment = /* glsl */ `
     float dot_ = smoothstep(0.17, 0.11, d);
     float halo = exp(-d * d * 12.0) * 0.38;
     float a = smoothstep(0.0, 0.35, vFront);
-    gl_FragColor = vec4((vec3(1.0, 0.76, 0.42) * (ring + halo) + vec3(1.0, 0.92, 0.76) * dot_) * a, 0.0);
+    gl_FragColor = vec4((vec3(0.80, 0.55, 1.0) * (ring + halo) + vec3(1.0, 0.92, 1.0) * dot_) * a, 0.0);
   }`;
 
 const dustVertex = /* glsl */ `
   attribute vec4 aLook; // size, brightness, seed, gold
   uniform float uTime, uDpr;
-  varying float vA; varying float vGold;
+  varying float vA; varying float vNear;
   void main() {
     vec3 p = position;
     p.y += sin(uTime * 0.12 + aLook.z * 40.0) * 0.05 * aLook.w;
     vA = aLook.y * (0.72 + 0.28 * sin(uTime * (0.3 + aLook.z) + aLook.z * 60.0));
-    vGold = aLook.w;
+    vNear = aLook.w;
     gl_PointSize = aLook.x * uDpr;
     gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
   }`;
 
 const dustFragment = /* glsl */ `
-  varying float vA; varying float vGold;
+  varying float vA; varying float vNear;
   void main() {
     float d = length(gl_PointCoord - 0.5) * 2.0;
     float s = exp(-d * d * 4.5) * smoothstep(1.0, 0.7, d) * vA;
-    gl_FragColor = vec4(mix(vec3(0.72, 0.80, 1.0), vec3(1.0, 0.78, 0.45), vGold) * s, 0.0);
+    gl_FragColor = vec4(mix(vec3(0.72, 0.80, 1.0), vec3(0.86, 0.62, 1.0), vNear) * s, 0.0);
   }`;
 
 // Joins several geometries into one, so all routes (or all markers) cost a single draw call.
@@ -252,7 +254,7 @@ const mix = (a, b, t) => a + (b - a) * t;
  * canvas: the canvas to draw on
  * getLayout: () => ({ w, h, x, y, r, pinned }) stage size and the resting centre and radius of the globe, in px
  * getProgress: () => 0..1, how far the visitor has scrolled through the hero
- * tilt: camera height in degrees of latitude; routeWidth: thickness of the gold lines
+ * tilt: camera height in degrees of latitude; routeWidth: thickness of the route lines
  * sunDepth: below 0 the sun moves behind the globe, which shows the night side and its city lights
  * onReady: called once the first full frame is on screen
  */

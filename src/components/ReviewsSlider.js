@@ -7,7 +7,7 @@ import Stars from "./Stars";
 function Card({ r }) {
   const initial = (r.name || "?").trim().charAt(0).toUpperCase();
   return (
-    <figure className="flex h-full flex-col rounded-2xl bg-white p-6 text-[#3b4562] ring-1 ring-[#e3c48d]/30 transition duration-300 hover:ring-2 hover:ring-[#e3c48d]">
+    <figure className="flex h-full flex-col rounded-2xl bg-white p-6 text-[#3b4562] ring-1 ring-[#b9a4ff]/30 transition duration-300 hover:ring-2 hover:ring-[#b9a4ff]">
       <Stars rating={r.rating || 5} className="text-lg" />
       <blockquote className="mt-3 flex-1 break-words leading-relaxed">
         &ldquo;{r.quote}&rdquo;
@@ -16,7 +16,7 @@ function Card({ r }) {
         {r.photo ? (
           <Image src={r.photo} alt={r.name} width={44} height={44} className="h-11 w-11 shrink-0 rounded-full object-cover" />
         ) : (
-          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#0b1430] font-semibold text-[#e3c48d]">
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#0b1430] font-semibold text-[#b9a4ff]">
             {initial}
           </span>
         )}
@@ -112,7 +112,7 @@ export default function ReviewsSlider({ reviews }) {
         <div className="mt-6 text-center sm:mt-8">
           <button
             onClick={() => setShowAll(!showAll)}
-            className="cr-nav-btn cr-btn-gold cr-btn-big"
+            className="cr-nav-btn cr-btn-brand cr-btn-big"
           >
             {showAll ? "Show Less" : "View All Reviews"}
           </button>

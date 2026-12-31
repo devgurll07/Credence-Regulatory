@@ -91,7 +91,7 @@ const CheckIcon = (p) => (
 );
 
 const inputCls =
-  "w-full rounded-lg border border-[#0b1a3e]/20 bg-white py-2.5 pl-9 pr-3 text-sm text-[#0b1430] placeholder:text-[#5d6784] outline-none transition focus:border-[#b98d4c] focus:ring-2 focus:ring-[#e3c48d]/50";
+  "w-full rounded-lg border border-[#0b1a3e]/20 bg-white py-2.5 pl-9 pr-3 text-sm text-[#0b1430] placeholder:text-[#5d6784] outline-none transition focus:border-[#8b3bea] focus:ring-2 focus:ring-[#b9a4ff]/50";
 
 function Label({ text, required }) {
   return (
@@ -104,7 +104,7 @@ function Label({ text, required }) {
 function IconBox({ icon, top = false }) {
   return (
     <span
-      className={`pointer-events-none absolute left-3 text-[#8a6424] ${top ? "top-3" : "top-1/2 -translate-y-1/2"}`}
+      className={`pointer-events-none absolute left-3 text-[#6a2cc4] ${top ? "top-3" : "top-1/2 -translate-y-1/2"}`}
     >
       {icon}
     </span>
@@ -146,11 +146,11 @@ export default function EnquiryForm({ defaultService = "", sourceBlogSlug = null
   }
 
   return (
-    <div className="cr-theme overflow-hidden rounded-2xl bg-[linear-gradient(180deg,#0d1c44,#050b1e)] shadow-xl ring-1 ring-[#e3c48d]/30">
+    <div className="cr-theme overflow-hidden rounded-2xl bg-[linear-gradient(180deg,#0d1c44,#050b1e)] shadow-xl ring-1 ring-[#b9a4ff]/30">
       {/* Header */}
       <div className="relative overflow-hidden px-5 pb-5 pt-5">
         <Image
-          src="/images/hero-earth/poster.webp"
+          src="/images/scenes/globe.webp"
           alt=""
           width={1000}
           height={1000}
@@ -162,12 +162,12 @@ export default function EnquiryForm({ defaultService = "", sourceBlogSlug = null
             <span className="inline-flex rounded-md bg-white px-2.5 py-1.5">
               <Image src="/logo-nav.png" alt="Credence Regulatory" width={592} height={180} sizes="110px" className="h-auto w-24" />
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#e3c48d]/70 bg-[#050b1e]/70 px-2.5 py-1 text-xs font-semibold text-[#e3c48d]">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#b9a4ff]/70 bg-[#050b1e]/70 px-2.5 py-1 text-xs font-semibold text-[#b9a4ff]">
               <CheckIcon className="h-3.5 w-3.5" /> Free Consultation
             </span>
           </div>
           <h3 className="mt-3 max-w-[75%] font-[family-name:var(--font-playfair)] text-2xl font-medium leading-tight text-white">
-            Get Expert Help for Your <span className="text-[#e3c48d]">Business</span>
+            Get Expert Help for Your <span className="text-[#b9a4ff]">Business</span>
           </h3>
           <p className="mt-1.5 max-w-[70%] text-[13px] leading-snug text-[#dbe2f1]">
             Tell us what you need. Our experts will help you find the right solution.
@@ -179,19 +179,19 @@ export default function EnquiryForm({ defaultService = "", sourceBlogSlug = null
       <div className="mx-3 rounded-xl bg-white p-4 shadow-lg">
         {status === "success" ? (
           <div className="py-8 text-center">
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#0b1430] text-[#e3c48d]">
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#0b1430] text-[#b9a4ff]">
               <CheckIcon className="h-7 w-7" />
             </div>
             <h4 className="mt-4 text-lg font-bold text-[#0b1430]">Thank you!</h4>
             <p className="mt-1 text-sm text-[#3b4562]">Our team will contact you shortly.</p>
-            <button type="button" onClick={() => setStatus("idle")} className="mt-4 text-sm font-semibold text-[#8a6424] underline">
+            <button type="button" onClick={() => setStatus("idle")} className="mt-4 text-sm font-semibold text-[#6a2cc4] underline">
               Send another enquiry
             </button>
           </div>
         ) : (
           <>
             <div className="flex items-center gap-3">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#0b1430] text-[#e3c48d]">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#0b1430] text-[#b9a4ff]">
                 <UsersIcon className="h-5 w-5" />
               </span>
               <div>
@@ -216,7 +216,7 @@ export default function EnquiryForm({ defaultService = "", sourceBlogSlug = null
                     value={iso}
                     onChange={(e) => setIso(e.target.value)}
                     aria-label="Country code"
-                    className="w-[5.4rem] shrink-0 rounded-lg border border-[#0b1a3e]/20 bg-white px-2 py-2.5 text-sm text-[#0b1430] outline-none focus:border-[#b98d4c] focus:ring-2 focus:ring-[#e3c48d]/50"
+                    className="w-[5.4rem] shrink-0 rounded-lg border border-[#0b1a3e]/20 bg-white px-2 py-2.5 text-sm text-[#0b1430] outline-none focus:border-[#8b3bea] focus:ring-2 focus:ring-[#b9a4ff]/50"
                   >
                     {COUNTRIES.map((c) => (
                       <option key={c.iso} value={c.iso}>
@@ -285,13 +285,13 @@ export default function EnquiryForm({ defaultService = "", sourceBlogSlug = null
 
             <ul className="mt-3 grid grid-cols-3 divide-x divide-[#0b1a3e]/10 text-[11px] leading-tight text-[#3b4562]">
               <li className="flex items-center gap-1.5 pr-2">
-                <ShieldIcon className="h-5 w-5 shrink-0 text-[#8a6424]" /> 100% Confidential
+                <ShieldIcon className="h-5 w-5 shrink-0 text-[#6a2cc4]" /> 100% Confidential
               </li>
               <li className="flex items-center gap-1.5 px-2">
-                <UsersIcon className="h-5 w-5 shrink-0 text-[#8a6424]" /> Professional Support
+                <UsersIcon className="h-5 w-5 shrink-0 text-[#6a2cc4]" /> Professional Support
               </li>
               <li className="flex items-center gap-1.5 pl-2">
-                <BoltIcon className="h-5 w-5 shrink-0 text-[#8a6424]" /> Quick Response
+                <BoltIcon className="h-5 w-5 shrink-0 text-[#6a2cc4]" /> Quick Response
               </li>
             </ul>
           </>

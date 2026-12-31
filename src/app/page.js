@@ -57,7 +57,7 @@ export default function Home() {
       <section className="bg-white">
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 sm:px-6 md:py-24 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
           <Reveal>
-            <VideoBox title="How We Work" src="/videos/How_We_Work.mp4" poster="/images/home/how-we-work.webp" />
+            <VideoBox title="How We Work" src="/videos/How_We_Work.mp4" poster="/images/scenes/home/how-we-work.webp" />
           </Reveal>
           <Reveal>
             <h2 className="cr-title">A Simple, Transparent Process</h2>
@@ -85,7 +85,7 @@ export default function Home() {
           <p className="mt-4 text-white/90 sm:text-lg">
             Speak to our experts and get a clear plan for your requirement.
           </p>
-          <Link href="/contact" className="cr-nav-btn cr-btn-gold cr-btn-big mt-8">
+          <Link href="/contact" className="cr-nav-btn cr-btn-brand cr-btn-big mt-8">
             Talk to an Expert <ArrowRight aria-hidden="true" />
           </Link>
         </div>

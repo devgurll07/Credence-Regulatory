@@ -1,12 +1,12 @@
-/* Navy and gold theme for the pages that use className="cr-home" on <main>, plus the footer and
+/* Navy theme with the logo colours for the pages that use className="cr-home" on <main>, plus the footer and
    floating buttons. Classes start with "cr-", so pages without them are not affected. */
 
-/* The shared colour names get navy and gold values inside these pages only */
+/* The shared colour names get the brand values inside these pages only */
 .cr-home {
   --color-ink: #0b1430;
   --color-navy: #0b1a3e;
   --color-navy-light: #16336f;
-  --color-gold: #8a6424;
+  --color-gold: #6a2cc4;
   --color-cream: #f3f5fa;
   color: #3b4562;
 }
@@ -32,27 +32,27 @@
   color: #c9d2e6;
 }
 .cr-dark .cr-title { color: #fff; }
-.cr-dark .cr-title span { color: var(--gold-2); }
+.cr-dark .cr-title span { color: var(--brand-light); }
 
 /* The navbar button effect also runs when the whole card around the button is hovered */
 .cr-card .cr-nav-btn { min-height: 2.6rem; }
 @media (hover: hover) {
   .cr-card:hover .cr-nav-btn::before { transform: translate(-50%, -62%); }
-  .cr-card:hover .cr-nav-solid { color: #1b1405; box-shadow: 0 10px 26px -10px rgba(205, 164, 100, 0.9); }
-  .cr-card:hover .cr-nav-solid svg { color: #1b1405; transform: translateX(4px); }
+  .cr-card:hover .cr-nav-solid { box-shadow: 0 10px 26px -10px rgba(122, 47, 214, 0.85); }
+  .cr-card:hover .cr-nav-solid svg { color: #fff; transform: translateX(4px); }
 }
-/* Gold button for dark backgrounds, filled with white on hover */
-.cr-btn-gold { background: var(--gold-bar); color: #1b1405; }
-.cr-btn-gold::before { background: #fff; }
-.cr-btn-gold svg { width: 1rem; height: 1rem; transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+/* Gradient button for dark backgrounds, filled with white on hover */
+.cr-btn-brand { background: var(--brand-bar); color: #fff; }
+.cr-btn-brand::before { background: #fff; }
+.cr-btn-brand svg { width: 1rem; height: 1rem; transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
 .cr-btn-big { min-height: 3.25rem; padding: 0 1.75rem; font-size: 1rem; }
-.cr-line-light { color: #fff; box-shadow: inset 0 0 0 1px rgba(227, 196, 141, 0.6); }
-.cr-line-light::before { background: var(--gold-bar); }
+.cr-line-light { color: #fff; box-shadow: inset 0 0 0 1px rgba(185, 164, 255, 0.6); }
+.cr-line-light::before { background: var(--brand-bar); }
 @media (hover: hover) {
-  .cr-btn-gold:hover svg { transform: translateX(4px); }
-  .cr-line-light:hover { color: #1b1405; }
-}
-.cr-theme :focus-visible { outline: 2px solid #b98d4c; outline-offset: 3px; }
+  .cr-btn-brand:hover { color: #0b1430; }
+  .cr-btn-brand:hover svg { transform: translateX(4px); }
+  }
+.cr-theme :focus-visible { outline: 2px solid #8b3bea; outline-offset: 3px; }
 
 /* ---------- Numbers ---------- */
 .cr-numbers { border-radius: 1.25rem; overflow: hidden; box-shadow: 0 30px 60px -35px rgba(5, 11, 30, 0.8); }
@@ -72,26 +72,26 @@
 .cr-card-img { position: relative; overflow: hidden; background: #071029; }
 .cr-card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
 .cr-card-name { padding: 0.85rem 1.5rem; font-size: 1.15rem; font-weight: 600; color: #fff; background: #0b1430; }
-/* A gold route is drawn under the image, like the navbar links */
+/* A route in the logo colours is drawn under the image, like the navbar links */
 .cr-card-img::after {
   content: "";
   position: absolute;
   inset: auto 0 0;
   height: 3px;
-  background: linear-gradient(90deg, #b98d4c, #f4e3c1, #b98d4c);
+  background: var(--brand-line);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .cr-card:focus-visible .cr-card-img::after { transform: none; }
 @media (hover: hover) {
-  .cr-card:hover { transform: translateY(-6px); box-shadow: 0 0 0 1px rgba(185, 141, 76, 0.6), 0 30px 50px -30px rgba(11, 20, 48, 0.7); }
+  .cr-card:hover { transform: translateY(-6px); box-shadow: 0 0 0 1px rgba(139, 59, 234, 0.5), 0 30px 50px -30px rgba(11, 20, 48, 0.7); }
   .cr-card:hover .cr-card-img img { transform: scale(1.06); }
   .cr-card:hover .cr-card-img::after { transform: none; }
 }
 
 /* ---------- Ticker ---------- */
-.cr-ticker { background: linear-gradient(100deg, #f4e3c1 0%, #e3c48d 45%, #cda464 100%); color: #1b1405; }
+.cr-ticker { background: var(--brand-bar); color: #fff; }
 
 /* ---------- Steps joined by a route ---------- */
 .cr-steps li { position: relative; padding-bottom: 1.75rem; }
@@ -103,7 +103,7 @@
   top: 2.75rem;
   bottom: 0;
   width: 1px;
-  background: linear-gradient(180deg, #b98d4c, rgba(185, 141, 76, 0.25));
+  background: linear-gradient(180deg, #8b3bea, rgba(139, 59, 234, 0.2));
 }
 .cr-step-no {
   display: grid;
@@ -113,11 +113,11 @@
   height: 2.75rem;
   border-radius: 50%;
   background: #0b1430;
-  color: #e3c48d;
+  color: #b9a4ff;
   font-family: var(--font-playfair);
   font-size: 1.15rem;
   font-variant-numeric: lining-nums;
-  box-shadow: 0 0 0 4px #fff, 0 0 0 5px #cda464;
+  box-shadow: 0 0 0 4px #fff, 0 0 0 5px #a77bf0;
 }
 
 /* ---------- Page header with an image ---------- */
@@ -125,7 +125,7 @@
 .cr-banner img { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; object-position: 100% 50%; }
 .cr-banner::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(5, 11, 30, 0.88) 0%, rgba(5, 11, 30, 0.6) 40%, transparent 62%); }
 .cr-banner h1 { font-family: var(--font-playfair); font-size: clamp(2.3rem, 4.6vw, 4rem); font-weight: 500; line-height: 1.1; letter-spacing: -0.015em; text-wrap: balance; color: #fff; }
-.cr-banner h1 span { color: #e3c48d; }
+.cr-banner h1 span { color: #b9a4ff; }
 @media (max-width: 767px) {
   .cr-banner { padding-bottom: 60vw; }
   .cr-banner img { inset: auto 0 0; height: 68vw; object-position: 92% 50%; mask-image: linear-gradient(180deg, transparent, #000 25%); }
@@ -144,7 +144,7 @@
   position: absolute;
   inset: auto 0 -1px;
   height: 2px;
-  background: linear-gradient(90deg, #b98d4c, #e3c48d);
+  background: var(--brand-line);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
@@ -157,13 +157,13 @@
   height: 3rem;
   border-radius: 50%;
   background: #0b1430;
-  color: #e3c48d;
+  color: #b9a4ff;
   transition: background 0.4s ease, color 0.4s ease;
 }
-.cr-ways a > svg { flex: none; margin-left: auto; width: 1.25rem; color: #8a6424; transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+.cr-ways a > svg { flex: none; margin-left: auto; width: 1.25rem; color: #6a2cc4; transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
 @media (hover: hover) {
   .cr-ways a:hover::after { transform: none; }
-  .cr-ways a:hover .cr-ways-icon { background: #e3c48d; color: #0b1430; }
+  .cr-ways a:hover .cr-ways-icon { background: var(--brand-bar); color: #fff; }
   .cr-ways a:hover > svg { transform: translateX(5px); }
 }
 

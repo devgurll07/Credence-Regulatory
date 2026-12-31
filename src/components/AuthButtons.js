@@ -29,7 +29,7 @@ export default function AuthButtons({ variant = "desktop", onNavigate }) {
     const first = (user.user_metadata?.full_name || user.email || "").split(/[ @]/)[0];
     return (
       <div className={wrap}>
-        <Link href="/account" onClick={onNavigate} className="px-1 py-2 text-sm font-medium hover:text-[#8a6424]">
+        <Link href="/account" onClick={onNavigate} className="px-1 py-2 text-sm font-medium hover:text-[#6a2cc4]">
           Hi, {first}
         </Link>
         <button onClick={logout} className={outline}>Log out</button>
@@ -39,7 +39,7 @@ export default function AuthButtons({ variant = "desktop", onNavigate }) {
 
   return (
     <div className={wrap}>
-      <Link href="/login" onClick={onNavigate} className="px-1 py-2 text-sm font-medium hover:text-[#8a6424]">Login</Link>
+      <Link href="/login" onClick={onNavigate} className="px-1 py-2 text-sm font-medium hover:text-[#6a2cc4]">Login</Link>
       <Link href="/signup" onClick={onNavigate} className={outline}>Sign up</Link>
     </div>
   );

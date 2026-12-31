@@ -129,13 +129,13 @@ export default function Hero() {
         <div className="mx-auto grid w-full max-w-[1500px] flex-1 content-center gap-x-6 px-5 pt-10 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:pt-0 xl:px-12">
           {/* Badge, heading, paragraph */}
           <div className="cr-hero-fade lg:col-start-1 lg:row-start-1 lg:self-end">
-            <p className="cr-hero-eyebrow flex items-center gap-3 text-xs font-medium leading-snug text-[#e3c48d] sm:text-sm">
+            <p className="cr-hero-eyebrow flex items-center gap-3 text-xs font-medium leading-snug text-[#b9a4ff] sm:text-sm">
               Your global business, compliance &amp; regulatory partner
             </p>
 
             <h1 className="mt-5 text-balance font-[family-name:var(--font-playfair)] text-[2.6rem] font-medium leading-[1.06] tracking-[-0.015em] text-white sm:text-6xl lg:text-[clamp(2.75rem,min(5vw,8.4svh),5.25rem)]">
               <Words text="Navigate" start={0} />
-              <Words text="Global Business" start={1} className="text-[#e3c48d]" />
+              <Words text="Global Business" start={1} className="text-[#b9a4ff]" />
               <Words text="With Confidence." start={3} />
             </h1>
 
@@ -153,7 +153,7 @@ export default function Hero() {
           <div className="-my-3 flex justify-center lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:-my-32 lg:self-center">
             <div data-globe-slot className="cr-hero-slot w-full max-w-[400px] sm:max-w-[520px] lg:w-[min(112%,88svh)] lg:max-w-none lg:shrink-0">
               <Image
-                src="/images/hero-earth/poster.webp"
+                src="/images/scenes/globe.webp"
                 alt="Globe with international business routes"
                 width={1000}
                 height={1000}
@@ -185,7 +185,7 @@ export default function Hero() {
             >
               {trust.map((t) => (
                 <li key={t.text} className="flex items-center gap-2.5 text-sm text-[#c9d2e6]">
-                  <t.icon className="h-5 w-5 shrink-0 text-[#e3c48d]" />
+                  <t.icon className="h-5 w-5 shrink-0 text-[#b9a4ff]" />
                   {t.text}
                 </li>
               ))}
@@ -215,16 +215,16 @@ export default function Hero() {
         {/* Shown over the globe once it has moved to the centre. On phones it is a normal block under the hero. */}
         <div className="cr-hero-end">
           <h2 className="cr-hero-step text-balance font-[family-name:var(--font-playfair)] text-[2.1rem] font-medium leading-[1.12] tracking-[-0.01em] text-white sm:text-5xl lg:text-[clamp(2.4rem,min(4.4vw,7.4svh),4.25rem)]">
-            Global compliance, <span className="text-[#e3c48d]">simplified.</span>
+            Global compliance, <span className="text-[#b9a4ff]">simplified.</span>
             <br />
-            Business, <span className="text-[#e3c48d]">without borders.</span>
+            Business, <span className="text-[#b9a4ff]">without borders.</span>
           </h2>
           <p className="cr-hero-step mx-auto mt-4 max-w-[38rem] text-base leading-relaxed text-[#dbe2f1] sm:text-lg">
             Company setup, trademarks, licences, attestation and international trade, all through one team.
           </p>
 
           <div className="cr-hero-step mt-8 lg:mt-[clamp(1.5rem,5svh,3rem)]">
-            <p className="text-sm font-medium text-[#e3c48d]">Our sister companies</p>
+            <p className="text-sm font-medium text-[#b9a4ff]">Our sister companies</p>
             <svg className="cr-hero-link" viewBox="0 0 720 56" fill="none" aria-hidden="true">
               <path d="M150 50C270 2 450 2 570 50" pathLength="1" />
               <circle cx="150" cy="50" r="4" />
@@ -236,7 +236,7 @@ export default function Hero() {
                   <a href={c.href} target="_blank" rel="noopener noreferrer">
                     <span className="cr-hero-company">{c.name}</span>
                     <span className="mt-1.5 block text-sm text-[#c9d2e6]">{c.about}</span>
-                    <span className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-[#e3c48d]">
+                    <span className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-[#b9a4ff]">
                       Visit website
                       <Icon className="cr-hero-out h-4 w-4"><path d="M7 17 17 7M9 7h8v8" /></Icon>
                     </span>

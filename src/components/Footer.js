@@ -29,13 +29,13 @@ export default function Footer() {
   return (
     <footer className="cr-foot cr-theme">
       <FooterGlobe>
-        <Image src="/images/home/cta-earth.webp" alt="" width={1920} height={494} sizes="100vw" />
+        <Image src="/images/scenes/home/cta-earth.webp" alt="" width={1920} height={494} sizes="100vw" />
       </FooterGlobe>
 
       <div className="cr-foot-body mx-auto grid max-w-[84rem] gap-x-10 gap-y-12 px-4 pb-32 sm:px-6 md:grid-cols-2 lg:grid-cols-[1.25fr_1.7fr_1fr]">
         <div>
-          <Link href="/" className="inline-block">
-            <Image src="/logo-light.png" alt="Credence Regulatory" width={592} height={180} sizes="200px" className="h-auto w-48" />
+          <Link href="/" className="inline-block rounded-xl bg-white px-4 py-3">
+            <Image src="/logo-nav.png" alt="Credence Regulatory" width={592} height={180} sizes="180px" className="h-auto w-44" />
           </Link>
           <p className="mt-5 max-w-sm leading-relaxed">
             Global business setup, compliance, trademark and professional services for international businesses.

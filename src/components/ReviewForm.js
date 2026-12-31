@@ -28,7 +28,7 @@ export default function ReviewForm() {
     }
   }
 
-  const input = "w-full rounded-lg border border-[#0b1a3e]/20 bg-white px-4 py-3 text-[#0b1430] placeholder:text-[#5d6784] focus:border-[#b98d4c] focus:outline-none focus:ring-2 focus:ring-[#e3c48d]/50";
+  const input = "w-full rounded-lg border border-[#0b1a3e]/20 bg-white px-4 py-3 text-[#0b1430] placeholder:text-[#5d6784] focus:border-[#8b3bea] focus:outline-none focus:ring-2 focus:ring-[#b9a4ff]/50";
 
   return (
     <form onSubmit={handleSubmit} className="mx-auto max-w-xl space-y-4 rounded-xl bg-white p-6 ring-1 ring-[#0b1a3e]/10 sm:p-8">

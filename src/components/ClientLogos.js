@@ -17,7 +17,7 @@ function Logo({ c }) {
   const hasLogo = c.logo && c.logo.startsWith("/");
 
   return (
-    <div className="group mx-2 flex h-20 shrink-0 items-center gap-3 rounded-2xl bg-white px-4 shadow-[0_10px_26px_-18px_rgba(11,20,48,0.5)] ring-1 ring-[#0b1a3e]/10 transition duration-300 hover:-translate-y-1 hover:ring-[#b98d4c]/70 sm:mx-3 sm:h-24 sm:px-6">
+    <div className="group mx-2 flex h-20 shrink-0 items-center gap-3 rounded-2xl bg-white px-4 shadow-[0_10px_26px_-18px_rgba(11,20,48,0.5)] ring-1 ring-[#0b1a3e]/10 transition duration-300 hover:-translate-y-1 hover:ring-[#8b3bea]/70 sm:mx-3 sm:h-24 sm:px-6">
       {hasLogo ? (
         <span
           className={`relative block h-10 shrink-0 sm:h-12 ${
@@ -33,7 +33,7 @@ function Logo({ c }) {
           />
         </span>
       ) : (
-        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#0b1430] text-lg font-bold text-[#e3c48d] sm:h-12 sm:w-12">
+        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#0b1430] text-lg font-bold text-[#b9a4ff] sm:h-12 sm:w-12">
           {initial}
         </span>
       )}

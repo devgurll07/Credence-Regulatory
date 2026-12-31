@@ -6,7 +6,7 @@ import { allServices } from "../data/allServices";
 const DOMAINS = [
   {
     id: "lmpc-wpc",
-    image: "/images/home/lmpc-wpc.webp",
+    image: "/images/scenes/home/lmpc-wpc.webp",
     alt: "Shipping carton with a barcode label beside a wireless router",
     title: "LMPC WPC",
     tag: "Import & Telecom",
@@ -18,7 +18,7 @@ const DOMAINS = [
   },
   {
     id: "ipr-export-import",
-    image: "/images/home/ipr-export-import.webp",
+    image: "/images/scenes/home/ipr-export-import.webp",
     alt: "Trademark shield, shipping containers and a globe",
     title: "IPR Export Import",
     tag: "Global IP & Trade",
@@ -30,7 +30,7 @@ const DOMAINS = [
   },
   {
     id: "environmental-compliances",
-    image: "/images/home/environmental.webp",
+    image: "/images/scenes/home/environmental.webp",
     alt: "Recycling arrows, batteries and leaves",
     title: "Environmental Compliances",
     tag: "Sustainability & EPR",
@@ -42,7 +42,7 @@ const DOMAINS = [
   },
   {
     id: "legal-licenses",
-    image: "/images/home/legal-licences.webp",
+    image: "/images/scenes/home/legal-licences.webp",
     alt: "Scales of justice, a certificate and a gavel",
     title: "Legal Licenses & Certification",
     tag: "Statutory Approvals",
@@ -54,7 +54,7 @@ const DOMAINS = [
   },
   {
     id: "global-services",
-    image: "/images/home/global-services.webp",
+    image: "/images/scenes/home/global-services.webp",
     alt: "Globe linked to city towers by golden routes",
     title: "Global Services",
     tag: "Cross-Border Setup",
@@ -66,7 +66,7 @@ const DOMAINS = [
   },
   {
     id: "global-compliances",
-    image: "/images/home/global-compliance.webp",
+    image: "/images/scenes/home/global-compliance.webp",
     alt: "Compliance shield with a filing calendar and a checklist",
     title: "Global Compliances",
     tag: "Ongoing Advisory",
@@ -150,7 +150,7 @@ export default function Stats() {
           <dl className="grid divide-y divide-white/10 md:grid-cols-3 md:divide-x md:divide-y-0">
             {IMPACT_STATS.map((s) => (
               <div key={s.label} className="flex flex-col px-6 py-8 text-center md:py-11">
-                <dt className="order-2 mt-3 font-semibold text-[#e3c48d]">{s.label}</dt>
+                <dt className="order-2 mt-3 font-semibold text-[#b9a4ff]">{s.label}</dt>
                 <dd className="cr-number order-1 text-5xl lg:text-6xl">{s.value}</dd>
                 <dd className="order-3 mt-1 text-sm">{s.sub}</dd>
               </div>

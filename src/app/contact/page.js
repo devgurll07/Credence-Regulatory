@@ -22,7 +22,7 @@ export default function ContactPage() {
     <main className="cr-home cr-theme">
       {/* HEADER */}
       <section className="cr-banner">
-        <Image src="/images/contact/contact-hero.webp" alt="" width={1920} height={820} sizes="100vw" priority />
+        <Image src="/images/scenes/contact/contact-hero.webp" alt="" width={1920} height={820} sizes="100vw" priority />
         <div className="mx-auto max-w-7xl px-4 pb-6 pt-14 sm:px-6 md:py-28 lg:py-36">
           <div className="max-w-md lg:max-w-xl">
             <h1>
