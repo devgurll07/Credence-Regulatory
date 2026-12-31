@@ -1,4 +1,4 @@
-// The 3D globe of the home page hero. Loaded only in the browser, by HeroGlobe.js.
+// The 3D globe of the home page hero and the footer. Loaded only in the browser, by HeroGlobe.js and FooterGlobe.js.
 // Earth images: NASA Blue Marble / Black Marble (public domain), re-coloured for this site.
 import {
   BufferAttribute, BufferGeometry, CustomBlending, BackSide, DoubleSide, Group, LinearFilter,
@@ -83,7 +83,7 @@ const earthFragment = /* glsl */ `
     vec3 h = normalize(uSun + eye);
     col += vec3(0.75, 0.82, 1.0) * pow(max(dot(n, h), 0.0), 42.0) * sea * 0.03 * light;
     // City lights: strong at night, still faintly visible by day
-    float city = smoothstep(0.05, 0.8, texture2D(uLights, vUv).r);
+    float city = smoothstep(0.03, 0.6, texture2D(uLights, vUv).r);
     col += GOLD * city * mix(3.4, 0.25, smoothstep(-0.05, 0.4, day));
     // Air near the edge of the disc
     float rim = pow(1.0 - facing, 4.2);
@@ -196,7 +196,7 @@ function join(list) {
   return out;
 }
 
-function routeGeometry(small) {
+function routeGeometry(small, width) {
   return join(
     ROUTES.map(([a, b]) => {
       const p = onGlobe(HUBS[a]);
@@ -205,7 +205,7 @@ function routeGeometry(small) {
       const lift = 1 + angle * 0.12;
       const mid = p.clone().add(q).normalize().multiplyScalar(lift / Math.max(Math.cos(angle / 2), 0.62));
       const curve = new QuadraticBezierCurve3(p.multiplyScalar(1.002), mid, q.multiplyScalar(1.002));
-      return new TubeGeometry(curve, small ? 48 : 80, small ? 0.0026 : 0.0019, 5, false);
+      return new TubeGeometry(curve, small ? 48 : 80, width * (small ? 0.0026 : 0.0019), 5, false);
     })
   );
 }
@@ -252,9 +252,11 @@ const mix = (a, b, t) => a + (b - a) * t;
  * canvas: the canvas to draw on
  * getLayout: () => ({ w, h, x, y, r, pinned }) stage size and the resting centre and radius of the globe, in px
  * getProgress: () => 0..1, how far the visitor has scrolled through the hero
+ * tilt: camera height in degrees of latitude; routeWidth: thickness of the gold lines
+ * sunDepth: below 0 the sun moves behind the globe, which shows the night side and its city lights
  * onReady: called once the first full frame is on screen
  */
-export async function createGlobe({ canvas, small, getLayout, getProgress, onReady, onLost }) {
+export async function createGlobe({ canvas, small, getLayout, getProgress, onReady, onLost, tilt = 17, routeWidth = 1, sunDepth = 0.3, startLon = START_LON }) {
   const renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "high-performance" });
   const loader = new TextureLoader();
   const load = async (name, repeat = true) => {
@@ -307,7 +309,7 @@ export async function createGlobe({ canvas, small, getLayout, getProgress, onRea
   add(globe, hubGeometry(), {
     ...additive, side: DoubleSide, vertexShader: routeVertex, fragmentShader: hubFragment, uniforms: { uTime },
   }, 3);
-  add(globe, routeGeometry(small), {
+  add(globe, routeGeometry(small, routeWidth), {
     ...additive, vertexShader: routeVertex, fragmentShader: routeFragment, uniforms: { uTime },
   }, 4);
 
@@ -346,19 +348,19 @@ export async function createGlobe({ canvas, small, getLayout, getProgress, onRea
     // Camera distance that makes a sphere of radius 1 exactly r pixels wide on screen
     const tan = (r / (box.h / 2)) * Math.tan((FOV / 2) * DEG);
     const dist = 1 / Math.sin(Math.atan(tan));
-    const lat = (mix(17, 30, p) + look.y * 3) * DEG; // camera height
+    const lat = (mix(tilt, tilt + 13, p) + look.y * 3) * DEG; // camera height
     const lon = (mix(0, 14, p) + look.x * 5) * DEG; // camera swing
     camera.position.set(Math.sin(lon) * Math.cos(lat), Math.sin(lat), Math.cos(lon) * Math.cos(lat)).multiplyScalar(dist);
     camera.lookAt(0, 0, 0);
     camera.setViewOffset(box.w, box.h, box.w / 2 - x, box.h / 2 - y, box.w, box.h);
     camera.updateMatrixWorld();
 
-    globe.rotation.y = -(START_LON + 90) * DEG + uTime.value * SPIN + p * 1.15;
+    globe.rotation.y = -(startLon + 90) * DEG + uTime.value * SPIN + p * 1.15;
     globe.updateMatrixWorld();
     sky.rotation.y = uTime.value * 0.004 + p * 0.16;
 
     // The sun stays up and to the left of the camera, so the night side is always on the right.
-    uSunWorld.value.set(-0.72, 0.46, mix(0.3, 0.12, p)).normalize().transformDirection(camera.matrixWorld);
+    uSunWorld.value.set(-0.72, 0.46, mix(sunDepth, sunDepth - 0.18, p)).normalize().transformDirection(camera.matrixWorld);
     uEyeWorld.value.copy(camera.position);
     const inverse = globe.matrixWorld.clone().invert();
     uSun.value.copy(uSunWorld.value).transformDirection(inverse);

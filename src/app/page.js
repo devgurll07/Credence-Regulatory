@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import Reveal from "../components/Reveal";
@@ -81,8 +80,7 @@ export default function Home() {
 
       {/* CTA */}
       <section className="cr-cta">
-        <Image src="/images/home/cta-earth.webp" alt="" width={1920} height={640} sizes="100vw" />
-        <div className="mx-auto max-w-4xl px-4 py-20 text-center sm:px-6 md:py-28">
+        <div className="mx-auto max-w-4xl px-4 pt-20 text-center sm:px-6 md:pt-28">
           <h2 className="cr-title">Planning to Expand to a New Country?</h2>
           <p className="mt-4 text-white/90 sm:text-lg">
             Speak to our experts and get a clear plan for your requirement.

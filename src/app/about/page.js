@@ -141,8 +141,7 @@ export default function AboutPage() {
 
       {/* CTA */}
       <section className="cr-cta">
-        <Image src="/images/home/cta-earth.webp" alt="" width={1920} height={640} sizes="100vw" />
-        <div className="mx-auto max-w-4xl px-4 py-20 text-center sm:px-6 md:py-28">
+        <div className="mx-auto max-w-4xl px-4 pt-20 text-center sm:px-6 md:pt-28">
           <h2 className="cr-title">Let&rsquo;s Talk About Your Business</h2>
           <p className="mt-4 text-white/90 sm:text-lg">
             Share your requirement and our experts will guide you on the next steps.
@@ -155,7 +154,7 @@ export default function AboutPage() {
               href="https://wa.me/918800672422"
               target="_blank"
               rel="noopener noreferrer"
-              className="cr-nav-btn cr-line-light cr-btn-big bg-[#050b1e]/60"
+              className="cr-nav-btn cr-line-light cr-btn-big"
             >
               Chat on WhatsApp
             </a>

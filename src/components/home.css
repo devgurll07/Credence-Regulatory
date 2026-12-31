@@ -132,11 +132,40 @@
   .cr-banner::before { display: none; }
 }
 
-/* ---------- Closing call to action ---------- */
-.cr-cta { position: relative; isolation: isolate; overflow: hidden; background: #050b1e; color: #c9d2e6; }
-.cr-cta img { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
-.cr-cta::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(5, 11, 30, 0.45), rgba(5, 11, 30, 0.72)); }
-.cr-cta .cr-title { color: #fff; }
+/* ---------- Closing call to action. The globe below it belongs to the footer ---------- */
+.cr-cta { background: #050b1e; color: #c9d2e6; }
+.cr-cta .cr-title { font-size: clamp(2.1rem, 4.6vw, 4rem); color: #fff; }
+
+/* ---------- Contact page: ways to reach us ---------- */
+.cr-ways a { position: relative; display: flex; align-items: center; gap: 1.1rem; padding: 1.15rem 0.25rem; }
+.cr-ways li + li { border-top: 1px solid rgba(11, 26, 62, 0.12); }
+.cr-ways a::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  background: linear-gradient(90deg, #b98d4c, #e3c48d);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.cr-ways-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: #0b1430;
+  color: #e3c48d;
+  transition: background 0.4s ease, color 0.4s ease;
+}
+.cr-ways a > svg { flex: none; margin-left: auto; width: 1.25rem; color: #8a6424; transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+@media (hover: hover) {
+  .cr-ways a:hover::after { transform: none; }
+  .cr-ways a:hover .cr-ways-icon { background: #e3c48d; color: #0b1430; }
+  .cr-ways a:hover > svg { transform: translateX(5px); }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .cr-card, .cr-card *, .cr-card *::before, .cr-card *::after { transition: none !important; }
