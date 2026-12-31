@@ -2,6 +2,8 @@ import { Fragment } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { allServices } from "../data/allServices";
+import HeroGlobe from "./HeroGlobe";
+import "./hero.css";
 
 // Finds the real service page by keyword; falls back to /services.
 const serviceLink = (keyword) => {
@@ -97,118 +99,105 @@ function Words({ text, start = 0, className = "" }) {
   ));
 }
 
+const Arrow = () => (
+  <span className="cr-hero-arrow" aria-hidden="true">
+    <Icon><path d="M5 12h14M13 6l6 6-6 6" /></Icon>
+    <Icon><path d="M5 12h14M13 6l6 6-6 6" /></Icon>
+  </span>
+);
+
 export default function Hero() {
   return (
-    <section className="relative overflow-hidden bg-gradient-to-br from-[#faf9ff] via-[#f1f0ff] to-[#e6e9ff]">
-      {/* Soft background glow and dotted texture */}
-      <div className="pointer-events-none absolute -right-32 top-0 h-[36rem] w-[36rem] rounded-full bg-[#b8b6f9]/40 blur-3xl" />
-      <div
-        className="pointer-events-none absolute left-0 top-0 h-64 w-96 opacity-60"
-        style={{
-          backgroundImage: "radial-gradient(rgba(108,71,255,0.25) 1px, transparent 1px)",
-          backgroundSize: "14px 14px",
-          maskImage: "linear-gradient(to bottom right, black, transparent 70%)",
-          WebkitMaskImage: "linear-gradient(to bottom right, black, transparent 70%)",
-        }}
-      />
+    <section className="cr-hero">
+      <div className="cr-hero-stage">
+        <HeroGlobe />
+        <div className="cr-hero-shade" />
 
-      <div className="relative mx-auto grid max-w-[1500px] gap-x-10 px-4 pb-8 pt-10 sm:px-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:pt-16">
-        {/* Top content: badge, heading, paragraph */}
-        <div className="lg:col-start-1 lg:row-start-1 lg:self-end">
-          <div className="flex items-center gap-4">
-            <span className="inline-flex items-center gap-2 rounded-full bg-[#e9e6ff] py-1.5 pl-1.5 pr-4 text-[11px] font-semibold uppercase tracking-wide text-[#1c1a4a] sm:text-xs">
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#6c47ff] text-white">
-                <GlobeIcon className="h-4 w-4" />
-              </span>
+        <div className="mx-auto grid w-full max-w-[1500px] flex-1 content-center gap-x-6 px-5 pt-10 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:pt-0 xl:px-12">
+          {/* Badge, heading, paragraph */}
+          <div className="cr-hero-fade lg:col-start-1 lg:row-start-1 lg:self-end">
+            <p className="cr-hero-eyebrow flex items-center gap-3 text-xs font-medium leading-snug text-[#e3c48d] sm:text-sm">
               Your global business, compliance &amp; regulatory partner
-            </span>
-            <span className="hidden h-px w-20 bg-[#6c47ff]/40 sm:block" />
+            </p>
+
+            <h1 className="mt-5 text-balance font-[family-name:var(--font-playfair)] text-[2.6rem] font-medium leading-[1.06] tracking-[-0.015em] text-white sm:text-6xl lg:text-[clamp(2.75rem,min(5vw,8.4svh),5.25rem)]">
+              <Words text="Navigate" start={0} />
+              <Words text="Global Business" start={1} className="text-[#e3c48d]" />
+              <Words text="With Confidence." start={3} />
+            </h1>
+
+            <p
+              className="animate-fade-up mt-5 max-w-[34rem] text-base leading-relaxed text-[#c9d2e6] sm:text-lg"
+              style={{ animationDelay: "0.7s" }}
+            >
+              From <b className="font-semibold text-white">company setup</b> and international IP protection to{" "}
+              <b className="font-semibold text-white">regulatory compliance</b> and cross-border expansion, we help you
+              move forward with clarity.
+            </p>
           </div>
 
-          <h1 className="mt-6 font-[family-name:var(--font-playfair)] text-4xl font-bold leading-[1.1] text-[#0d0b3e] sm:text-5xl md:text-6xl xl:text-7xl">
-            <Words text="Navigate" start={0} />
-            <Words text="Global Business" start={1} className="text-[#6c47ff]" />
-            <Words text="With" start={3} />
-            <Words text="Confidence." start={4} className="text-[#6c47ff]" />
-          </h1>
-
-          <p
-            className="animate-fade-up mt-5 max-w-xl text-base leading-relaxed text-[#2a2850] sm:text-lg"
-            style={{ animationDelay: "0.7s" }}
-          >
-            From <b className="text-[#0d0b3e]">company setup</b> and international IP protection to{" "}
-            <b className="text-[#0d0b3e]">regulatory compliance</b> and cross-border expansion, we help you move
-            forward with clarity.
-          </p>
-        </div>
-
-        {/* Globe: sits between the paragraph and the buttons on mobile, on the right on desktop */}
-        <div className="slide-in-right my-2 flex justify-center lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:my-0 lg:justify-end lg:self-center">
-          <Image
-            src="/images/hero-globe-large.webp"
-            alt="Global business network"
-            width={1005}
-            height={855}
-            priority
-            sizes="(min-width: 1024px) 55vw, 90vw"
-            className="animate-float h-auto w-full max-w-[360px] motion-reduce:animate-none sm:max-w-[520px] lg:max-w-[820px] xl:max-w-[900px]"
-          />
-        </div>
-
-        {/* Bottom content: buttons and trust row */}
-        <div className="lg:col-start-1 lg:row-start-2 lg:self-start">
-          <div
-            className="animate-fade-up mt-4 flex flex-wrap gap-3 sm:gap-4 lg:mt-8"
-            style={{ animationDelay: "0.9s" }}
-          >
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 rounded-full bg-[#6c47ff] px-6 py-3 font-semibold text-white shadow-[0_10px_25px_-8px_rgba(108,71,255,0.7)] transition hover:-translate-y-0.5 hover:bg-[#5a38e6] sm:px-8 sm:py-4"
-            >
-              Talk to an Expert <span aria-hidden="true">&rarr;</span>
-            </Link>
-            <Link
-              href="/services"
-              className="inline-flex items-center gap-2 rounded-full border-2 border-[#6c47ff] px-6 py-3 font-semibold text-[#2a1a8f] transition hover:-translate-y-0.5 hover:bg-[#6c47ff] hover:text-white sm:px-8 sm:py-4"
-            >
-              Explore Our Services <span aria-hidden="true">&rarr;</span>
-            </Link>
+          {/* Globe: between the paragraph and the buttons on mobile, on the right on desktop */}
+          <div className="-my-3 flex justify-center lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:-my-32 lg:self-center">
+            <div data-globe-slot className="cr-hero-slot w-full max-w-[400px] sm:max-w-[520px] lg:w-[min(112%,88svh)] lg:max-w-none lg:shrink-0">
+              <Image
+                src="/images/hero-earth/poster.webp"
+                alt="Globe with international business routes"
+                width={1000}
+                height={1000}
+                priority
+                sizes="(min-width: 1024px) 50vw, 90vw"
+                className="cr-hero-poster"
+              />
+            </div>
           </div>
 
-          <ul
-            className="animate-fade-up mt-8 grid grid-cols-1 gap-4 sm:flex sm:flex-wrap sm:items-center sm:gap-x-6"
-            style={{ animationDelay: "1.1s" }}
+          {/* Buttons and trust row */}
+          <div className="cr-hero-fade lg:col-start-1 lg:row-start-2 lg:self-start">
+            <div
+              className="animate-fade-up mt-2 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4 lg:mt-[clamp(1.25rem,3.4svh,2rem)]"
+              style={{ animationDelay: "0.9s" }}
+            >
+              <Link href="/contact" className="cr-hero-cta cr-hero-primary">
+                <span className="cr-hero-sweep" aria-hidden="true" />
+                Talk to an Expert <Arrow />
+              </Link>
+              <Link href="/services" className="cr-hero-cta cr-hero-secondary">
+                Explore Our Services <Arrow />
+              </Link>
+            </div>
+
+            <ul
+              className="animate-fade-up mt-7 grid gap-3 sm:flex sm:flex-wrap sm:gap-x-5 lg:mt-[clamp(1rem,3svh,1.75rem)] xl:gap-x-7"
+              style={{ animationDelay: "1.1s" }}
+            >
+              {trust.map((t) => (
+                <li key={t.text} className="flex items-center gap-2.5 text-sm text-[#c9d2e6]">
+                  <t.icon className="h-5 w-5 shrink-0 text-[#e3c48d]" />
+                  {t.text}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        {/* Services bar. The space on the right is for the floating call and WhatsApp buttons. */}
+        <div className="cr-hero-fade mx-auto w-full max-w-[1500px] px-5 pb-8 pt-9 sm:px-8 lg:pb-6 lg:pr-[17rem] lg:pt-4 xl:pl-12">
+          <nav
+            aria-label="Main services"
+            className="cr-hero-services grid grid-cols-2 gap-x-4 border-t border-white/15 pt-3 sm:grid-cols-3 lg:flex lg:justify-between lg:gap-x-3"
           >
-            {trust.map((t, i) => (
-              <li key={t.text} className="flex items-center gap-6">
-                {i > 0 && <span className="hidden h-10 w-px bg-[#6c47ff]/20 sm:block" />}
-                <span className="flex items-center gap-3">
-                  <t.icon className="h-7 w-7 shrink-0 text-[#6c47ff]" />
-                  <span className="text-sm font-medium leading-snug text-[#2a2850] sm:max-w-[8rem]">{t.text}</span>
-                </span>
-              </li>
+            {bar.map((b) => (
+              <Link
+                key={b.label}
+                href={b.href}
+                className="flex min-h-11 items-center gap-2.5 text-sm font-medium text-white/90"
+              >
+                <b.icon className="h-5 w-5 shrink-0" />
+                {b.label}
+              </Link>
             ))}
-          </ul>
+          </nav>
         </div>
-      </div>
-
-      {/* Services bar */}
-      <div className="relative mx-auto max-w-6xl px-4 pb-10 sm:px-6 sm:pb-12">
-        <nav
-          aria-label="Main services"
-          className="grid grid-cols-2 gap-1 rounded-2xl bg-white/90 p-2 shadow-[0_20px_50px_-20px_rgba(60,40,160,0.35)] ring-1 ring-[#6c47ff]/10 sm:grid-cols-3 lg:grid-cols-5"
-        >
-          {bar.map((b) => (
-            <Link
-              key={b.label}
-              href={b.href}
-              className="flex items-center justify-center gap-2 rounded-xl px-2 py-3 text-xs font-medium text-[#1c1a4a] transition hover:bg-[#f1f0ff] hover:text-[#6c47ff] sm:gap-3 sm:px-4 sm:py-4 sm:text-sm"
-            >
-              <b.icon className="h-5 w-5 shrink-0 text-[#6c47ff] sm:h-6 sm:w-6" />
-              {b.label}
-            </Link>
-          ))}
-        </nav>
       </div>
     </section>
   );
