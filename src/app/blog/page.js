@@ -1,5 +1,9 @@
+import Image from "next/image";
 import Link from "next/link";
+import { ArrowRight, Search } from "lucide-react";
 import { supabase } from "../../lib/supabase";
+import "../../components/home.css";
+import "../../components/service.css";
 
 export const metadata = {
   title: "Blog | Credence Regulatory",
@@ -8,38 +12,29 @@ export const metadata = {
 
 const fields = "slug, title, excerpt, category, cover_url, published_at, featured";
 
+const day = (d) => new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+
 function Card({ p, featured = false }) {
   return (
-    <Link
-      href={`/blog/${p.slug}`}
-      className={`group relative flex flex-col overflow-hidden rounded-xl border bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl ${
-        featured ? "border-gold ring-2 ring-gold/30" : "border-gold/30"
-      }`}
-    >
-      {featured && (
-        <span className="absolute left-4 top-4 z-10 rounded-full bg-gold px-3 py-1 text-xs font-bold text-white shadow">
-          ★ Featured
-        </span>
-      )}
-      {p.cover_url ? (
-        <img src={p.cover_url} alt={p.title} className="aspect-video w-full object-cover" />
-      ) : (
-        <div className="flex aspect-video items-center justify-center bg-gradient-to-br from-navy to-navy-light text-5xl text-gold">
-          ✦
-        </div>
-      )}
-      <div className="flex flex-1 flex-col p-6">
-        {p.category && <p className="text-xs font-semibold uppercase tracking-widest text-gold">{p.category}</p>}
-        <h2 className="mt-2 text-xl font-bold text-ink group-hover:text-gold">{p.title}</h2>
-        {p.excerpt && <p className="mt-3 flex-1 text-gray-600">{p.excerpt}</p>}
-        <div className="mt-4 flex items-center justify-between text-sm">
-          <span className="text-gray-400">
-            {p.published_at &&
-              new Date(p.published_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}
+    <Link href={`/blog/${p.slug}`} className="cr-card">
+      <span className="cr-card-img block aspect-video">
+        {/* Cover images are uploaded in the admin panel, so their address can be on any site */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={p.cover_url || "/images/light/blog/blog-cover.webp"} alt="" loading="lazy" />
+      </span>
+      <span className="flex flex-1 flex-col p-6">
+        {(p.category || featured) && (
+          <span className="text-sm font-semibold text-gold">{[featured && "Featured", p.category].filter(Boolean).join(" · ")}</span>
+        )}
+        <span className="mt-1.5 block text-xl font-bold leading-snug text-ink">{p.title}</span>
+        {p.excerpt && <span className="mt-3 line-clamp-4 block leading-relaxed">{p.excerpt}</span>}
+        <span className="mt-auto flex items-center justify-between gap-3 pt-5 text-sm">
+          <span>{p.published_at && day(p.published_at)}</span>
+          <span className="inline-flex items-center gap-1.5 font-semibold text-gold">
+            Read article <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </span>
-          <span className="font-semibold text-gold">Read article →</span>
-        </div>
-      </div>
+        </span>
+      </span>
     </Link>
   );
 }
@@ -69,61 +64,67 @@ export default async function BlogPage({ searchParams }) {
   const categories = [...new Set((cats || []).map((c) => c.category).filter(Boolean))];
 
   return (
-    <main>
-      <section className="bg-gradient-to-br from-navy to-navy-light text-white">
-        <div className="mx-auto max-w-7xl px-6 py-16">
-          <p className="text-sm font-semibold uppercase tracking-widest text-gold">Insights</p>
-          <h1 className="mt-3 max-w-3xl font-[family-name:var(--font-playfair)] text-4xl font-bold md:text-5xl">
-            Guides for Doing Business Across Borders
-          </h1>
+    <main className="cr-home cr-theme">
+      <section className="cr-banner">
+        <Image src="/images/light/blog/blog-hero.webp" alt="" width={1920} height={820} sizes="100vw" priority />
+        <div className="mx-auto max-w-7xl px-4 pb-6 pt-14 sm:px-6 md:py-24 lg:py-32">
+          <div className="max-w-md lg:max-w-xl">
+            <h1>
+              Guides for Doing Business <span>Across Borders</span>
+            </h1>
+          </div>
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-6 py-12">
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <div className="flex flex-wrap gap-2">
-            <Link href="/blog" className={`rounded-full px-4 py-1 text-sm ${!category ? "bg-navy text-white" : "bg-white ring-1 ring-black/10"}`}>
-              All
-            </Link>
-            {categories.map((c) => (
-              <Link
-                key={c}
-                href={`/blog?category=${encodeURIComponent(c)}`}
-                className={`rounded-full px-4 py-1 text-sm ${category === c ? "bg-navy text-white" : "bg-white ring-1 ring-black/10"}`}
-              >
-                {c}
+      <div className="bg-white">
+        <div className="mx-auto max-w-7xl px-4 pb-20 pt-10 sm:px-6 md:pb-28">
+          {(posts.length > 0 || filtering) && (
+            <div className="cr-svc-tools">
+              <form action="/blog" className="cr-svc-search" role="search">
+                <Search aria-hidden="true" />
+                <input type="search" name="q" defaultValue={search} placeholder="Search articles" aria-label="Search articles" />
+              </form>
+              <nav className="cr-svc-tabs no-scrollbar" aria-label="Article categories">
+                <Link href="/blog" aria-current={!filtering ? "page" : undefined}>All</Link>
+                {categories.map((c) => (
+                  <Link key={c} href={`/blog?category=${encodeURIComponent(c)}`} aria-current={category === c ? "page" : undefined}>
+                    {c}
+                  </Link>
+                ))}
+              </nav>
+            </div>
+          )}
+
+          {posts.length === 0 && (
+            <div className="mx-auto max-w-xl py-14 text-center">
+              <h2 className="cr-title">{filtering ? "No articles match" : "Articles are on the way"}</h2>
+              <p className="mt-4 text-lg">
+                {filtering ? "Try another word or category." : "Until then, you can read about each service in detail."}
+              </p>
+              <Link href={filtering ? "/blog" : "/services"} className="cr-nav-btn cr-nav-solid cr-btn-big mt-7">
+                {filtering ? "Show all articles" : "See all services"} <ArrowRight aria-hidden="true" />
               </Link>
-            ))}
-          </div>
-          <form action="/blog" className="flex gap-2">
-            <input name="q" defaultValue={search} placeholder="Search articles..." className="rounded border border-gray-300 px-4 py-2 text-sm" />
-            <button className="rounded bg-gold px-4 py-2 text-sm font-semibold text-white">Search</button>
-          </form>
+            </div>
+          )}
+
+          {featured.length > 0 && (
+            <section className="pt-14">
+              <h2 className="cr-title">Featured Articles</h2>
+              <div className="mt-7 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                {featured.map((p) => <Card key={p.slug} p={p} featured />)}
+              </div>
+            </section>
+          )}
+
+          {rest.length > 0 && (
+            <section className="pt-14">
+              <h2 className="cr-title">{filtering ? `${rest.length} ${rest.length === 1 ? "article" : "articles"} found` : "Latest Articles"}</h2>
+              <div className="mt-7 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                {rest.map((p) => <Card key={p.slug} p={p} />)}
+              </div>
+            </section>
+          )}
         </div>
-
-        {posts.length === 0 && (
-          <p className="py-20 text-center text-gray-500">No articles found yet. Please check back soon.</p>
-        )}
-
-        {featured.length > 0 && (
-          <section className="mt-12">
-            <h2 className="font-[family-name:var(--font-playfair)] text-3xl font-bold text-ink">Featured Articles</h2>
-            <div className="mt-6 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-              {featured.map((p) => <Card key={p.slug} p={p} featured />)}
-            </div>
-          </section>
-        )}
-
-        {rest.length > 0 && (
-          <section className="mt-14">
-            {!filtering && featured.length > 0 && (
-              <h2 className="font-[family-name:var(--font-playfair)] text-3xl font-bold text-ink">Latest Articles</h2>
-            )}
-            <div className="mt-6 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-              {rest.map((p) => <Card key={p.slug} p={p} />)}
-            </div>
-          </section>
-        )}
       </div>
     </main>
   );

@@ -1,20 +1,36 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ArrowRight } from "lucide-react";
 import { supabase } from "../../../lib/supabase";
 import BlogContent from "../../../components/BlogContent";
 import EnquiryForm from "../../../components/EnquiryForm";
 import { allServices } from "../../../data/allServices";
-import { panelBgStyle } from "../../../data/panelBg";
+import "../../../components/home.css";
+import "../../../components/service.css";
 
 export const revalidate = 300;
 const site = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 
-// Services shown in the left sidebar. A service is included if its title contains any of these words.
+// Services shown under the article. A service is included if its title contains any of these words.
 const MAIN_SERVICE_KEYWORDS = ["lmpc", "epr", "wpc", "global", "international", "foreign"];
 const mainServices = allServices.filter((s) =>
   MAIN_SERVICE_KEYWORDS.some((k) => s.title.toLowerCase().includes(k))
 );
 const sidebarServices = mainServices.length > 0 ? mainServices : allServices;
+
+function Row({ href, title, text }) {
+  return (
+    <li>
+      <Link href={href} className="cr-svc-row">
+        <span className="min-w-0">
+          <span className="cr-svc-row-name">{title}</span>
+          {text && <span className="mt-0.5 block text-[15px] leading-snug">{text}</span>}
+        </span>
+        <ArrowRight aria-hidden="true" />
+      </Link>
+    </li>
+  );
+}
 
 async function getPost(slug) {
   const { data } = await supabase.from("blog_posts").select("*").eq("slug", slug).eq("published", true).single();
@@ -65,81 +81,65 @@ export default async function BlogPost({ params }) {
     ...(post.cover_url ? { image: post.cover_url } : {}),
   };
   const enc = encodeURIComponent;
-  const share = "rounded border border-gray-300 px-4 py-2 text-sm hover:bg-cream";
+  const share = "cr-nav-btn cr-nav-line";
 
   return (
-    <main>
+    <main className="cr-home cr-theme">
       <article>
-        <header className="bg-gradient-to-br from-navy to-navy-light text-white">
-          <div className="mx-auto max-w-[1600px] px-6 py-14">
-            {post.category && <p className="text-sm font-semibold uppercase tracking-widest text-gold">{post.category}</p>}
-            <h1 className="mt-3 max-w-4xl font-[family-name:var(--font-playfair)] text-3xl font-bold md:text-5xl">{post.title}</h1>
-            <p className="mt-4 text-sm text-gray-300">
+        <header className="cr-svc-head">
+          <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 md:py-16">
+            <nav aria-label="Breadcrumb" className="text-sm">
+              <Link href="/" className="hover:text-gold">Home</Link> / <Link href="/blog" className="hover:text-gold">Blog</Link>
+              {post.category ? ` / ${post.category}` : ""}
+            </nav>
+            <h1 className="max-w-4xl">{post.title}</h1>
+            <p className="mt-5">
               {post.author} · {new Date(post.published_at).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })} · {Math.max(1, Math.round(words / 200))} min read
             </p>
           </div>
         </header>
 
-        <div className="flex w-full flex-col gap-8 py-12 lg:flex-row lg:items-start lg:gap-10">
-          {/* Left: main services */}
-          <aside className="order-1 w-full px-4 lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:w-72 lg:shrink-0 lg:self-start lg:overflow-y-auto lg:pl-4 lg:pr-0 xl:w-80 xl:pl-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-            <div className="rounded-2xl p-5 text-white shadow-xl ring-1 ring-white/10" style={panelBgStyle}>
-              <h2 className="font-[family-name:var(--font-playfair)] text-lg font-bold">Our Services</h2>
-              <div className="mt-2 h-0.5 w-10 rounded bg-gold" />
-              <ul className="mt-4 space-y-1">
-                {sidebarServices.map((s) => (
-                  <li key={s.slug}>
-                    <Link
-                      href={`/services/${s.slug}`}
-                      className="group flex items-center justify-between rounded-lg px-3 py-2 text-sm text-gray-100 transition duration-150 hover:translate-x-1 hover:bg-white/10 hover:text-gold"
-                    >
-                      <span>{s.title}</span>
-                      <span className="opacity-0 transition group-hover:opacity-100">→</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </aside>
+        <div className="bg-white">
+          <div className="mx-auto grid max-w-7xl grid-cols-1 gap-14 px-4 py-12 sm:px-6 md:py-16 lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-16 xl:gap-20">
+            <div className="min-w-0">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              {post.cover_url && <img src={post.cover_url} alt="" className="mb-10 w-full rounded-2xl object-cover" />}
+              <BlogContent content={post.content} />
 
-          {/* Middle: blog */}
-         <div className="order-2 w-full min-w-0 px-4 lg:flex-1 lg:px-0">
-            {post.cover_url && <img src={post.cover_url} alt={post.title} className="mb-10 w-full rounded-xl object-cover shadow" />}
-            <BlogContent content={post.content} />
-
-            <div className="mt-12 flex flex-wrap items-center gap-3 border-t pt-6">
-              <span className="text-sm font-semibold text-navy">Share:</span>
-              <a className={share} target="_blank" rel="noopener noreferrer" href={`https://wa.me/?text=${enc(`${post.title} ${url}`)}`}>WhatsApp</a>
-              <a className={share} target="_blank" rel="noopener noreferrer" href={`https://www.linkedin.com/sharing/share-offsite/?url=${enc(url)}`}>LinkedIn</a>
-              <a className={share} target="_blank" rel="noopener noreferrer" href={`https://twitter.com/intent/tweet?url=${enc(url)}&text=${enc(post.title)}`}>X</a>
+              <div className="mt-12 flex flex-wrap items-center gap-3 border-t border-navy/15 pt-6">
+                <span className="font-semibold text-ink">Share:</span>
+                <a className={share} target="_blank" rel="noopener noreferrer" href={`https://wa.me/?text=${enc(`${post.title} ${url}`)}`}>WhatsApp</a>
+                <a className={share} target="_blank" rel="noopener noreferrer" href={`https://www.linkedin.com/sharing/share-offsite/?url=${enc(url)}`}>LinkedIn</a>
+                <a className={share} target="_blank" rel="noopener noreferrer" href={`https://twitter.com/intent/tweet?url=${enc(url)}&text=${enc(post.title)}`}>X</a>
+              </div>
             </div>
+
+            <aside id="enquiry" className="scroll-mt-28 space-y-6 lg:sticky lg:top-28 lg:self-start">
+              <EnquiryForm sourceBlogSlug={post.slug} />
+            </aside>
           </div>
-
-          {/* Right: enquiry form */}
-         <aside
-          id="enquiry"
-          className="order-3 w-full scroll-mt-24 px-4 pb-4 lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:w-[22rem] lg:shrink-0 lg:self-start lg:overflow-y-auto lg:pb-0 lg:pl-0 lg:pr-4 xl:w-[24rem] xl:pr-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-        >
-          <EnquiryForm sourceBlogSlug={post.slug} />
-        </aside>
         </div>
       </article>
 
       {related.length > 0 && (
-        <section className="bg-cream">
-          <div className="mx-auto max-w-5xl px-6 py-14">
-            <h2 className="font-[family-name:var(--font-playfair)] text-2xl font-bold text-navy">Related articles</h2>
-            <div className="mt-6 grid gap-6 md:grid-cols-3">
-              {related.map((r) => (
-                <Link key={r.slug} href={`/blog/${r.slug}`} className="rounded-xl bg-white p-5 shadow-sm hover:shadow-md">
-                  <h3 className="font-bold text-navy">{r.title}</h3>
-                  {r.excerpt && <p className="mt-2 text-sm text-gray-600">{r.excerpt}</p>}
-                </Link>
-              ))}
-            </div>
+        <section className="bg-white">
+          <div className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 md:pb-20">
+            <h2 className="cr-title">Related Articles</h2>
+            <ul className="cr-svc-rows mt-6">
+              {related.map((r) => <Row key={r.slug} href={`/blog/${r.slug}`} title={r.title} text={r.excerpt} />)}
+            </ul>
           </div>
         </section>
       )}
+
+      <section className="bg-cream">
+        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 md:py-20">
+          <h2 className="cr-title">Our Services</h2>
+          <ul className="cr-svc-rows mt-6">
+            {sidebarServices.map((s) => <Row key={s.slug} href={`/services/${s.slug}`} title={s.title} text={s.short} />)}
+          </ul>
+        </div>
+      </section>
 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
     </main>

@@ -1,0 +1,68 @@
+/* Styles for the services list, every service page and the blog. Classes start with "cr-svc". */
+
+/* ---------- Search and category buttons ---------- */
+.cr-svc-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem 1.5rem; }
+.cr-svc-search { position: relative; flex: 1 1 17rem; max-width: 26rem; }
+.cr-svc-search svg { position: absolute; left: 1.1rem; top: 50%; width: 1.15rem; color: #6a2cc4; transform: translateY(-50%); pointer-events: none; }
+.cr-svc-search input { width: 100%; min-height: 3.1rem; padding: 0 1.1rem 0 2.9rem; border: 1px solid rgba(11, 26, 62, 0.22); border-radius: 99px; background: #fff; color: #0b1430; }
+.cr-svc-search input::placeholder { color: #5d6784; }
+.cr-svc-tabs { display: flex; gap: 0.4rem; max-width: 100%; overflow-x: auto; padding: 3px; }
+.cr-svc-tabs > * { flex: none; display: inline-flex; align-items: center; min-height: 2.6rem; padding: 0 1.05rem; border-radius: 99px; background: #efeafe; color: #4a2196; font-size: 0.9375rem; font-weight: 600; cursor: pointer; transition: background 0.25s ease, color 0.25s ease; }
+.cr-svc-tabs > [aria-pressed="true"], .cr-svc-tabs > [aria-current="page"] { background: #6a2cc4; color: #fff; }
+
+/* ---------- Service links in rows ---------- */
+.cr-svc-group { margin-top: 2.25rem; }
+.cr-svc-group h3 { margin-bottom: 0.5rem; font-size: 1.05rem; font-weight: 700; color: #6a2cc4; }
+.cr-svc-rows { display: grid; column-gap: 3rem; }
+.cr-svc-row { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 100%; padding: 1.05rem 0; border-bottom: 1px solid rgba(11, 26, 62, 0.13); }
+.cr-svc-row-name { display: block; font-size: 1.0625rem; font-weight: 700; color: #0b1430; transition: color 0.25s ease; }
+.cr-svc-row svg { flex: none; width: 1.2rem; color: #6a2cc4; transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+.cr-svc-row::after { content: ""; position: absolute; inset: auto 0 -1px; height: 2px; background: var(--brand-line); transform: scaleX(0); transform-origin: left; transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+@media (hover: hover) {
+  .cr-svc-tabs > :not([aria-pressed="true"], [aria-current="page"]):hover { background: #ded3fd; }
+  .cr-svc-row:hover::after { transform: none; }
+  .cr-svc-row:hover svg { transform: translateX(5px); }
+  .cr-svc-row:hover .cr-svc-row-name { color: #6a2cc4; }
+}
+
+/* ---------- Service page header ---------- */
+.cr-svc-head { color: #33405f; background: radial-gradient(40rem 26rem at 100% 100%, rgba(250, 120, 181, 0.32), transparent 70%), radial-gradient(44rem 28rem at 60% 0%, rgba(45, 104, 242, 0.18), transparent 70%), linear-gradient(110deg, #f8f7ff, #dfe4ff); }
+.cr-svc-head h1 { margin-top: 1rem; font-size: clamp(2rem, 4vw, 3.35rem); font-weight: 800; line-height: 1.14; letter-spacing: -0.034em; text-wrap: balance; overflow-wrap: break-word; color: #0b1430; }
+.cr-svc-img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 1.4rem; box-shadow: 0 34px 60px -38px rgba(52, 40, 150, 0.75); }
+.cr-svc-dark::before { background: #0b1430; }
+@media (hover: hover) { .cr-svc-dark:hover { color: #fff; } }
+
+/* ---------- Service page content ---------- */
+.cr-svc-nav { margin-bottom: 3.25rem; padding: 1.35rem 1.5rem; border-radius: 1.1rem; background: #f4f2ff; }
+.cr-svc-nav ul { display: flex; flex-wrap: wrap; gap: 0 1.4rem; margin-top: 0.4rem; }
+.cr-svc-nav a { display: inline-block; padding: 0.4rem 0; font-weight: 600; color: #6a2cc4; text-underline-offset: 4px; }
+.cr-svc-nav a:hover { text-decoration: underline; }
+.cr-svc-section { scroll-margin-top: 7rem; }
+.cr-svc-section + .cr-svc-section { margin-top: clamp(3.25rem, 6vw, 4.75rem); }
+.cr-svc-section > h2 { margin-bottom: 1.5rem; font-size: clamp(1.55rem, 2.6vw, 2.1rem); font-weight: 700; line-height: 1.2; letter-spacing: -0.026em; text-wrap: balance; color: #0b1430; }
+.cr-svc-text { max-width: 44rem; font-size: 1.0625rem; line-height: 1.8; }
+.cr-svc-text p + p { margin-top: 1.1rem; }
+
+.cr-svc-points { display: grid; gap: 1.6rem 2.5rem; }
+.cr-svc-points > div { padding-top: 1.1rem; border-top: 2px solid #ddd3fb; }
+.cr-svc-points dt { font-size: 1.0625rem; font-weight: 700; color: #0b1430; }
+.cr-svc-points dd { margin-top: 0.4rem; line-height: 1.65; }
+
+.cr-svc-marked { display: grid; gap: 1.15rem 2.5rem; line-height: 1.6; }
+.cr-svc-marked li { display: flex; gap: 0.85rem; }
+.cr-svc-marked svg { flex: none; width: 1.6rem; height: 1.6rem; margin-top: 0.05rem; padding: 0.3rem; border-radius: 50%; background: #ece5ff; color: #6a2cc4; stroke-width: 3; }
+.cr-svc-marked[data-warn] svg { background: #fff0d6; color: #8f5200; stroke-width: 2.3; }
+.cr-svc-panel { padding: 1.5rem; border-radius: 1.1rem; background: #f4f2ff; }
+
+@media (min-width: 640px) {
+  .cr-svc-points, .cr-svc-marked { grid-template-columns: 1fr 1fr; }
+  .cr-svc-panel { padding: 1.9rem; }
+}
+@media (min-width: 768px) { .cr-svc-rows { grid-template-columns: 1fr 1fr; } }
+
+.cr-svc-faq details { border-bottom: 1px solid rgba(11, 26, 62, 0.14); }
+.cr-svc-faq summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.15rem 0; font-size: 1.0625rem; font-weight: 700; color: #0b1430; cursor: pointer; list-style: none; }
+.cr-svc-faq summary::-webkit-details-marker { display: none; }
+.cr-svc-faq summary::after { content: "+"; flex: none; font-size: 1.7rem; font-weight: 400; line-height: 1; color: #6a2cc4; transition: transform 0.3s ease; }
+.cr-svc-faq details[open] summary::after { transform: rotate(45deg); }
+.cr-svc-faq p { max-width: 44rem; padding-bottom: 1.4rem; line-height: 1.7; }

@@ -1,14 +1,14 @@
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import ServiceIcon from "../../../components/ServiceIcon";
+import { ArrowRight, Check, Clock, MessageCircle, TriangleAlert } from "lucide-react";
 import EnquiryForm from "../../../components/EnquiryForm";
+import { services } from "../../../data/services";
 import { allServices } from "../../../data/allServices";
 import { serviceContent, whyUs } from "../../../data/serviceContent";
-import CertificateGallery from "../../../components/CertificateGallery";
-import { certificatesFor, flipbookFor } from "../../../data/certificates";
-import CertificateFlipbook from "../../../components/CertificateFlipbook";
-
-
+import { imageFor } from "../../../data/serviceImages";
+import "../../../components/home.css";
+import "../../../components/service.css";
 
 export function generateStaticParams() {
   return allServices.map((s) => ({ slug: s.slug }));
@@ -21,78 +21,133 @@ export async function generateMetadata({ params }) {
   return { title: `${s.title} | Credence Regulatory`, description: s.short };
 }
 
-// string ya { title, text } object, dono chalte hain
+// Shown on pages whose own procedure is not written yet
+const ourProcess = [
+  { title: "Free Consultation", text: "Tell us your requirement and the documents you already have." },
+  { title: "Clear Plan", text: "We share the steps, documents and expected timeline." },
+  { title: "We Execute", text: "Our team handles the filings and follow-ups." },
+  { title: "Delivery and Support", text: "You receive the final documents and support afterwards." },
+];
+
+// Items can be a string or a { title, text } object
 const norm = (arr = []) => arr.map((x) => (typeof x === "string" ? { title: x } : x));
 
-const H2 = ({ children }) => (
-  <h2 className="font-[family-name:var(--font-playfair)] text-3xl font-bold text-navy md:text-4xl">{children}</h2>
+const Paragraphs = ({ items }) => (
+  <div className="cr-svc-text">{items.map((p) => <p key={p.slice(0, 40)}>{p}</p>)}</div>
 );
 
-function Section({ title, children }) {
-  return (
-    <section>
-      <H2>{title}</H2>
-      <div className="mt-6">{children}</div>
-    </section>
-  );
-}
+const Points = ({ items }) => (
+  <dl className="cr-svc-points">
+    {norm(items).map((it) => (
+      <div key={it.title}>
+        <dt>{it.title}</dt>
+        {it.text && <dd>{it.text}</dd>}
+      </div>
+    ))}
+  </dl>
+);
 
-function Cards({ items }) {
-  return (
-    <div className="grid gap-5 sm:grid-cols-2">
-      {norm(items).map((it) => (
-        <div key={it.title} className="rounded-xl border border-gold/30 bg-white p-6 shadow-sm">
-          <h3 className="text-xl font-bold text-navy">{it.title}</h3>
-          {it.text && <p className="mt-2 leading-relaxed text-gray-600">{it.text}</p>}
+const Marked = ({ items, icon: Icon, warn = false }) => (
+  <ul className="cr-svc-marked" data-warn={warn || undefined}>
+    {norm(items).map((it) => (
+      <li key={it.title}>
+        <Icon aria-hidden="true" />
+        <span>
+          <span className={it.text ? "block font-bold text-ink" : ""}>{it.title}</span>
+          {it.text && <span className="mt-1 block">{it.text}</span>}
+        </span>
+      </li>
+    ))}
+  </ul>
+);
+
+const Steps = ({ items }) => (
+  <ol className="cr-steps">
+    {items.map((p, i) => (
+      <li key={p.title} className="flex gap-5">
+        <span className="cr-step-no">{i + 1}</span>
+        <div className="pt-1.5">
+          <h3 className="text-lg font-bold text-ink">{p.title}</h3>
+          <p className="mt-1 leading-relaxed">{p.text}</p>
         </div>
-      ))}
-    </div>
-  );
-}
+      </li>
+    ))}
+  </ol>
+);
 
-function Pros({ items }) {
-  return (
-    <div className="grid gap-5 sm:grid-cols-2">
-      {norm(items).map((it) => (
-        <div key={it.title} className="rounded-xl border border-green-200 bg-green-50/70 p-6">
-          <h3 className="flex gap-3 text-xl font-bold text-navy">
-            <span className="text-green-600">✔</span>
-            {it.title}
-          </h3>
-          {it.text && <p className="mt-2 leading-relaxed text-gray-600">{it.text}</p>}
+// The page content as a list, so the "On this page" links always match the sections
+function sectionsOf(s) {
+  const has = (a) => Array.isArray(a) && a.length > 0;
+  const steps = s.procedure || s.process || [];
+  const who = Array.isArray(s.whoUses) ? s.whoUses : s.whoNeedsIt ? [s.whoNeedsIt] : [];
+  const overview = s.whatItIs || (s.overview ? [s.overview].flat() : []);
+
+  return [
+    has(overview) && { nav: "Overview", title: "Overview", body: <Paragraphs items={overview} /> },
+    has(steps)
+      ? { nav: "Procedure", title: "Procedure", body: <Steps items={steps} /> }
+      : { nav: "How we work", title: "How We Work With You", body: <Steps items={ourProcess} /> },
+    has(s.about) && { title: `About ${s.title}`, body: <Paragraphs items={s.about} /> },
+    has(s.included) && { nav: "What is included", title: "What Is Included", body: <Points items={s.included} /> },
+    ...(s.extra || []).map((x) => ({
+      title: x.title,
+      body: (
+        <>
+          {x.intro && <div className="mb-6"><Paragraphs items={[x.intro]} /></div>}
+          <Points items={x.items} />
+        </>
+      ),
+    })),
+    has(who) && {
+      nav: "Who it is for",
+      title: "Who Uses This Service",
+      body: who.length > 1 ? <Marked items={who} icon={Check} /> : <Paragraphs items={who} />,
+    },
+    has(s.popularDocs) && { title: "Popular Document Types We Handle", body: <Marked items={s.popularDocs} icon={Check} /> },
+    { title: "Why Use Us for This Service", body: <Points items={s.whyUs || whyUs} /> },
+    has(s.eligibility) && { nav: "Eligibility", title: "Eligibility", body: <Marked items={s.eligibility} icon={Check} /> },
+    has(s.documents) && {
+      nav: "Documents",
+      title: "Documents Required",
+      body: (
+        <>
+          <div className="cr-svc-panel">
+            <Marked items={s.documents} icon={Check} />
+            <p className="mt-6 text-[15px]">The exact list depends on your case. We confirm it after a short consultation.</p>
+          </div>
+          {has(s.documentTips) && (
+            <>
+              <h3 className="mt-9 text-lg font-bold text-ink">Tips for Your Documents</h3>
+              <ul className="mt-3 list-disc space-y-2 pl-5 leading-relaxed marker:text-gold">
+                {s.documentTips.map((t) => <li key={t}>{t}</li>)}
+              </ul>
+            </>
+          )}
+        </>
+      ),
+    },
+    has(s.importance) && { title: `Why ${s.title} Is Important`, body: <Paragraphs items={s.importance} /> },
+    has(s.advantages) && { nav: "Advantages", title: "Advantages", body: <Marked items={s.advantages} icon={Check} /> },
+    has(s.disadvantages) && { nav: "Limitations", title: "Disadvantages & Limitations", body: <Marked items={s.disadvantages} icon={TriangleAlert} warn /> },
+    has(s.mistakes) && { nav: "Common mistakes", title: "Common Mistakes to Avoid", body: <Marked items={s.mistakes} icon={TriangleAlert} warn /> },
+    s.note && { title: "Important to Know", body: <div className="cr-svc-panel"><Paragraphs items={[s.note]} /></div> },
+    has(s.faqs) && {
+      nav: "FAQs",
+      title: "Frequently Asked Questions",
+      body: (
+        <div className="cr-svc-faq">
+          {s.faqs.map((f) => (
+            <details key={f.q}>
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
         </div>
-      ))}
-    </div>
-  );
-}
-
-function Cons({ items }) {
-  return (
-    <div className="grid gap-5 sm:grid-cols-2">
-      {norm(items).map((it) => (
-        <div key={it.title} className="rounded-xl border border-amber-200 bg-amber-50 p-6">
-          <h3 className="flex gap-3 text-xl font-bold text-navy">
-            <span className="text-amber-500">⚠</span>
-            {it.title}
-          </h3>
-          {it.text && <p className="mt-2 leading-relaxed text-gray-600">{it.text}</p>}
-        </div>
-      ))}
-    </div>
-  );
-}
-
-function Checks({ items }) {
-  return (
-    <ul className="grid gap-4 sm:grid-cols-2">
-      {items.map((d) => (
-        <li key={d} className="flex gap-3 rounded-lg border border-gray-200 bg-white p-4 text-lg text-gray-700">
-          <span className="font-bold text-gold">✔</span>
-          {d}
-        </li>
-      ))}
-    </ul>
-  );
+      ),
+    },
+  ]
+    .filter(Boolean)
+    .map((x) => ({ ...x, id: x.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") }));
 }
 
 export default async function ServiceDetail({ params }) {
@@ -101,169 +156,89 @@ export default async function ServiceDetail({ params }) {
   if (!base) notFound();
 
   const s = { ...base, ...(serviceContent[slug] || {}) };
-  const overview = s.whatItIs || [s.overview || s.short];
-  const steps = s.procedure || s.process || [];
-  const who = Array.isArray(s.whoUses) ? s.whoUses : s.whoNeedsIt ? [s.whoNeedsIt] : [];
-  const related = s.group ? allServices.filter((x) => x.slug !== slug && x.group === s.group).slice(0, 6) : [];
-  const para = "text-lg leading-8 text-gray-600";
-  const book = flipbookFor(`${s.slug} ${s.title}`);
+  const sections = sectionsOf(s);
+  const links = sections.filter((x) => x.nav);
+  const related = (s.group ? allServices.filter((x) => x.group === s.group) : services).filter((x) => x.slug !== slug).slice(0, 6);
 
   return (
-    <main>
-      <section className="bg-gradient-to-br from-navy to-navy-light text-white">
-        <div className="mx-auto max-w-7xl px-6 py-16">
-          <p className="text-sm text-gray-300">
-            <Link href="/" className="hover:text-white">Home</Link> / Services{s.group ? ` / ${s.group}` : ""}
-          </p>
-          {s.icon && <span className="mt-4 block text-gold"><ServiceIcon name={s.icon} className="h-12 w-12" /></span>}
-          <h1 className="mt-4 max-w-4xl font-[family-name:var(--font-playfair)] text-4xl font-bold md:text-6xl">{s.title}</h1>
-          <p className="mt-4 max-w-2xl text-xl text-gray-200">{s.tagline || s.short}</p>
+    <main className="cr-home cr-theme">
+      {/* HEADER */}
+      <section className="cr-svc-head">
+        <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 py-10 sm:px-6 md:py-14 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
+          <div>
+            <nav aria-label="Breadcrumb" className="text-sm">
+              <Link href="/" className="hover:text-gold">Home</Link> / <Link href="/services" className="hover:text-gold">Services</Link>
+              {s.group ? ` / ${s.group}` : ""}
+            </nav>
+            <h1>{s.title}</h1>
+            <p className="mt-4 max-w-xl text-lg leading-relaxed">{s.tagline || s.short}</p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <a href="#enquiry" className="cr-nav-btn cr-btn-brand cr-svc-dark cr-btn-big">
+                Get a Free Consultation <ArrowRight aria-hidden="true" />
+              </a>
+              <a href="https://wa.me/918800672422" target="_blank" rel="noopener noreferrer" className="cr-nav-btn cr-nav-line cr-btn-big">
+                <MessageCircle aria-hidden="true" /> Chat on WhatsApp
+              </a>
+            </div>
+          </div>
+          <Image src={imageFor(s)} alt="" width={900} height={600} priority sizes="(min-width: 1024px) 580px, 100vw" className="cr-svc-img" />
         </div>
       </section>
 
-      <div className="mx-auto grid max-w-7xl gap-12 px-6 py-16 lg:grid-cols-3">
-        <div className="space-y-20 lg:col-span-2">
-          <Section title="Overview">
-            <div className="space-y-5">{overview.map((p) => <p key={p.slice(0, 40)} className={para}>{p}</p>)}</div>
-          </Section>
+      <div className="bg-white">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-14 px-4 py-14 sm:px-6 md:py-20 lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-16 xl:gap-20">
+          <div className="min-w-0">
+            {links.length > 3 && (
+              <nav aria-label="On this page" className="cr-svc-nav">
+                <p className="font-bold text-ink">On this page</p>
+                <ul>
+                  {links.map((l) => <li key={l.id}><a href={`#${l.id}`}>{l.nav}</a></li>)}
+                </ul>
+              </nav>
+            )}
 
-          {steps.length > 0 && (
-            <Section title="Procedure">
-              <ol className="space-y-6">
-                {steps.map((p, i) => (
-                  <li key={p.title} className="flex gap-5">
-                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gold text-lg font-bold text-white">{i + 1}</span>
-                    <div>
-                      <h3 className="text-xl font-bold text-navy">{p.title}</h3>
-                      <p className="mt-1 text-lg text-gray-600">{p.text}</p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-            </Section>
-          )}
+            {sections.map((x) => (
+              <section key={x.id} id={x.id} className="cr-svc-section">
+                <h2>{x.title}</h2>
+                {x.body}
+              </section>
+            ))}
+          </div>
 
-          {s.about?.length > 0 && (
-            <Section title={`About ${s.title}`}>
-              <div className="space-y-5">{s.about.map((p) => <p key={p.slice(0, 40)} className={para}>{p}</p>)}</div>
-            </Section>
-          )}
-
-          {s.included?.length > 0 && <Section title="What Is Included"><Cards items={s.included} /></Section>}
-
-          {s.extra?.map((sec) => (
-            <Section key={sec.title} title={sec.title}>
-              {sec.intro && <p className={`mb-5 ${para}`}>{sec.intro}</p>}
-              <Cards items={sec.items} />
-            </Section>
-          ))}
-
-          {who.length > 0 && <Section title="Who Uses This Service"><Checks items={who} /></Section>}
-
-          {s.popularDocs?.length > 0 && <Section title="Popular Document Types We Handle"><Checks items={s.popularDocs} /></Section>}
-
-          <Section title="Why Use Us for This Service"><Cards items={s.whyUs || whyUs} /></Section>
-
-          {s.eligibility?.length > 0 && <Section title="Eligibility"><Checks items={s.eligibility} /></Section>}
-
-          {s.documents?.length > 0 && (
-            <Section title="Documents Required">
-              <Checks items={s.documents} />
-              {s.documentTips?.length > 0 && (
-                <div className="mt-8 rounded-xl border-l-4 border-gold bg-cream p-6">
-                  <h3 className="text-xl font-bold text-navy">Tips for Your Documents</h3>
-                  <ul className="mt-3 space-y-2 text-lg text-gray-700">
-                    {s.documentTips.map((t) => (
-                      <li key={t} className="flex gap-3"><span className="text-gold">•</span>{t}</li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-              <p className="mt-4 text-sm text-gray-500">The exact list depends on your case. We confirm it after a short consultation.</p>
-            </Section>
-          )}
-
-          {s.importance?.length > 0 && (
-            <Section title={`Why ${s.title} Is Important`}>
-              <div className="space-y-5">{s.importance.map((p) => <p key={p.slice(0, 40)} className={para}>{p}</p>)}</div>
-            </Section>
-          )}
-
-          {s.advantages?.length > 0 && <Section title="Advantages"><Pros items={s.advantages} /></Section>}
-
-          {s.disadvantages?.length > 0 && <Section title="Disadvantages & Limitations"><Cons items={s.disadvantages} /></Section>}
-
-          {s.mistakes?.length > 0 && (
-            <Section title="Common Mistakes to Avoid">
-              <ul className="space-y-3">
-                {s.mistakes.map((m) => (
-                  <li key={m} className="flex gap-3 text-lg text-gray-700"><span className="text-amber-500">⚠</span>{m}</li>
-                ))}
-              </ul>
-            </Section>
-          )}
-
-          {s.note && (
-            <section className="rounded-xl border-l-4 border-gold bg-cream p-6">
-              <h2 className="text-2xl font-bold text-navy">Important to Know</h2>
-              <p className={`mt-3 ${para}`}>{s.note}</p>
-            </section>
-          )}
-
-          {s.faqs?.length > 0 && (
-            <Section title="Frequently Asked Questions">
-              <div className="space-y-3">
-                {s.faqs.map((f) => (
-                  <details key={f.q} className="group rounded-xl border border-gold/30 bg-white p-6 shadow-sm">
-                    <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-bold text-navy">
-                      {f.q}
-                      <span className="shrink-0 text-3xl leading-none text-gold transition-transform group-open:rotate-45">+</span>
-                    </summary>
-                    <p className="mt-3 text-lg text-gray-600">{f.a}</p>
-                  </details>
-                ))}
+          <aside id="enquiry" className="scroll-mt-28 space-y-5 lg:sticky lg:top-28 lg:self-start">
+            <EnquiryForm defaultService={s.title} />
+            {s.timeline && (
+              <div className="cr-svc-panel">
+                <h2 className="flex items-center gap-2 font-[700] text-ink">
+                  <Clock className="h-5 w-5 text-gold" aria-hidden="true" /> Typical Timeline
+                </h2>
+                <p className="mt-2 leading-relaxed">{s.timeline}</p>
               </div>
-            </Section>
-          )}
-
-          {related.length > 0 && (
-            <Section title="Related Services">
-              <div className="flex flex-wrap gap-3">
-                {related.map((r) => (
-                  <Link key={r.slug} href={`/services/${r.slug}`} className="rounded-full border border-gold/40 bg-white px-5 py-2 text-navy hover:bg-gold hover:text-white">
-                    {r.title}
-                  </Link>
-                ))}
-              </div>
-            </Section>
-          )}
+            )}
+          </aside>
         </div>
-
-        <aside id="enquiry" className="space-y-6 lg:sticky lg:top-24 lg:self-start">
-  <EnquiryForm defaultService={s.title} />
-
-  {s.timeline && (
-    <div className="rounded-xl border border-gold/30 bg-white p-6 shadow-sm">
-      <h3 className="text-lg font-bold text-navy">Typical Timeline</h3>
-      <p className="mt-2 text-gray-600">{s.timeline}</p>
-    </div>
-  )}
-
-  <a
-    href="https://wa.me/918800672422"
-    target="_blank"
-    rel="noopener noreferrer"
-    className="block rounded-xl bg-navy px-5 py-4 text-center font-semibold text-white hover:opacity-90"
-  >
-    Chat on WhatsApp
-  </a>
-</aside>
       </div>
-    {book ? (
-  <CertificateFlipbook pages={book.pages} title={book.title} subtitle={book.subtitle} />
-) : (
-  <CertificateGallery items={certificatesFor(`${s.slug} ${s.title}`)} />
-)}
+
+      {related.length > 0 && (
+        <section className="bg-cream">
+          <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 md:py-20">
+            <h2 className="cr-title">Related Services</h2>
+            <ul className="cr-svc-rows mt-6">
+              {related.map((r) => (
+                <li key={r.slug}>
+                  <Link href={`/services/${r.slug}`} className="cr-svc-row">
+                    <span className="min-w-0">
+                      <span className="cr-svc-row-name">{r.title}</span>
+                      <span className="mt-0.5 block text-[15px] leading-snug">{r.short}</span>
+                    </span>
+                    <ArrowRight aria-hidden="true" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
     </main>
   );
 }
