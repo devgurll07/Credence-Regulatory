@@ -66,3 +66,17 @@
 .cr-svc-faq summary::after { content: "+"; flex: none; font-size: 1.7rem; font-weight: 400; line-height: 1; color: #6a2cc4; transition: transform 0.3s ease; }
 .cr-svc-faq details[open] summary::after { transform: rotate(45deg); }
 .cr-svc-faq p { max-width: 44rem; padding-bottom: 1.4rem; line-height: 1.7; }
+
+/* ---------- Country pages ---------- */
+.cr-land { display: flex; align-items: center; gap: 0.85rem; height: 100%; padding: 0.85rem; border-radius: 1rem; background: #f4f2ff; font-weight: 700; line-height: 1.3; color: #0b1430; transition: background 0.25s ease, color 0.25s ease; }
+.cr-land img { flex: none; width: 3rem; height: 3rem; border-radius: 0.6rem; box-shadow: 0 0 0 1px rgba(11, 26, 62, 0.14); }
+@media (hover: hover) { .cr-land:hover { background: #e3daff; color: #4a2196; } }
+.cr-land-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 1.75rem 1.5rem; }
+.cr-land-facts dt { font-size: 0.9375rem; }
+.cr-land-facts dd { margin-top: 0.2rem; font-size: clamp(1.1rem, 1.8vw, 1.4rem); font-weight: 700; line-height: 1.3; letter-spacing: -0.015em; color: #4a2196; }
+.cr-land-service { display: grid; gap: 1rem 3rem; padding: 2.25rem 0; border-bottom: 1px solid rgba(11, 26, 62, 0.14); scroll-margin-top: 6rem; }
+.cr-land-service h3 { font-size: 1.35rem; font-weight: 700; line-height: 1.25; letter-spacing: -0.018em; text-wrap: balance; color: #0b1430; }
+@media (min-width: 900px) {
+  .cr-land-facts { grid-template-columns: repeat(4, 1fr); }
+  .cr-land-service { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+}

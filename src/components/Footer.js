@@ -8,6 +8,7 @@ import "./footer.css";
 const company = [
   { href: "/about", title: "About" },
   { href: "/services", title: "All Services" },
+  { href: "/countries", title: "Countries" },
   { href: "/blog", title: "Blog" },
   { href: "/certificates", title: "Certificates" },
   { href: "/contact", title: "Contact" },

@@ -146,21 +146,21 @@ export default function Stats() {
           <p className="mt-3 sm:text-lg">Building Compliance. Enabling Growth. Creating Global Opportunities.</p>
         </div>
 
-        <div className="cr-numbers cr-panel mt-10 md:mt-12">
-          <dl className="grid divide-y divide-white/10 md:grid-cols-3 md:divide-x md:divide-y-0">
+        <div className="cr-numbers mt-10 md:mt-12">
+          <dl className="grid divide-y divide-navy/10 md:grid-cols-3 md:divide-x md:divide-y-0">
             {IMPACT_STATS.map((s) => (
               <div key={s.label} className="flex flex-col px-6 py-8 text-center md:py-11">
-                <dt className="order-2 mt-3 font-semibold text-white">{s.label}</dt>
+                <dt className="order-2 mt-2 text-lg font-bold text-ink">{s.label}</dt>
                 <dd className="cr-number order-1 text-5xl lg:text-6xl">{s.value}</dd>
-                <dd className="order-3 mt-1 text-sm text-white/90">{s.sub}</dd>
+                <dd className="order-3 mt-1">{s.sub}</dd>
               </div>
             ))}
           </dl>
-          <dl className="grid grid-cols-2 gap-y-5 border-t border-white/10 bg-white/10 px-4 py-6 sm:grid-cols-4">
+          <dl className="grid grid-cols-2 gap-y-5 bg-[#eeebff] px-4 py-6 sm:grid-cols-4">
             {TRUST_METRICS.map((m) => (
               <div key={m.label} className="flex flex-col text-center">
                 <dt className="order-2 mt-0.5 text-sm">{m.label}</dt>
-                <dd className="order-1 text-2xl font-semibold text-white">{m.value}</dd>
+                <dd className="order-1 text-2xl font-bold text-[#4a2196]">{m.value}</dd>
               </div>
             ))}
           </dl>

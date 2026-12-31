@@ -97,7 +97,8 @@ function IconBox({ icon, top = false }) {
   );
 }
 
-export default function EnquiryForm({ defaultService = "", sourceBlogSlug = null }) {
+// options: list of texts for the service dropdown. Empty = all services of the website.
+export default function EnquiryForm({ defaultService = "", sourceBlogSlug = null, options = null }) {
   const [status, setStatus] = useState("idle"); // idle | sending | success | error
   const [iso, setIso] = useState("IN");
 
@@ -229,8 +230,8 @@ export default function EnquiryForm({ defaultService = "", sourceBlogSlug = null
                   <IconBox icon={<BriefcaseIcon />} />
                   <select name="service" required defaultValue={defaultService} className={inputCls}>
                     <option value="" disabled>Select your requirement</option>
-                    {allServices.map((s) => (
-                      <option key={s.slug} value={s.title}>{s.title}</option>
+                    {(options || allServices.map((s) => s.title)).map((t) => (
+                      <option key={t} value={t}>{t}</option>
                     ))}
                   </select>
                 </span>

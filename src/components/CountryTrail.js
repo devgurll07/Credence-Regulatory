@@ -152,7 +152,7 @@ export default function CountryTrail() {
                   move.current.target += distance(i, move.current.target);
                 }}
               >
-                <Image src={largeFlag(c)} alt="" width={640} height={640} sizes="(min-width: 1024px) 320px, 60vw" draggable={false} />
+                <Image src={largeFlag(c)} alt="" width={640} height={640} sizes="(min-width: 1300px) 208px, 40vw" draggable={false} />
               </Link>
             </li>
           ))}
@@ -173,6 +173,7 @@ export default function CountryTrail() {
             {playing ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}
           </button>
         </div>
+        <Link href="/countries" className="mt-5 inline-block py-2 font-semibold text-gold underline-offset-4 hover:underline">See all countries</Link>
       </div>
     </section>
   );

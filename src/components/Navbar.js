@@ -27,6 +27,7 @@ const tabs = [
         title: "Company",
         items: [
           { href: "/about", title: "About Us" },
+          { href: "/countries", title: "Countries" },
           { href: "/blog", title: "Blog" },
           { href: "/contact", title: "Contact" },
         ],

@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, Check, Clock, MessageCircle, TriangleAlert } from "lucide-react";
+import { Faq, Marked, Paragraphs, Points, Steps } from "../../../components/ServiceBlocks";
 import EnquiryForm from "../../../components/EnquiryForm";
 import { services } from "../../../data/services";
 import { allServices } from "../../../data/allServices";
@@ -28,52 +29,6 @@ const ourProcess = [
   { title: "We Execute", text: "Our team handles the filings and follow-ups." },
   { title: "Delivery and Support", text: "You receive the final documents and support afterwards." },
 ];
-
-// Items can be a string or a { title, text } object
-const norm = (arr = []) => arr.map((x) => (typeof x === "string" ? { title: x } : x));
-
-const Paragraphs = ({ items }) => (
-  <div className="cr-svc-text">{items.map((p) => <p key={p.slice(0, 40)}>{p}</p>)}</div>
-);
-
-const Points = ({ items }) => (
-  <dl className="cr-svc-points">
-    {norm(items).map((it) => (
-      <div key={it.title}>
-        <dt>{it.title}</dt>
-        {it.text && <dd>{it.text}</dd>}
-      </div>
-    ))}
-  </dl>
-);
-
-const Marked = ({ items, icon: Icon, warn = false }) => (
-  <ul className="cr-svc-marked" data-warn={warn || undefined}>
-    {norm(items).map((it) => (
-      <li key={it.title}>
-        <Icon aria-hidden="true" />
-        <span>
-          <span className={it.text ? "block font-bold text-ink" : ""}>{it.title}</span>
-          {it.text && <span className="mt-1 block">{it.text}</span>}
-        </span>
-      </li>
-    ))}
-  </ul>
-);
-
-const Steps = ({ items }) => (
-  <ol className="cr-steps">
-    {items.map((p, i) => (
-      <li key={p.title} className="flex gap-5">
-        <span className="cr-step-no">{i + 1}</span>
-        <div className="pt-1.5">
-          <h3 className="text-lg font-bold text-ink">{p.title}</h3>
-          <p className="mt-1 leading-relaxed">{p.text}</p>
-        </div>
-      </li>
-    ))}
-  </ol>
-);
 
 // The page content as a list, so the "On this page" links always match the sections
 function sectionsOf(s) {
@@ -134,16 +89,7 @@ function sectionsOf(s) {
     has(s.faqs) && {
       nav: "FAQs",
       title: "Frequently Asked Questions",
-      body: (
-        <div className="cr-svc-faq">
-          {s.faqs.map((f) => (
-            <details key={f.q}>
-              <summary>{f.q}</summary>
-              <p>{f.a}</p>
-            </details>
-          ))}
-        </div>
-      ),
+      body: <Faq items={s.faqs} />,
     },
   ]
     .filter(Boolean)
