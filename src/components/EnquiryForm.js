@@ -91,11 +91,11 @@ const CheckIcon = (p) => (
 );
 
 const inputCls =
-  "w-full rounded-lg border border-[#dcd9f7] bg-[#f8f7ff] py-2 pl-9 pr-3 text-sm text-[#0d0b3e] placeholder:text-[#9a98c0] outline-none transition focus:border-[#6c47ff] focus:bg-white focus:ring-2 focus:ring-[#6c47ff]/20";
+  "w-full rounded-lg border border-[#0b1a3e]/20 bg-white py-2.5 pl-9 pr-3 text-sm text-[#0b1430] placeholder:text-[#5d6784] outline-none transition focus:border-[#b98d4c] focus:ring-2 focus:ring-[#e3c48d]/50";
 
 function Label({ text, required }) {
   return (
-    <span className="mb-1 block text-xs font-semibold text-[#0d0b3e]">
+    <span className="mb-1 block text-[13px] font-semibold text-[#0b1430]">
       {text} {required && <span className="text-red-500">*</span>}
     </span>
   );
@@ -104,7 +104,7 @@ function Label({ text, required }) {
 function IconBox({ icon, top = false }) {
   return (
     <span
-      className={`pointer-events-none absolute left-3 text-[#7b78a8] ${top ? "top-3" : "top-1/2 -translate-y-1/2"}`}
+      className={`pointer-events-none absolute left-3 text-[#8a6424] ${top ? "top-3" : "top-1/2 -translate-y-1/2"}`}
     >
       {icon}
     </span>
@@ -146,29 +146,30 @@ export default function EnquiryForm({ defaultService = "", sourceBlogSlug = null
   }
 
   return (
-    <div className="overflow-hidden rounded-2xl bg-gradient-to-br from-[#0b0a35] to-[#1c1a5e] shadow-xl">
+    <div className="cr-theme overflow-hidden rounded-2xl bg-[linear-gradient(180deg,#0d1c44,#050b1e)] shadow-xl ring-1 ring-[#e3c48d]/30">
       {/* Header */}
-      <div className="relative overflow-hidden px-4 pb-4 pt-4">
+      <div className="relative overflow-hidden px-5 pb-5 pt-5">
         <Image
-          src="/images/form-skyline.webp"
+          src="/images/hero-earth/poster.webp"
           alt=""
-          width={177}
-          height={268}
-          className="pointer-events-none absolute bottom-0 right-0 h-full w-auto"
+          width={1000}
+          height={1000}
+          sizes="190px"
+          className="pointer-events-none absolute -bottom-12 -right-16 w-48 max-w-none mix-blend-lighten"
         />
         <div className="relative">
           <div className="flex items-center justify-between gap-2">
-            <span className="inline-flex rounded-md bg-white px-2 py-1">
-              <Image src="/logo.png" alt="Credence Regulatory" width={110} height={30} className="h-auto w-24" />
+            <span className="inline-flex rounded-md bg-white px-2.5 py-1.5">
+              <Image src="/logo-nav.png" alt="Credence Regulatory" width={592} height={180} sizes="110px" className="h-auto w-24" />
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#8a72ff] bg-[#6c47ff]/30 px-2.5 py-1 text-[11px] font-semibold text-white">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#e3c48d]/70 bg-[#050b1e]/70 px-2.5 py-1 text-xs font-semibold text-[#e3c48d]">
               <CheckIcon className="h-3.5 w-3.5" /> Free Consultation
             </span>
           </div>
-          <h3 className="mt-3 max-w-[75%] font-[family-name:var(--font-playfair)] text-xl font-bold leading-tight text-white">
-            Get Expert Help for Your <span className="text-[#a592ff]">Business</span>
+          <h3 className="mt-3 max-w-[75%] font-[family-name:var(--font-playfair)] text-2xl font-medium leading-tight text-white">
+            Get Expert Help for Your <span className="text-[#e3c48d]">Business</span>
           </h3>
-          <p className="mt-1.5 max-w-[72%] text-xs leading-snug text-white/80">
+          <p className="mt-1.5 max-w-[70%] text-[13px] leading-snug text-[#dbe2f1]">
             Tell us what you need. Our experts will help you find the right solution.
           </p>
         </div>
@@ -178,24 +179,24 @@ export default function EnquiryForm({ defaultService = "", sourceBlogSlug = null
       <div className="mx-3 rounded-xl bg-white p-4 shadow-lg">
         {status === "success" ? (
           <div className="py-8 text-center">
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#6c47ff] text-white">
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#0b1430] text-[#e3c48d]">
               <CheckIcon className="h-7 w-7" />
             </div>
-            <h4 className="mt-4 text-lg font-bold text-[#0d0b3e]">Thank you!</h4>
-            <p className="mt-1 text-sm text-[#5a5880]">Our team will contact you shortly.</p>
-            <button type="button" onClick={() => setStatus("idle")} className="mt-4 text-sm font-medium text-[#6c47ff] underline">
+            <h4 className="mt-4 text-lg font-bold text-[#0b1430]">Thank you!</h4>
+            <p className="mt-1 text-sm text-[#3b4562]">Our team will contact you shortly.</p>
+            <button type="button" onClick={() => setStatus("idle")} className="mt-4 text-sm font-semibold text-[#8a6424] underline">
               Send another enquiry
             </button>
           </div>
         ) : (
           <>
             <div className="flex items-center gap-3">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#6c47ff] text-white">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#0b1430] text-[#e3c48d]">
                 <UsersIcon className="h-5 w-5" />
               </span>
               <div>
-                <h4 className="text-sm font-bold leading-tight text-[#0d0b3e]">Let&rsquo;s Discuss Your Requirements</h4>
-                <p className="text-[11px] leading-snug text-[#5a5880]">Fill in the details and our team will get in touch.</p>
+                <h4 className="text-[15px] font-bold leading-tight text-[#0b1430]">Let&rsquo;s Discuss Your Requirements</h4>
+                <p className="mt-0.5 text-xs leading-snug text-[#3b4562]">Fill in the details and our team will get in touch.</p>
               </div>
             </div>
 
@@ -215,7 +216,7 @@ export default function EnquiryForm({ defaultService = "", sourceBlogSlug = null
                     value={iso}
                     onChange={(e) => setIso(e.target.value)}
                     aria-label="Country code"
-                    className="w-[5.4rem] shrink-0 rounded-lg border border-[#dcd9f7] bg-[#f8f7ff] px-2 py-2 text-sm text-[#0d0b3e] outline-none focus:border-[#6c47ff]"
+                    className="w-[5.4rem] shrink-0 rounded-lg border border-[#0b1a3e]/20 bg-white px-2 py-2.5 text-sm text-[#0b1430] outline-none focus:border-[#b98d4c] focus:ring-2 focus:ring-[#e3c48d]/50"
                   >
                     {COUNTRIES.map((c) => (
                       <option key={c.iso} value={c.iso}>
@@ -271,7 +272,7 @@ export default function EnquiryForm({ defaultService = "", sourceBlogSlug = null
               <button
                 type="submit"
                 disabled={status === "sending"}
-                className="flex w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#5a38e6] to-[#7c5cff] px-4 py-2.5 text-sm font-semibold text-white shadow-md transition hover:brightness-110 disabled:opacity-60"
+                className="cr-nav-btn cr-nav-solid w-full !min-h-12 disabled:opacity-60"
               >
                 {status === "sending" ? "Sending..." : "Request My Free Consultation"}
                 {status !== "sending" && <span aria-hidden="true">&rarr;</span>}
@@ -282,22 +283,22 @@ export default function EnquiryForm({ defaultService = "", sourceBlogSlug = null
               )}
             </form>
 
-            <ul className="mt-3 grid grid-cols-3 divide-x divide-[#e6e4fb] text-[10px] leading-tight text-[#2a2850]">
+            <ul className="mt-3 grid grid-cols-3 divide-x divide-[#0b1a3e]/10 text-[11px] leading-tight text-[#3b4562]">
               <li className="flex items-center gap-1.5 pr-2">
-                <ShieldIcon className="h-5 w-5 shrink-0 text-[#6c47ff]" /> 100% Confidential
+                <ShieldIcon className="h-5 w-5 shrink-0 text-[#8a6424]" /> 100% Confidential
               </li>
               <li className="flex items-center gap-1.5 px-2">
-                <UsersIcon className="h-5 w-5 shrink-0 text-[#6c47ff]" /> Professional Support
+                <UsersIcon className="h-5 w-5 shrink-0 text-[#8a6424]" /> Professional Support
               </li>
               <li className="flex items-center gap-1.5 pl-2">
-                <BoltIcon className="h-5 w-5 shrink-0 text-[#6c47ff]" /> Quick Response
+                <BoltIcon className="h-5 w-5 shrink-0 text-[#8a6424]" /> Quick Response
               </li>
             </ul>
           </>
         )}
       </div>
 
-      <p className="px-4 py-2.5 text-center text-[11px] text-white/70">Trusted by Businesses Worldwide</p>
+      <p className="px-4 py-2.5 text-center text-xs text-[#c9d2e6]">Trusted by Businesses Worldwide</p>
     </div>
   );
 }

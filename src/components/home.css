@@ -1,7 +1,7 @@
-/* Navy and gold theme for the home page sections, footer and floating buttons.
-   Classes start with "cr-". Other pages are not affected. */
+/* Navy and gold theme for the pages that use className="cr-home" on <main>, plus the footer and
+   floating buttons. Classes start with "cr-", so pages without them are not affected. */
 
-/* The shared colour names get navy and gold values inside the home page only */
+/* The shared colour names get navy and gold values inside these pages only */
 .cr-home {
   --color-ink: #0b1430;
   --color-navy: #0b1a3e;
@@ -118,6 +118,18 @@
   font-size: 1.15rem;
   font-variant-numeric: lining-nums;
   box-shadow: 0 0 0 4px #fff, 0 0 0 5px #cda464;
+}
+
+/* ---------- Page header with an image ---------- */
+.cr-banner { position: relative; isolation: isolate; overflow: hidden; background: #050b1e; color: #dbe2f1; }
+.cr-banner img { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; object-position: 100% 50%; }
+.cr-banner::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(5, 11, 30, 0.88) 0%, rgba(5, 11, 30, 0.6) 40%, transparent 62%); }
+.cr-banner h1 { font-family: var(--font-playfair); font-size: clamp(2.3rem, 4.6vw, 4rem); font-weight: 500; line-height: 1.1; letter-spacing: -0.015em; text-wrap: balance; color: #fff; }
+.cr-banner h1 span { color: #e3c48d; }
+@media (max-width: 767px) {
+  .cr-banner { padding-bottom: 60vw; }
+  .cr-banner img { inset: auto 0 0; height: 68vw; object-position: 92% 50%; mask-image: linear-gradient(180deg, transparent, #000 25%); }
+  .cr-banner::before { display: none; }
 }
 
 /* ---------- Closing call to action ---------- */
