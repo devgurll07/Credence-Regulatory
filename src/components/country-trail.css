@@ -1,0 +1,21 @@
+/* Moving country flags on the home page. Every class starts with "cr-trail". */
+
+.cr-trail { overflow: hidden; padding: clamp(4rem, 8vw, 6rem) 0 clamp(3rem, 6vw, 4.5rem); background: linear-gradient(180deg, #ffffff, #f3f5fa); }
+
+.cr-trail-stage { --card: clamp(11rem, 25vw, 20rem); margin-top: clamp(1.5rem, 4vw, 3rem); cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.cr-trail-stage:active { cursor: grabbing; }
+.cr-trail-stage ul { position: relative; isolation: isolate; height: calc(var(--card) + 4.5rem); }
+.cr-trail-stage li { position: absolute; left: calc(50% - var(--card) / 2); top: 1rem; width: var(--card); height: var(--card); will-change: transform; }
+.cr-trail-stage a { display: block; height: 100%; border-radius: 6%; box-shadow: 0 0 0 1px rgba(11, 26, 62, 0.1), 0 26px 40px -22px rgba(11, 20, 48, 0.6); transition: box-shadow 0.35s ease; }
+.cr-trail-stage img { width: 100%; height: 100%; border-radius: inherit; }
+.cr-trail-stage a:focus-visible { outline-offset: 5px; }
+@media (hover: hover) {
+  .cr-trail-stage a:hover { box-shadow: 0 0 0 4px #8b3bea, 0 30px 44px -20px rgba(74, 47, 200, 0.75); }
+}
+
+.cr-trail-name { font-size: clamp(1.6rem, 3vw, 2.25rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; color: #0b1430; }
+.cr-trail-btn { display: grid; place-items: center; flex: none; width: 2.9rem; height: 2.9rem; border-radius: 50%; background: #fff; color: #6a2cc4; box-shadow: 0 0 0 1px rgba(11, 26, 62, 0.16); cursor: pointer; transition: background 0.3s ease, color 0.3s ease; }
+.cr-trail-btn svg { width: 1.2rem; height: 1.2rem; }
+@media (hover: hover) {
+  .cr-trail-btn:hover { background: #6a2cc4; color: #fff; }
+}

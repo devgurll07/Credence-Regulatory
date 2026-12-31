@@ -15,15 +15,15 @@
 
 .cr-title {
   font-family: var(--font-playfair);
-  font-size: clamp(1.9rem, 3.6vw, 3rem);
-  font-weight: 500;
-  line-height: 1.14;
-  letter-spacing: -0.01em;
+  font-size: clamp(1.8rem, 3.2vw, 2.7rem);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.028em;
   text-wrap: balance;
   color: #0b1430;
 }
 /* The shared FAQ heading, matched to the other headings on this page */
-.cr-home h2.font-bold { font-size: clamp(1.9rem, 3.6vw, 3rem); font-weight: 500; line-height: 1.14; letter-spacing: -0.01em; }
+.cr-home h2.font-bold { font-size: clamp(1.8rem, 3.2vw, 2.7rem); font-weight: 700; line-height: 1.18; letter-spacing: -0.028em; }
 .cr-title + p { text-wrap: balance; }
 /* Colour panels: white text on the logo blue and purple */
 .cr-panel { background: radial-gradient(40rem 22rem at 100% 0%, rgba(250, 120, 181, 0.45), transparent 70%), linear-gradient(110deg, #2558d8, #7a2fd6); color: #fff; }
@@ -51,7 +51,7 @@
 
 /* ---------- Numbers ---------- */
 .cr-numbers { border-radius: 1.25rem; overflow: hidden; box-shadow: 0 30px 60px -35px rgba(74, 47, 200, 0.7); }
-.cr-number { font-family: var(--font-playfair); font-variant-numeric: lining-nums; line-height: 1; color: #fff; }
+.cr-number { font-family: var(--font-playfair); font-weight: 700; letter-spacing: -0.035em; font-variant-numeric: lining-nums; line-height: 1; color: #fff; }
 
 /* ---------- Service cards with images ---------- */
 .cr-card {
@@ -110,7 +110,8 @@
   background: #0b1430;
   color: #b9a4ff;
   font-family: var(--font-playfair);
-  font-size: 1.15rem;
+  font-size: 1.1rem;
+  font-weight: 700;
   font-variant-numeric: lining-nums;
   box-shadow: 0 0 0 4px #fff, 0 0 0 5px #a77bf0;
 }
@@ -119,7 +120,7 @@
 .cr-banner { position: relative; isolation: isolate; overflow: hidden; background: #dfe4ff; color: #33405f; }
 .cr-banner img { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; object-position: 100% 50%; }
 .cr-banner::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.55) 40%, transparent 60%); }
-.cr-banner h1 { font-family: var(--font-playfair); font-size: clamp(2.3rem, 4.6vw, 4rem); font-weight: 500; line-height: 1.1; letter-spacing: -0.015em; text-wrap: balance; color: #0b1430; }
+.cr-banner h1 { font-family: var(--font-playfair); font-size: clamp(2.15rem, 4.1vw, 3.6rem); font-weight: 800; line-height: 1.14; letter-spacing: -0.034em; text-wrap: balance; color: #0b1430; }
 .cr-banner h1 span { color: #6a2cc4; }
 @media (max-width: 767px) {
   .cr-banner { padding-bottom: 60vw; }
@@ -129,7 +130,7 @@
 
 /* ---------- Closing call to action. The globe below it belongs to the footer ---------- */
 .cr-cta { background: #101a4d; color: #fff; }
-.cr-cta .cr-title { font-size: clamp(2.1rem, 4.6vw, 4rem); color: #fff; }
+.cr-cta .cr-title { font-size: clamp(2rem, 4.1vw, 3.6rem); color: #fff; }
 
 /* ---------- Contact page: ways to reach us ---------- */
 .cr-ways a { position: relative; display: flex; align-items: center; gap: 1.1rem; padding: 1.15rem 0.25rem; }

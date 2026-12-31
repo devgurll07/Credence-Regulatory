@@ -4,6 +4,7 @@ import Reveal from "../components/Reveal";
 import VideoBox from "../components/VideoBox";
 import ServicesGrid from "../components/ServicesGrid";
 import Stats from "../components/Stats";
+import CountryTrail from "../components/CountryTrail";
 import Testimonials from "../components/Testimonials";
 import FaqSection from "../components/FaqSection";
 import ReviewForm from "../components/ReviewForm";
@@ -35,6 +36,7 @@ export default function Home() {
   return (
     <main className="cr-home cr-theme">
       <Hero />
+      <CountryTrail />
       <Stats />
       <ClientLogos />
       <Testimonials />

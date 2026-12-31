@@ -1,0 +1,49 @@
+/* Styles for CountryPicker.js. Every class starts with "cr-pick". */
+
+.cr-pick-row { position: relative; }
+.cr-pick-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  min-height: 3.1rem;
+  padding: 0 0.85rem 0 1rem;
+  border: 1px solid rgba(11, 26, 62, 0.22);
+  border-radius: 0.8rem;
+  background: #fff;
+  color: #0b1430;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.cr-pick-btn:hover, .cr-pick-btn[aria-expanded="true"] { border-color: #8b3bea; }
+.cr-pick-btn[aria-expanded="true"] { box-shadow: 0 0 0 4px rgba(139, 59, 234, 0.16); }
+.cr-pick-arrow { flex: none; margin-left: auto; width: 1.1rem; height: 1.1rem; color: #6a2cc4; transition: transform 0.25s ease; }
+.cr-pick-flag { flex: none; width: 1.5rem; height: 1.125rem; border-radius: 3px; box-shadow: 0 0 0 1px rgba(11, 26, 62, 0.14); }
+
+.cr-pick-panel {
+  position: absolute;
+  inset: calc(100% + 0.4rem) 0 auto;
+  z-index: 30;
+  overflow: hidden;
+  border-radius: 0.9rem;
+  background: #fff;
+  color: #0b1430;
+  box-shadow: 0 0 0 1px rgba(11, 26, 62, 0.12), 0 26px 50px -20px rgba(30, 22, 100, 0.5);
+}
+.cr-pick-search { position: relative; padding: 0.6rem 0.6rem 0; }
+.cr-pick-search svg { position: absolute; left: 1.35rem; top: calc(50% + 0.3rem); width: 1.05rem; color: #6a2cc4; transform: translateY(-50%); }
+.cr-pick-search input { width: 100%; min-height: 2.75rem; padding: 0 0.9rem 0 2.5rem; border-radius: 0.6rem; background: #f3f4fc; outline-offset: -2px; }
+.cr-pick-search input::placeholder { color: #56607c; }
+.cr-pick-chips { display: flex; gap: 0.35rem; overflow-x: auto; padding: 0.6rem; }
+.cr-pick-chips button { flex: none; min-height: 2rem; padding: 0 0.75rem; border-radius: 99px; background: #efeafe; color: #4a2196; font-size: 0.8125rem; font-weight: 600; cursor: pointer; }
+.cr-pick-chips button[aria-pressed="true"] { background: #6a2cc4; color: #fff; }
+.cr-pick-list { max-height: 13.5rem; overflow-y: auto; overscroll-behavior: contain; padding: 0 0.4rem 0.4rem; font-size: 0.9375rem; }
+.cr-pick-list li { display: flex; align-items: center; gap: 0.7rem; min-height: 2.6rem; padding: 0.3rem 0.65rem; border-radius: 0.55rem; cursor: pointer; }
+.cr-pick-list li:hover, .cr-pick-list li[data-active] { background: #f0ecff; }
+.cr-pick-list li[aria-selected="true"] { font-weight: 600; color: #6a2cc4; }
+
+/* Smaller version for the enquiry form */
+.cr-pick-small .cr-pick-btn { min-height: 0; height: 100%; gap: 0.4rem; padding: 0 0.5rem; border-radius: 0.5rem; font-size: 0.875rem; }
+.cr-pick-small .cr-pick-flag { width: 1.25rem; height: 0.94rem; }
+.cr-pick-small .cr-pick-arrow { width: 0.95rem; }

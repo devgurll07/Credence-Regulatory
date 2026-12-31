@@ -7,6 +7,7 @@ import { Mail, Phone, User } from "lucide-react";
 import { supabaseBrowser } from "../lib/supabaseClient";
 import AuthShell from "./AuthShell";
 import { Field, PasswordField } from "./AuthFields";
+import CountryPicker, { findCountry } from "./CountryPicker";
 
 const OAUTH = process.env.NEXT_PUBLIC_ENABLE_OAUTH === "true";
 
@@ -51,18 +52,25 @@ export default function AuthCard({ mode = "login" }) {
   const [info, setInfo] = useState("");
   const [loading, setLoading] = useState(false);
   const [pw, setPw] = useState("");
+  const [country, setCountry] = useState("");
+  const [dial, setDial] = useState(""); // empty = same as the chosen country
+
+  const dialIso = dial || country || "IN";
 
   async function handleSubmit(e) {
     e.preventDefault();
     setError("");
     setInfo("");
     const f = Object.fromEntries(new FormData(e.target));
+    const home = findCountry(country);
+    const number = String(f.phone || "").trim();
     const email = String(f.email || "").trim().toLowerCase();
 
     if (mode === "signup") {
       if (String(f.password).length < 8) return setError("Password must be at least 8 characters.");
       if (f.password !== f.confirm) return setError("Passwords do not match.");
-      if (f.phone && !/^[+0-9\s-]{7,20}$/.test(String(f.phone))) return setError("Please enter a valid phone number.");
+      if (!home) return setError("Please select your country.");
+      if (number && !/^[+0-9\s-]{6,20}$/.test(number)) return setError("Please enter a valid phone number.");
     }
 
     setLoading(true);
@@ -79,7 +87,10 @@ export default function AuthCard({ mode = "login" }) {
           options: {
             data: {
               full_name: String(f.name || "").trim().slice(0, 100),
-              phone: String(f.phone || "").trim().slice(0, 25),
+              phone: number && (number.startsWith("+") ? number : `${findCountry(dialIso).dial} ${number}`).slice(0, 25),
+              country: home.name,
+              country_code: home.iso,
+              continent: home.continent,
             },
           },
         });
@@ -129,7 +140,22 @@ export default function AuthCard({ mode = "login" }) {
         )}
         <Field label="Email address" icon={Mail} name="email" type="email" required placeholder="you@example.com" autoComplete="email" />
         {mode === "signup" && (
-          <Field label="Phone or WhatsApp (optional)" icon={Phone} name="phone" type="tel" maxLength={25} placeholder="+91 98765 43210" autoComplete="tel" />
+          <>
+            <div className="cr-pick-row">
+              <label className="cr-auth-label" htmlFor="country">Country</label>
+              <CountryPicker id="country" label="Country" value={country} onChange={setCountry} />
+            </div>
+            <div>
+              <label className="cr-auth-label" htmlFor="phone">Phone or WhatsApp (optional)</label>
+              <div className="cr-pick-row flex gap-2.5">
+                <CountryPicker label="Country code" showDial value={dialIso} onChange={setDial} className="w-[7.6rem] shrink-0" />
+                <div className="cr-auth-field min-w-0 flex-1">
+                  <Phone aria-hidden="true" />
+                  <input id="phone" name="phone" type="tel" maxLength={20} placeholder="Phone number" autoComplete="tel-national" className="cr-auth-input" />
+                </div>
+              </div>
+            </div>
+          </>
         )}
 
         {mode !== "forgot" && (

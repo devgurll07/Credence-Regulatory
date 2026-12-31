@@ -85,6 +85,12 @@
   background: var(--accent);
 }
 
+/* The logo colours run through "Global Business": blue, violet, pink */
+.cr-hero-ink { padding: 0.08em 0.04em 0.14em; margin: -0.08em -0.04em -0.14em; background-clip: text; -webkit-background-clip: text; color: transparent; }
+.cr-hero-ink-1 { background-image: linear-gradient(90deg, #2558d8, #6a3bdf); }
+.cr-hero-ink-2 { background-image: linear-gradient(90deg, #6a3bdf, #a032d2 45%, #d6348f); }
+@media (forced-colors: active) { .cr-hero-ink { color: CanvasText; } }
+
 /* ---------- Buttons ---------- */
 .cr-hero-cta {
   position: relative;

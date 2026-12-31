@@ -3,21 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { allServices } from "../data/allServices";
-
-const COUNTRIES = [
-  { iso: "IN", name: "India", dial: "+91" },
-  { iso: "AE", name: "United Arab Emirates", dial: "+971" },
-  { iso: "US", name: "United States", dial: "+1" },
-  { iso: "GB", name: "United Kingdom", dial: "+44" },
-  { iso: "CA", name: "Canada", dial: "+1" },
-  { iso: "AU", name: "Australia", dial: "+61" },
-  { iso: "SG", name: "Singapore", dial: "+65" },
-  { iso: "SA", name: "Saudi Arabia", dial: "+966" },
-  { iso: "QA", name: "Qatar", dial: "+974" },
-  { iso: "NP", name: "Nepal", dial: "+977" },
-  { iso: "BD", name: "Bangladesh", dial: "+880" },
-  { iso: "XX", name: "Other", dial: "" },
-];
+import CountryPicker, { findCountry } from "./CountryPicker";
 
 function Svg({ children, className = "h-4 w-4" }) {
   return (
@@ -119,7 +105,7 @@ export default function EnquiryForm({ defaultService = "", sourceBlogSlug = null
     e.preventDefault();
     setStatus("sending");
     const d = Object.fromEntries(new FormData(e.target));
-    const c = COUNTRIES.find((x) => x.iso === iso) || COUNTRIES[0];
+    const c = findCountry(iso);
     const number = String(d.mobile || "").trim();
 
     try {
@@ -129,7 +115,7 @@ export default function EnquiryForm({ defaultService = "", sourceBlogSlug = null
         body: JSON.stringify({
           name: d.name,
           email: d.email || "",
-          phone: `${c.dial} ${number}`.trim(),
+          phone: number.startsWith("+") ? number : `${c.dial} ${number}`,
           country: c.name,
           service: d.service,
           message: d.message || "",
@@ -166,7 +152,7 @@ export default function EnquiryForm({ defaultService = "", sourceBlogSlug = null
               <CheckIcon className="h-3.5 w-3.5" /> Free Consultation
             </span>
           </div>
-          <h3 className="mt-3 max-w-[75%] font-[family-name:var(--font-playfair)] text-2xl font-medium leading-tight text-white">
+          <h3 className="mt-3 max-w-[75%] font-[family-name:var(--font-playfair)] text-[1.35rem] font-bold leading-tight tracking-tight text-white">
             Get Expert Help for Your <span className="text-[#ffd3e8]">Business</span>
           </h3>
           <p className="mt-1.5 max-w-[70%] text-[13px] leading-snug text-white">
@@ -211,19 +197,8 @@ export default function EnquiryForm({ defaultService = "", sourceBlogSlug = null
 
               <div>
                 <Label text="WhatsApp Number" required />
-                <div className="flex gap-2">
-                  <select
-                    value={iso}
-                    onChange={(e) => setIso(e.target.value)}
-                    aria-label="Country code"
-                    className="w-[5.4rem] shrink-0 rounded-lg border border-[#0b1a3e]/20 bg-white px-2 py-2.5 text-sm text-[#0b1430] outline-none focus:border-[#8b3bea] focus:ring-2 focus:ring-[#b9a4ff]/50"
-                  >
-                    {COUNTRIES.map((c) => (
-                      <option key={c.iso} value={c.iso}>
-                        {c.dial ? `${c.iso} ${c.dial}` : "Other"}
-                      </option>
-                    ))}
-                  </select>
+                <div className="cr-pick-row flex gap-2">
+                  <CountryPicker value={iso} onChange={setIso} showDial label="Country code" className="cr-pick-small w-[6.4rem] shrink-0" />
                   <span className="relative block min-w-0 flex-1">
                     <IconBox icon={<ChatIcon />} />
                     <input

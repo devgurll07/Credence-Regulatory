@@ -134,9 +134,12 @@ export default function Hero() {
               Your global business, compliance &amp; regulatory partner
             </p>
 
-            <h1 className="mt-5 text-balance font-[family-name:var(--font-playfair)] text-[2.6rem] font-medium leading-[1.06] tracking-[-0.015em] text-[#0b1430] sm:text-6xl lg:text-[clamp(2.75rem,min(5vw,8.4svh),5.25rem)]">
+            <h1 className="mt-5 text-balance font-[family-name:var(--font-playfair)] text-[clamp(1.9rem,10.4vw,2.6rem)] font-extrabold leading-[1.1] tracking-[-0.035em] text-[#0b1430] sm:text-6xl lg:text-[clamp(2.6rem,min(4.5vw,8svh),4.9rem)]">
               <Words text="Navigate" start={0} />
-              <Words text="Global Business" start={1} className="text-[#6a2cc4]" />
+              <br />
+              <Words text="Global" start={1} className="cr-hero-ink cr-hero-ink-1" />
+              <Words text="Business" start={2} className="cr-hero-ink cr-hero-ink-2" />
+              <br />
               <Words text="With Confidence." start={3} />
             </h1>
 
@@ -215,7 +218,7 @@ export default function Hero() {
 
         {/* Shown over the globe once it has moved to the centre. On phones it is a normal block under the hero. */}
         <div className="cr-hero-end">
-          <h2 className="cr-hero-step text-balance font-[family-name:var(--font-playfair)] text-[2.1rem] font-medium leading-[1.12] tracking-[-0.01em] text-white sm:text-5xl lg:text-[clamp(2.4rem,min(4.4vw,7.4svh),4.25rem)]">
+          <h2 className="cr-hero-step text-balance font-[family-name:var(--font-playfair)] text-[2rem] font-bold leading-[1.15] tracking-[-0.03em] text-white sm:text-5xl lg:text-[clamp(2.2rem,min(4vw,7svh),3.9rem)]">
             Global compliance, <span className="text-[#cbbaff]">simplified.</span>
             <br />
             Business, <span className="text-[#cbbaff]">without borders.</span>

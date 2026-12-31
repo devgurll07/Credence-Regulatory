@@ -21,7 +21,7 @@
 }
 .cr-auth-side { display: none; }
 .cr-auth-form { padding: clamp(1.5rem, 5vw, 3.25rem); }
-.cr-auth-title { font-family: var(--font-playfair); font-size: clamp(1.9rem, 4vw, 2.6rem); font-weight: 500; line-height: 1.12; letter-spacing: -0.01em; color: #0b1430; }
+.cr-auth-title { font-family: var(--font-playfair); font-size: clamp(1.8rem, 3.6vw, 2.35rem); font-weight: 700; line-height: 1.16; letter-spacing: -0.03em; color: #0b1430; }
 
 @media (min-width: 1024px) {
   .cr-auth-card[data-side] { grid-template-columns: 1fr 1fr; max-width: 70rem; }
