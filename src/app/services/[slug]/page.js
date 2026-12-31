@@ -44,6 +44,22 @@ function sectionsOf(s) {
       : { nav: "How we work", title: "How We Work With You", body: <Steps items={ourProcess} /> },
     has(s.about) && { title: `About ${s.title}`, body: <Paragraphs items={s.about} /> },
     has(s.included) && { nav: "What is included", title: "What Is Included", body: <Points items={s.included} /> },
+    s.table && {
+      nav: "Compare",
+      title: s.table.title,
+      body: (
+        <div className="cr-svc-table" tabIndex={0} role="region" aria-label={s.table.title}>
+          <table>
+            <thead><tr>{s.table.head.map((h, i) => (h ? <th key={h} scope="col">{h}</th> : <td key={i} />))}</tr></thead>
+            <tbody>
+              {s.table.rows.map(([name, ...cells]) => (
+                <tr key={name}><th scope="row">{name}</th>{cells.map((c) => <td key={c}>{c}</td>)}</tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ),
+    },
     ...(s.extra || []).map((x) => ({
       title: x.title,
       body: (
@@ -104,7 +120,9 @@ export default async function ServiceDetail({ params }) {
   const s = { ...base, ...(serviceContent[slug] || {}) };
   const sections = sectionsOf(s);
   const links = sections.filter((x) => x.nav);
-  const related = (s.group ? allServices.filter((x) => x.group === s.group) : services).filter((x) => x.slug !== slug).slice(0, 6);
+  // "related" in serviceContent.js lists exact services. Without it, services of the same group are shown.
+  const picked = (s.related || []).map((r) => allServices.find((x) => x.slug === r)).filter(Boolean);
+  const related = picked.length > 0 ? picked : (s.group ? allServices.filter((x) => x.group === s.group) : services).filter((x) => x.slug !== slug).slice(0, 6);
 
   return (
     <main className="cr-home cr-theme">

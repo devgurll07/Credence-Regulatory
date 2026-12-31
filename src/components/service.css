@@ -80,3 +80,12 @@
   .cr-land-facts { grid-template-columns: repeat(4, 1fr); }
   .cr-land-service { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
 }
+
+/* ---------- Comparison table ---------- */
+.cr-svc-table { overflow-x: auto; }
+.cr-svc-table table { width: 100%; min-width: 38rem; border-collapse: collapse; line-height: 1.5; text-align: left; }
+.cr-svc-table th, .cr-svc-table td { padding: 0.95rem 1rem 0.95rem 0; border-bottom: 1px solid rgba(11, 26, 62, 0.14); vertical-align: top; }
+.cr-svc-table th { font-weight: 700; color: #0b1430; }
+.cr-svc-table thead th { font-size: 1.1rem; color: #6a2cc4; }
+.cr-svc-table thead :is(th, td) { border-bottom: 2px solid #ddd3fb; }
+.cr-svc-table tbody th { width: 8.5rem; }

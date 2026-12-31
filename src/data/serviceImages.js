@@ -23,6 +23,7 @@ const BY_SLUG = {
   "wpc-vno": "lmpc-wpc",
   "bpo-license": "offices",
   "certificate-of-origin": "import-export",
+  "freight-forwarding": "freight",
   "model-approval": "lmpc-wpc",
   "weight-and-measurement": "lmpc-wpc",
   "gem-registration": "global-compliance",

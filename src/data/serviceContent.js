@@ -9,6 +9,120 @@ export const whyUs = [
 // (existing fields are kept and expanded)
 
 export const serviceContent = {
+  // Rules in this entry were checked on 31 December 2026
+  "freight-forwarding": {
+    tagline: "Move goods by sea, air or road with the right documents, and get the registrations a freight forwarder needs.",
+    overview: [
+      "A freight forwarder organises the journey of goods from the seller to the buyer. It usually does not own ships or aircraft. It books space with carriers, combines the steps and keeps the paperwork in order.",
+      "This helps exporters and importers who do not want to deal with a shipping line, a truck company, a warehouse and a customs broker one by one.",
+      "On this page you find both sides: support for your shipment, and the registrations for people who want to start a freight forwarding business in India.",
+    ],
+    included: [
+      { title: "Freight Booking", text: "Comparison of sea, air and road options by total cost and transit time." },
+      { title: "FCL and LCL", text: "A full container for larger loads, or shared space for smaller ones." },
+      { title: "Shipping Documents", text: "Invoice, packing list, bill of lading or airway bill, and certificate of origin." },
+      { title: "Customs Coordination", text: "Work with a licensed customs broker on the shipping bill or bill of entry." },
+      { title: "Pickup, Packing and Storage", text: "Collection, export packing and warehouse space where the shipment needs it." },
+      { title: "Cargo Insurance", text: "Cover for loss or damage, matched to the value and the delivery terms." },
+    ],
+    table: {
+      title: "Sea, Air or Road: Which One Fits?",
+      head: ["", "Sea", "Air", "Road"],
+      rows: [
+        ["Best for", "Heavy or large loads", "Urgent, light or high-value goods", "Domestic legs and neighbouring countries"],
+        ["Speed", "Slowest, often several weeks", "Fastest, usually a few days", "Depends on distance and border checks"],
+        ["Cost", "Usually lowest per kg", "Usually highest per kg", "Good for short and medium distances"],
+        ["Priced by", "Container, or volume and weight", "Actual or volume weight, whichever is higher", "Truck size, weight and route"],
+        ["Main document", "Bill of lading", "Airway bill", "Consignment note"],
+      ],
+    },
+    procedure: [
+      { title: "Share the Shipment Details", text: "Product, HS code, weight, size, pickup place, destination and delivery terms." },
+      { title: "Compare the Options", text: "Route, mode, transit time and all charges at origin and destination." },
+      { title: "Check Rules and Documents", text: "IEC, product approvals, labels and the rules of the destination country." },
+      { title: "Book and Collect", text: "Space is reserved, and the goods are packed, marked and picked up." },
+      { title: "Export Customs", text: "The shipping bill is filed and the goods are cleared for export." },
+      { title: "Transport and Tracking", text: "The main journey, with updates on dates and changes." },
+      { title: "Import Customs and Delivery", text: "Clearance, duty payment and the last leg to the buyer." },
+    ],
+    whoUses: [
+      { title: "Exporters", text: "Manufacturers and traders who sell to buyers abroad." },
+      { title: "Importers", text: "Businesses that bring in goods, parts or machinery." },
+      { title: "Online Sellers", text: "Brands that send stock to warehouses in other countries." },
+      { title: "New Freight Forwarders", text: "Founders who need company, tax and MTO registration." },
+    ],
+    extra: [
+      {
+        title: "Who Pays and Who Carries the Risk?",
+        intro: "The delivery term (Incoterm) in the contract decides who books the freight and where the risk passes to the buyer. These four are used often.",
+        items: [
+          { title: "EXW: Ex Works", text: "The buyer collects at the seller's premises and arranges almost everything." },
+          { title: "FOB: Free on Board", text: "The seller delivers the goods on board the ship named by the buyer. For sea freight only." },
+          { title: "CIF: Cost, Insurance and Freight", text: "The seller pays freight and basic insurance to the destination port. The risk passes when the goods are on board." },
+          { title: "DDP: Delivered Duty Paid", text: "The seller delivers to the buyer and also pays import duty and tax." },
+        ],
+      },
+      {
+        title: "Starting a Freight Forwarding Business in India",
+        intro: "A forwarder who only arranges transport as an agent does not need one single forwarding licence. The registrations below depend on what the business does.",
+        items: [
+          { title: "Company, PAN and GST", text: "The legal base for contracts, bank account and invoices." },
+          { title: "MTO Registration", text: "Needed to issue your own multimodal transport document under the 1993 Act. The certificate is valid for three years." },
+          { title: "MTO Conditions", text: "For shipping and forwarding businesses, a yearly turnover of ₹50 lakh, or the required capital, and agents in at least two foreign countries." },
+          { title: "Customs Broker Licence", text: "A separate licence, with an examination, for anyone who clears goods for clients. Without it, work with a licensed broker." },
+          { title: "IATA and FIATA", text: "Memberships that are voluntary. They help with airlines and foreign partners." },
+          { title: "Contracts and Insurance", text: "Clear terms with clients, carriers and agents, and cover for your liability." },
+        ],
+      },
+    ],
+    whyUs: [
+      { title: "Compliance and Freight Together", text: "We look at IEC, LMPC, EPR and product rules together with the shipment, not after it." },
+      { title: "Documents Checked Early", text: "Differences between invoice, packing list and label are found before the goods leave." },
+      { title: "Country Knowledge", text: "Our country pages show what the destination asks for, with a detailed section on Germany." },
+      { title: "One Contact", text: "You send your questions to one team and do not have to explain the case again." },
+    ],
+    documents: [
+      "Import Export Code (IEC) and GST registration",
+      "Commercial invoice and packing list",
+      "Purchase order or sales contract",
+      "HS code and product description",
+      "Product licences or test reports, where needed",
+      "Certificate of origin, if the buyer claims a lower duty",
+      "Safety data sheet for chemicals and batteries",
+      "Authorisation letter for the customs broker",
+    ],
+    documentTips: [
+      "Use the same product name, quantity and value in every document",
+      "Weigh and measure the packed goods, not the product alone",
+      "Tell us about batteries, liquids and chemicals before booking",
+    ],
+    advantages: [
+      { title: "Less Coordination", text: "One plan for pickup, freight, customs and delivery." },
+      { title: "Better Use of Space", text: "Small loads can share a container, so you do not pay for empty space." },
+      { title: "Fewer Surprises", text: "Charges at both ends are listed before you decide." },
+    ],
+    disadvantages: [
+      { title: "Rates Change", text: "Freight rates and surcharges move with season, fuel and demand." },
+      { title: "Delays Can Happen", text: "Weather, port congestion and customs checks are outside the forwarder's control." },
+      { title: "Limited Liability", text: "Carrier liability is limited by law and contract. Valuable goods need insurance." },
+    ],
+    mistakes: [
+      "Comparing only the freight rate and forgetting destination charges",
+      "Choosing a delivery term without knowing who pays the duty",
+      "Shipping without insurance because the carrier is well known",
+      "Booking before checking whether the product needs an approval",
+    ],
+    timeline: "Air freight usually takes days and sea freight weeks. Pickup, customs and documents are added to the travel time. We give an estimate for your route.",
+    faqs: [
+      { q: "What is the difference between a freight forwarder and a customs broker?", a: "The forwarder organises the transport. The customs broker files the customs papers and needs a licence for it. Some companies do both." },
+      { q: "Is my shipment too small for a forwarder?", a: "No. Smaller loads can go as shared container cargo or by air. For a few light parcels, a courier can be cheaper." },
+      { q: "Do I need an IEC to ship goods abroad?", a: "For commercial exports and imports, in most cases yes. We can help you apply for it." },
+      { q: "Can a new company get MTO registration?", a: "It has to meet the turnover or capital condition and show agents in at least two foreign countries. Many new forwarders start as an agent and register later." },
+    ],
+    note: "Freight terms, registration conditions and fees change. This page is general information. We confirm the current rules with the Directorate General of Maritime Administration (formerly DG Shipping) and Customs before you apply.",
+    related: ["import-export-code", "certificate-of-origin", "lmpc-certificate", "epr-certificate", "import-export-international-trade", "private-limited-company"],
+  },
+
   "stamp-paper-notary": {
     overview:
       "Stamp paper and notarisation turn a plain agreement into a document that banks, offices, courts and departments are willing to accept. We arrange the correct stamp value, review or draft your document, and complete the notary attestation for you.",

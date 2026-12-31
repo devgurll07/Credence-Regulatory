@@ -64,6 +64,7 @@ export const catalogServices = [
   s("bpo-license", "BPO License", "licenses", "Telecom & Others", "Registration for BPO and call centre operations."),
 
   // More
+  s("freight-forwarding", "Freight Forwarding", "more", "Other Services", "Sea, air and road shipments, export documents and freight forwarder registration.", true),
   s("certificate-of-origin", "Certificate of Origin", "more", "Other Services", "Certificates of origin for export shipments."),
   s("model-approval", "Model Approval", "more", "Other Services", "Legal metrology model approval for weighing and measuring devices."),
   s("gem-registration", "GeM Registration & Tenders", "more", "Other Services", "Seller registration on GeM and support for government tenders."),
