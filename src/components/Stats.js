@@ -6,7 +6,7 @@ import { allServices } from "../data/allServices";
 const DOMAINS = [
   {
     id: "lmpc-wpc",
-    image: "/images/scenes/home/lmpc-wpc.webp",
+    image: "/images/light/home/lmpc-wpc.webp",
     alt: "Shipping carton with a barcode label beside a wireless router",
     title: "LMPC WPC",
     tag: "Import & Telecom",
@@ -18,7 +18,7 @@ const DOMAINS = [
   },
   {
     id: "ipr-export-import",
-    image: "/images/scenes/home/ipr-export-import.webp",
+    image: "/images/light/home/ipr-export-import.webp",
     alt: "Trademark shield, shipping containers and a globe",
     title: "IPR Export Import",
     tag: "Global IP & Trade",
@@ -30,7 +30,7 @@ const DOMAINS = [
   },
   {
     id: "environmental-compliances",
-    image: "/images/scenes/home/environmental.webp",
+    image: "/images/light/home/environmental.webp",
     alt: "Recycling arrows, batteries and leaves",
     title: "Environmental Compliances",
     tag: "Sustainability & EPR",
@@ -42,7 +42,7 @@ const DOMAINS = [
   },
   {
     id: "legal-licenses",
-    image: "/images/scenes/home/legal-licences.webp",
+    image: "/images/light/home/legal-licences.webp",
     alt: "Scales of justice, a certificate and a gavel",
     title: "Legal Licenses & Certification",
     tag: "Statutory Approvals",
@@ -54,7 +54,7 @@ const DOMAINS = [
   },
   {
     id: "global-services",
-    image: "/images/scenes/home/global-services.webp",
+    image: "/images/light/home/global-services.webp",
     alt: "Globe linked to city towers by golden routes",
     title: "Global Services",
     tag: "Cross-Border Setup",
@@ -66,7 +66,7 @@ const DOMAINS = [
   },
   {
     id: "global-compliances",
-    image: "/images/scenes/home/global-compliance.webp",
+    image: "/images/light/home/global-compliance.webp",
     alt: "Compliance shield with a filing calendar and a checklist",
     title: "Global Compliances",
     tag: "Ongoing Advisory",
@@ -146,17 +146,17 @@ export default function Stats() {
           <p className="mt-3 sm:text-lg">Building Compliance. Enabling Growth. Creating Global Opportunities.</p>
         </div>
 
-        <div className="cr-numbers cr-dark mt-10 md:mt-12">
+        <div className="cr-numbers cr-panel mt-10 md:mt-12">
           <dl className="grid divide-y divide-white/10 md:grid-cols-3 md:divide-x md:divide-y-0">
             {IMPACT_STATS.map((s) => (
               <div key={s.label} className="flex flex-col px-6 py-8 text-center md:py-11">
-                <dt className="order-2 mt-3 font-semibold text-[#b9a4ff]">{s.label}</dt>
+                <dt className="order-2 mt-3 font-semibold text-white">{s.label}</dt>
                 <dd className="cr-number order-1 text-5xl lg:text-6xl">{s.value}</dd>
-                <dd className="order-3 mt-1 text-sm">{s.sub}</dd>
+                <dd className="order-3 mt-1 text-sm text-white/90">{s.sub}</dd>
               </div>
             ))}
           </dl>
-          <dl className="grid grid-cols-2 gap-y-5 border-t border-white/10 bg-white/[0.04] px-4 py-6 sm:grid-cols-4">
+          <dl className="grid grid-cols-2 gap-y-5 border-t border-white/10 bg-white/10 px-4 py-6 sm:grid-cols-4">
             {TRUST_METRICS.map((m) => (
               <div key={m.label} className="flex flex-col text-center">
                 <dt className="order-2 mt-0.5 text-sm">{m.label}</dt>
@@ -180,7 +180,7 @@ export default function Stats() {
               </div>
               <h3 className="cr-card-name">{d.title}</h3>
 
-              <div className="flex flex-1 flex-col p-6">
+              <div className="flex flex-1 flex-col px-6 pb-6 pt-1.5">
                 <span className="text-sm font-semibold text-gold">{d.tag}</span>
                 <span className="mt-2 leading-relaxed">{d.description}</span>
 

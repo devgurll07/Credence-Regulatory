@@ -2,7 +2,7 @@
 // Earth images: NASA Blue Marble / Black Marble (public domain), re-coloured for this site.
 import {
   BufferAttribute, BufferGeometry, CustomBlending, BackSide, DoubleSide, Group, LinearFilter,
-  LinearMipmapLinearFilter, Mesh, NoColorSpace, OneFactor, PerspectiveCamera, Points,
+  LinearMipmapLinearFilter, Mesh, NoColorSpace, OneFactor, OneMinusSrcAlphaFactor, PerspectiveCamera, Points,
   QuadraticBezierCurve3, RepeatWrapping, Scene, ShaderMaterial, SphereGeometry, TextureLoader,
   TubeGeometry, Vector2, Vector3, WebGLRenderer,
 } from "three";
@@ -37,9 +37,10 @@ function onGlobe([lat, lon], radius = 1) {
   );
 }
 
-// Light is added to the page behind the canvas, so glows blend with the CSS background.
+// On a dark page (uInk 0) light is added to the background. On a light page (uInk 1) the same
+// shapes are painted as solid colour, because light added to white cannot be seen.
 const additive = {
-  transparent: true, depthWrite: false, blending: CustomBlending, blendSrc: OneFactor, blendDst: OneFactor,
+  transparent: true, depthWrite: false, blending: CustomBlending, blendSrc: OneFactor, blendDst: OneMinusSrcAlphaFactor,
 };
 
 const earthVertex = /* glsl */ `
@@ -52,6 +53,7 @@ const earthVertex = /* glsl */ `
 const earthFragment = /* glsl */ `
   uniform sampler2D uColor, uLights, uHeight;
   uniform vec3 uSun, uEye;
+  uniform float uInk;
   varying vec3 vN; varying vec3 vP; varying vec2 vUv;
   const vec3 WARM = vec3(1.0, 0.72, 0.42); // city lights and dusk
   float noise(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
@@ -87,6 +89,8 @@ const earthFragment = /* glsl */ `
     col += WARM * city * mix(3.4, 0.25, smoothstep(-0.05, 0.4, day));
     // Air near the edge of the disc
     float rim = pow(1.0 - facing, 4.2);
+    // Light page: brighter ocean and land, softer night side
+    col += uInk * (base * 0.75 + vec3(0.012, 0.045, 0.17) * sea * (0.5 + light));
     col += vec3(0.09, 0.20, 0.52) * rim * (0.16 + 0.85 * smoothstep(-0.35, 0.7, dot(n, uSun)));
 
     col = 1.0 - exp(-col * 1.35);
@@ -97,6 +101,7 @@ const earthFragment = /* glsl */ `
 
 const airFragment = /* glsl */ `
   uniform vec3 uSun, uEye;
+  uniform float uInk;
   varying vec3 vN; varying vec3 vP; varying vec2 vUv;
   float noise(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
   void main() {
@@ -109,7 +114,9 @@ const airFragment = /* glsl */ `
     vec3 col = mix(vec3(0.05, 0.12, 0.34), vec3(0.34, 0.50, 0.88), sun) * glow * (0.18 + 0.58 * sun);
     col += vec3(0.72, 0.58, 1.0) * pow(1.0 - t, 14.0) * pow(sun, 3.0) * 0.6;
     col += (noise(gl_FragCoord.xy) - 0.5) / 255.0 * step(0.002, glow);
-    gl_FragColor = vec4(max(col, 0.0), 0.0);
+    float haze = pow(1.0 - t, 2.6) * (0.35 + 0.35 * sun);
+    vec4 ink = vec4(mix(vec3(0.42, 0.40, 0.98), vec3(0.30, 0.52, 1.0), sun) * haze, haze);
+    gl_FragColor = mix(vec4(max(col, 0.0), 0.0), ink, uInk);
   }`;
 
 const routeVertex = /* glsl */ `
@@ -124,7 +131,7 @@ const routeVertex = /* glsl */ `
   }`;
 
 const routeFragment = /* glsl */ `
-  uniform float uTime;
+  uniform float uTime, uInk;
   varying vec2 vUv; varying float vSeed; varying float vFront;
   void main() {
     float x = vUv.x;
@@ -137,11 +144,13 @@ const routeFragment = /* glsl */ `
     // Each route takes one of the three logo colours
     vec3 tone = vSeed < 0.34 ? vec3(0.34, 0.56, 1.0) : vSeed < 0.72 ? vec3(0.66, 0.42, 1.0) : vec3(1.0, 0.50, 0.76);
     vec3 col = tone * a * 1.25 + mix(tone, vec3(1.0), 0.75) * spark * ends * 0.95;
-    gl_FragColor = vec4(col, 0.0);
+    vec3 deep = vSeed < 0.34 ? vec3(0.16, 0.42, 1.0) : vSeed < 0.72 ? vec3(0.56, 0.24, 0.96) : vec3(0.98, 0.34, 0.62);
+    float cover = clamp((0.62 + trail * 0.38 + spark) * ends * smoothstep(-0.25, 0.3, vFront), 0.0, 1.0);
+    gl_FragColor = mix(vec4(col, 0.0), vec4(mix(deep, vec3(1.0), spark * 0.8) * cover, cover), uInk);
   }`;
 
 const hubFragment = /* glsl */ `
-  uniform float uTime;
+  uniform float uTime, uInk;
   varying vec2 vUv; varying float vSeed; varying float vFront;
   void main() {
     float d = length(vUv - 0.5) * 2.0;
@@ -150,17 +159,20 @@ const hubFragment = /* glsl */ `
     float dot_ = smoothstep(0.17, 0.11, d);
     float halo = exp(-d * d * 12.0) * 0.38;
     float a = smoothstep(0.0, 0.35, vFront);
-    gl_FragColor = vec4((vec3(0.80, 0.55, 1.0) * (ring + halo) + vec3(1.0, 0.92, 1.0) * dot_) * a, 0.0);
+    float cover = clamp(ring * 1.4 + halo * 0.9 + dot_, 0.0, 1.0) * a;
+    vec4 glow = vec4((vec3(0.80, 0.55, 1.0) * (ring + halo) + vec3(1.0, 0.92, 1.0) * dot_) * a, 0.0);
+    gl_FragColor = mix(glow, vec4(mix(vec3(0.98, 0.42, 0.72), vec3(1.0), dot_) * cover, cover), uInk);
   }`;
 
 const dustVertex = /* glsl */ `
-  attribute vec4 aLook; // size, brightness, seed, gold
-  uniform float uTime, uDpr;
+  attribute vec4 aLook; // size, brightness, seed, near
+  uniform float uTime, uDpr, uInk;
   varying float vA; varying float vNear;
   void main() {
     vec3 p = position;
     p.y += sin(uTime * 0.12 + aLook.z * 40.0) * 0.05 * aLook.w;
     vA = aLook.y * (0.72 + 0.28 * sin(uTime * (0.3 + aLook.z) + aLook.z * 60.0));
+    vA *= 1.0 - uInk; // the stars only show against the night
     vNear = aLook.w;
     gl_PointSize = aLook.x * uDpr;
     gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
@@ -237,9 +249,9 @@ function dustGeometry(count) {
   const pos = new Float32Array(count * 3);
   const look = new Float32Array(count * 4);
   for (let i = 0; i < count; i++) {
-    const gold = i % 6 === 0;
-    pos.set([(rnd() - 0.5) * (gold ? 7 : 16), (rnd() - 0.5) * (gold ? 4 : 9), gold ? (rnd() - 0.5) * 3 : -3 - rnd() * 5], i * 3);
-    look.set([gold ? 2 + rnd() * 2.4 : 1.4 + rnd() * 1.8, gold ? 0.2 + rnd() * 0.3 : 0.12 + rnd() ** 3 * 0.6, rnd(), gold ? 1 : 0], i * 4);
+    const near = i % 6 === 0;
+    pos.set([(rnd() - 0.5) * (near ? 7 : 16), (rnd() - 0.5) * (near ? 4 : 9), near ? (rnd() - 0.5) * 3 : -3 - rnd() * 5], i * 3);
+    look.set([near ? 2 + rnd() * 2.4 : 1.4 + rnd() * 1.8, near ? 0.2 + rnd() * 0.3 : 0.12 + rnd() ** 3 * 0.6, rnd(), near ? 1 : 0], i * 4);
   }
   const g = new BufferGeometry();
   g.setAttribute("position", new BufferAttribute(pos, 3));
@@ -256,9 +268,10 @@ const mix = (a, b, t) => a + (b - a) * t;
  * getProgress: () => 0..1, how far the visitor has scrolled through the hero
  * tilt: camera height in degrees of latitude; routeWidth: thickness of the route lines
  * sunDepth: below 0 the sun moves behind the globe, which shows the night side and its city lights
+ * light: true on a light page background. In a pinned hero it then turns to night while scrolling
  * onReady: called once the first full frame is on screen
  */
-export async function createGlobe({ canvas, small, getLayout, getProgress, onReady, onLost, tilt = 17, routeWidth = 1, sunDepth = 0.3, startLon = START_LON }) {
+export async function createGlobe({ canvas, small, getLayout, getProgress, onReady, onLost, tilt = 17, routeWidth = 1, sunDepth = 0.3, startLon = START_LON, light = false }) {
   const renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "high-performance" });
   const loader = new TextureLoader();
   const load = async (name, repeat = true) => {
@@ -286,6 +299,7 @@ export async function createGlobe({ canvas, small, getLayout, getProgress, onRea
 
   const uTime = { value: 0 };
   const uDpr = { value: 1 };
+  const uInk = { value: light ? 1 : 0 };
   const uSun = { value: new Vector3() };
   const uEye = { value: new Vector3() };
   const uSunWorld = { value: new Vector3() };
@@ -299,20 +313,20 @@ export async function createGlobe({ canvas, small, getLayout, getProgress, onRea
     return m;
   };
   const sky = add(scene, dustGeometry(small ? 200 : 420),
-    { ...additive, vertexShader: dustVertex, fragmentShader: dustFragment, uniforms: { uTime, uDpr } }, 0, Points);
+    { ...additive, vertexShader: dustVertex, fragmentShader: dustFragment, uniforms: { uTime, uDpr, uInk } }, 0, Points);
   add(globe, new SphereGeometry(1, small ? 72 : 128, small ? 48 : 96), {
     vertexShader: earthVertex, fragmentShader: earthFragment,
-    uniforms: { uColor: { value: textures[0] }, uLights: { value: textures[1] }, uHeight: { value: textures[2] }, uSun, uEye },
+    uniforms: { uColor: { value: textures[0] }, uLights: { value: textures[1] }, uHeight: { value: textures[2] }, uSun, uEye, uInk },
   }, 1);
   add(scene, new SphereGeometry(1.2, 64, 48), {
     ...additive, side: BackSide, vertexShader: earthVertex, fragmentShader: airFragment,
-    uniforms: { uSun: uSunWorld, uEye: uEyeWorld },
+    uniforms: { uSun: uSunWorld, uEye: uEyeWorld, uInk },
   }, 2);
   add(globe, hubGeometry(), {
-    ...additive, side: DoubleSide, vertexShader: routeVertex, fragmentShader: hubFragment, uniforms: { uTime },
+    ...additive, side: DoubleSide, vertexShader: routeVertex, fragmentShader: hubFragment, uniforms: { uTime, uInk },
   }, 3);
   add(globe, routeGeometry(small, routeWidth), {
-    ...additive, vertexShader: routeVertex, fragmentShader: routeFragment, uniforms: { uTime },
+    ...additive, vertexShader: routeVertex, fragmentShader: routeFragment, uniforms: { uTime, uInk },
   }, 4);
 
   let box = getLayout();
@@ -361,8 +375,12 @@ export async function createGlobe({ canvas, small, getLayout, getProgress, onRea
     globe.updateMatrixWorld();
     sky.rotation.y = uTime.value * 0.004 + p * 0.16;
 
+    // 0 by day, 1 by night. The same range as .cr-hero-night in hero.css
+    const night = light && box.pinned ? ease(Math.min(Math.max((scroll - 0.14) / 0.32, 0), 1)) : 0;
+    if (light) uInk.value = 1 - night;
+
     // The sun stays up and to the left of the camera, so the night side is always on the right.
-    uSunWorld.value.set(-0.72, 0.46, mix(sunDepth, sunDepth - 0.18, p)).normalize().transformDirection(camera.matrixWorld);
+    uSunWorld.value.set(-0.72, 0.46, mix(mix(sunDepth, sunDepth - 0.18, p), 0.1, night)).normalize().transformDirection(camera.matrixWorld);
     uEyeWorld.value.copy(camera.position);
     const inverse = globe.matrixWorld.clone().invert();
     uSun.value.copy(uSunWorld.value).transformDirection(inverse);

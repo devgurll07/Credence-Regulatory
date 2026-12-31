@@ -123,28 +123,29 @@ export default function Hero() {
   return (
     <section className="cr-hero">
       <div className="cr-hero-stage">
+        <div className="cr-hero-night" />
         <HeroGlobe />
         <div className="cr-hero-shade" />
 
         <div className="mx-auto grid w-full max-w-[1500px] flex-1 content-center gap-x-6 px-5 pt-10 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:pt-0 xl:px-12">
           {/* Badge, heading, paragraph */}
           <div className="cr-hero-fade lg:col-start-1 lg:row-start-1 lg:self-end">
-            <p className="cr-hero-eyebrow flex items-center gap-3 text-xs font-medium leading-snug text-[#b9a4ff] sm:text-sm">
+            <p className="cr-hero-eyebrow flex items-center gap-3 text-xs font-medium leading-snug text-[#6a2cc4] sm:text-sm">
               Your global business, compliance &amp; regulatory partner
             </p>
 
-            <h1 className="mt-5 text-balance font-[family-name:var(--font-playfair)] text-[2.6rem] font-medium leading-[1.06] tracking-[-0.015em] text-white sm:text-6xl lg:text-[clamp(2.75rem,min(5vw,8.4svh),5.25rem)]">
+            <h1 className="mt-5 text-balance font-[family-name:var(--font-playfair)] text-[2.6rem] font-medium leading-[1.06] tracking-[-0.015em] text-[#0b1430] sm:text-6xl lg:text-[clamp(2.75rem,min(5vw,8.4svh),5.25rem)]">
               <Words text="Navigate" start={0} />
-              <Words text="Global Business" start={1} className="text-[#b9a4ff]" />
+              <Words text="Global Business" start={1} className="text-[#6a2cc4]" />
               <Words text="With Confidence." start={3} />
             </h1>
 
             <p
-              className="animate-fade-up mt-5 max-w-[34rem] text-base leading-relaxed text-[#c9d2e6] sm:text-lg"
+              className="animate-fade-up mt-5 max-w-[34rem] text-base leading-relaxed text-[#33405f] sm:text-lg"
               style={{ animationDelay: "0.7s" }}
             >
-              From <b className="font-semibold text-white">company setup</b> and international IP protection to{" "}
-              <b className="font-semibold text-white">regulatory compliance</b> and cross-border expansion, we help you
+              From <b className="font-semibold text-[#0b1430]">company setup</b> and international IP protection to{" "}
+              <b className="font-semibold text-[#0b1430]">regulatory compliance</b> and cross-border expansion, we help you
               move forward with clarity.
             </p>
           </div>
@@ -153,7 +154,7 @@ export default function Hero() {
           <div className="-my-3 flex justify-center lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:-my-32 lg:self-center">
             <div data-globe-slot className="cr-hero-slot w-full max-w-[400px] sm:max-w-[520px] lg:w-[min(112%,88svh)] lg:max-w-none lg:shrink-0">
               <Image
-                src="/images/scenes/globe.webp"
+                src="/images/light/globe.webp"
                 alt="Globe with international business routes"
                 width={1000}
                 height={1000}
@@ -184,8 +185,8 @@ export default function Hero() {
               style={{ animationDelay: "1.1s" }}
             >
               {trust.map((t) => (
-                <li key={t.text} className="flex items-center gap-2.5 text-sm text-[#c9d2e6]">
-                  <t.icon className="h-5 w-5 shrink-0 text-[#b9a4ff]" />
+                <li key={t.text} className="flex items-center gap-2.5 text-sm text-[#33405f]">
+                  <t.icon className="h-5 w-5 shrink-0 text-[#6a2cc4]" />
                   {t.text}
                 </li>
               ))}
@@ -197,13 +198,13 @@ export default function Hero() {
         <div className="cr-hero-fade mx-auto w-full max-w-[1500px] px-5 pb-8 pt-9 sm:px-8 lg:pb-6 lg:pr-[17rem] lg:pt-4 xl:pl-12">
           <nav
             aria-label="Main services"
-            className="cr-hero-services grid grid-cols-2 gap-x-4 border-t border-white/15 pt-3 sm:grid-cols-3 lg:flex lg:justify-between lg:gap-x-3"
+            className="cr-hero-services grid grid-cols-2 gap-x-4 border-t border-[#0b1430]/15 pt-3 sm:grid-cols-3 lg:flex lg:justify-between lg:gap-x-3"
           >
             {bar.map((b) => (
               <Link
                 key={b.label}
                 href={b.href}
-                className="flex min-h-11 items-center gap-2.5 text-sm font-medium text-white/90"
+                className="flex min-h-11 items-center gap-2.5 text-sm font-medium text-[#0b1430]"
               >
                 <b.icon className="h-5 w-5 shrink-0" />
                 {b.label}
@@ -215,16 +216,16 @@ export default function Hero() {
         {/* Shown over the globe once it has moved to the centre. On phones it is a normal block under the hero. */}
         <div className="cr-hero-end">
           <h2 className="cr-hero-step text-balance font-[family-name:var(--font-playfair)] text-[2.1rem] font-medium leading-[1.12] tracking-[-0.01em] text-white sm:text-5xl lg:text-[clamp(2.4rem,min(4.4vw,7.4svh),4.25rem)]">
-            Global compliance, <span className="text-[#b9a4ff]">simplified.</span>
+            Global compliance, <span className="text-[#cbbaff]">simplified.</span>
             <br />
-            Business, <span className="text-[#b9a4ff]">without borders.</span>
+            Business, <span className="text-[#cbbaff]">without borders.</span>
           </h2>
-          <p className="cr-hero-step mx-auto mt-4 max-w-[38rem] text-base leading-relaxed text-[#dbe2f1] sm:text-lg">
+          <p className="cr-hero-step mx-auto mt-4 max-w-[38rem] text-base leading-relaxed text-white sm:text-lg">
             Company setup, trademarks, licences, attestation and international trade, all through one team.
           </p>
 
           <div className="cr-hero-step mt-8 lg:mt-[clamp(1.5rem,5svh,3rem)]">
-            <p className="text-sm font-medium text-[#b9a4ff]">Our sister companies</p>
+            <p className="text-sm font-medium text-[#cbbaff]">Our sister companies</p>
             <svg className="cr-hero-link" viewBox="0 0 720 56" fill="none" aria-hidden="true">
               <path d="M150 50C270 2 450 2 570 50" pathLength="1" />
               <circle cx="150" cy="50" r="4" />
@@ -235,8 +236,8 @@ export default function Hero() {
                 <li key={c.href}>
                   <a href={c.href} target="_blank" rel="noopener noreferrer">
                     <span className="cr-hero-company">{c.name}</span>
-                    <span className="mt-1.5 block text-sm text-[#c9d2e6]">{c.about}</span>
-                    <span className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-[#b9a4ff]">
+                    <span className="mt-1.5 block text-sm text-white/90">{c.about}</span>
+                    <span className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-[#cbbaff]">
                       Visit website
                       <Icon className="cr-hero-out h-4 w-4"><path d="M7 17 17 7M9 7h8v8" /></Icon>
                     </span>

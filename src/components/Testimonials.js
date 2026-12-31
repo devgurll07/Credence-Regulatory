@@ -28,7 +28,7 @@ export default async function Testimonials() {
   if (reviews.length === 0) return null;
 
   return (
-    <section className="cr-dark">
+    <section className="cr-tint">
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 md:py-24">
         <ReviewsSlider reviews={reviews} />
       </div>

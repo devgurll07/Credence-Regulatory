@@ -1,9 +1,9 @@
 /* Styles for the footer only. Every class starts with "cr-foot". */
 
-.cr-foot { position: relative; background: #050b1e; color: #c9d2e6; }
+.cr-foot { position: relative; background: #101a4d; color: #dde3f7; }
 
 /* ---------- Globe rising behind the end of the page ---------- */
-.cr-foot-earth { position: relative; height: clamp(15rem, 31vw, 31rem); overflow: hidden; background: #050b1e; }
+.cr-foot-earth { position: relative; height: clamp(15rem, 31vw, 31rem); overflow: hidden; background: #101a4d; }
 .cr-foot-earth img, .cr-foot-earth canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .cr-foot-earth img { object-fit: cover; object-position: 50% 30%; transition: opacity 0.9s ease; }
 .cr-foot-earth canvas { opacity: 0; transition: opacity 0.9s ease; }
@@ -14,7 +14,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, transparent 52%, rgba(5, 11, 30, 0.72) 80%, #050b1e 99%);
+  background: linear-gradient(180deg, transparent 52%, rgba(16, 26, 77, 0.72) 80%, #101a4d 99%);
   pointer-events: none;
 }
 

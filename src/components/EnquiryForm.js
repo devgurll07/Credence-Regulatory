@@ -146,30 +146,30 @@ export default function EnquiryForm({ defaultService = "", sourceBlogSlug = null
   }
 
   return (
-    <div className="cr-theme overflow-hidden rounded-2xl bg-[linear-gradient(180deg,#0d1c44,#050b1e)] shadow-xl ring-1 ring-[#b9a4ff]/30">
+    <div className="cr-theme overflow-hidden rounded-2xl bg-[linear-gradient(135deg,#2558d8,#7a2fd6)] shadow-xl">
       {/* Header */}
       <div className="relative overflow-hidden px-5 pb-5 pt-5">
         <Image
-          src="/images/scenes/globe.webp"
+          src="/images/light/globe.webp"
           alt=""
           width={1000}
           height={1000}
           sizes="190px"
-          className="pointer-events-none absolute -bottom-12 -right-16 w-48 max-w-none mix-blend-lighten"
+          className="pointer-events-none absolute -bottom-12 -right-16 w-48 max-w-none "
         />
         <div className="relative">
           <div className="flex items-center justify-between gap-2">
             <span className="inline-flex rounded-md bg-white px-2.5 py-1.5">
               <Image src="/logo-nav.png" alt="Credence Regulatory" width={592} height={180} sizes="110px" className="h-auto w-24" />
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#b9a4ff]/70 bg-[#050b1e]/70 px-2.5 py-1 text-xs font-semibold text-[#b9a4ff]">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-2.5 py-1 text-xs font-semibold text-[#6a2cc4]">
               <CheckIcon className="h-3.5 w-3.5" /> Free Consultation
             </span>
           </div>
           <h3 className="mt-3 max-w-[75%] font-[family-name:var(--font-playfair)] text-2xl font-medium leading-tight text-white">
-            Get Expert Help for Your <span className="text-[#b9a4ff]">Business</span>
+            Get Expert Help for Your <span className="text-[#ffd3e8]">Business</span>
           </h3>
-          <p className="mt-1.5 max-w-[70%] text-[13px] leading-snug text-[#dbe2f1]">
+          <p className="mt-1.5 max-w-[70%] text-[13px] leading-snug text-white">
             Tell us what you need. Our experts will help you find the right solution.
           </p>
         </div>
@@ -298,7 +298,7 @@ export default function EnquiryForm({ defaultService = "", sourceBlogSlug = null
         )}
       </div>
 
-      <p className="px-4 py-2.5 text-center text-xs text-[#c9d2e6]">Trusted by Businesses Worldwide</p>
+      <p className="px-4 py-2.5 text-center text-xs text-white">Trusted by Businesses Worldwide</p>
     </div>
   );
 }

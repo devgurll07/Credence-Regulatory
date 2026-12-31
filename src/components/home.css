@@ -25,14 +25,9 @@
 /* The shared FAQ heading, matched to the other headings on this page */
 .cr-home h2.font-bold { font-size: clamp(1.9rem, 3.6vw, 3rem); font-weight: 500; line-height: 1.14; letter-spacing: -0.01em; }
 .cr-title + p { text-wrap: balance; }
-.cr-dark {
-  background:
-    radial-gradient(50rem 30rem at 85% 0%, rgba(30, 58, 128, 0.5), transparent 70%),
-    linear-gradient(180deg, #071029, #050b1e);
-  color: #c9d2e6;
-}
-.cr-dark .cr-title { color: #fff; }
-.cr-dark .cr-title span { color: var(--brand-light); }
+/* Colour panels: white text on the logo blue and purple */
+.cr-panel { background: radial-gradient(40rem 22rem at 100% 0%, rgba(250, 120, 181, 0.45), transparent 70%), linear-gradient(110deg, #2558d8, #7a2fd6); color: #fff; }
+.cr-tint { background: linear-gradient(180deg, #e9ecff, #f5f1ff); }
 
 /* The navbar button effect also runs when the whole card around the button is hovered */
 .cr-card .cr-nav-btn { min-height: 2.6rem; }
@@ -55,7 +50,7 @@
 .cr-theme :focus-visible { outline: 2px solid #8b3bea; outline-offset: 3px; }
 
 /* ---------- Numbers ---------- */
-.cr-numbers { border-radius: 1.25rem; overflow: hidden; box-shadow: 0 30px 60px -35px rgba(5, 11, 30, 0.8); }
+.cr-numbers { border-radius: 1.25rem; overflow: hidden; box-shadow: 0 30px 60px -35px rgba(74, 47, 200, 0.7); }
 .cr-number { font-family: var(--font-playfair); font-variant-numeric: lining-nums; line-height: 1; color: #fff; }
 
 /* ---------- Service cards with images ---------- */
@@ -69,9 +64,9 @@
   box-shadow: 0 0 0 1px rgba(11, 26, 62, 0.09), 0 18px 40px -30px rgba(11, 20, 48, 0.55);
   transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s ease;
 }
-.cr-card-img { position: relative; overflow: hidden; background: #071029; }
+.cr-card-img { position: relative; overflow: hidden; background: #dfe4ff; }
 .cr-card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
-.cr-card-name { padding: 0.85rem 1.5rem; font-size: 1.15rem; font-weight: 600; color: #fff; background: #0b1430; }
+.cr-card-name { padding: 1.35rem 1.5rem 0; font-size: 1.3rem; font-weight: 600; line-height: 1.25; color: #0b1430; }
 /* A route in the logo colours is drawn under the image, like the navbar links */
 .cr-card-img::after {
   content: "";
@@ -121,11 +116,11 @@
 }
 
 /* ---------- Page header with an image ---------- */
-.cr-banner { position: relative; isolation: isolate; overflow: hidden; background: #050b1e; color: #dbe2f1; }
+.cr-banner { position: relative; isolation: isolate; overflow: hidden; background: #dfe4ff; color: #33405f; }
 .cr-banner img { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; object-position: 100% 50%; }
-.cr-banner::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(5, 11, 30, 0.88) 0%, rgba(5, 11, 30, 0.6) 40%, transparent 62%); }
-.cr-banner h1 { font-family: var(--font-playfair); font-size: clamp(2.3rem, 4.6vw, 4rem); font-weight: 500; line-height: 1.1; letter-spacing: -0.015em; text-wrap: balance; color: #fff; }
-.cr-banner h1 span { color: #b9a4ff; }
+.cr-banner::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.55) 40%, transparent 60%); }
+.cr-banner h1 { font-family: var(--font-playfair); font-size: clamp(2.3rem, 4.6vw, 4rem); font-weight: 500; line-height: 1.1; letter-spacing: -0.015em; text-wrap: balance; color: #0b1430; }
+.cr-banner h1 span { color: #6a2cc4; }
 @media (max-width: 767px) {
   .cr-banner { padding-bottom: 60vw; }
   .cr-banner img { inset: auto 0 0; height: 68vw; object-position: 92% 50%; mask-image: linear-gradient(180deg, transparent, #000 25%); }
@@ -133,7 +128,7 @@
 }
 
 /* ---------- Closing call to action. The globe below it belongs to the footer ---------- */
-.cr-cta { background: #050b1e; color: #c9d2e6; }
+.cr-cta { background: #101a4d; color: #fff; }
 .cr-cta .cr-title { font-size: clamp(2.1rem, 4.6vw, 4rem); color: #fff; }
 
 /* ---------- Contact page: ways to reach us ---------- */

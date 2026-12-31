@@ -57,7 +57,7 @@ export default function Home() {
       <section className="bg-white">
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 sm:px-6 md:py-24 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
           <Reveal>
-            <VideoBox title="How We Work" src="/videos/How_We_Work.mp4" poster="/images/scenes/home/how-we-work.webp" />
+            <VideoBox title="How We Work" src="/videos/How_We_Work.mp4" poster="/images/light/home/how-we-work.webp" />
           </Reveal>
           <Reveal>
             <h2 className="cr-title">A Simple, Transparent Process</h2>

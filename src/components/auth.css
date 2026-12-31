@@ -1,0 +1,55 @@
+/* Styles for the login, sign up, password and account pages. Every class starts with "cr-auth". */
+
+.cr-auth {
+  display: grid;
+  place-items: center;
+  min-height: calc(100svh - 7rem);
+  padding: clamp(1rem, 4vw, 3.5rem) 1rem;
+  background:
+    radial-gradient(44rem 32rem at 100% 100%, rgba(250, 120, 181, 0.38), transparent 70%),
+    radial-gradient(48rem 34rem at 0% 0%, rgba(45, 104, 242, 0.24), transparent 70%),
+    linear-gradient(120deg, #f6f5ff, #e4e8ff);
+}
+.cr-auth-card {
+  display: grid;
+  width: 100%;
+  max-width: 30rem;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  background: #fff;
+  box-shadow: 0 40px 80px -40px rgba(52, 40, 150, 0.55);
+}
+.cr-auth-side { display: none; }
+.cr-auth-form { padding: clamp(1.5rem, 5vw, 3.25rem); }
+.cr-auth-title { font-family: var(--font-playfair); font-size: clamp(1.9rem, 4vw, 2.6rem); font-weight: 500; line-height: 1.12; letter-spacing: -0.01em; color: #0b1430; }
+
+@media (min-width: 1024px) {
+  .cr-auth-card[data-side] { grid-template-columns: 1fr 1fr; max-width: 70rem; }
+  .cr-auth-card[data-side] .cr-auth-side { position: relative; display: flex; flex-direction: column; min-height: 40rem; padding: 2.75rem 2.75rem 0; isolation: isolate; background: #d9defa; }
+}
+.cr-auth-side img { position: absolute; inset: auto 0 0; z-index: -1; width: 100%; height: 76%; object-fit: cover; object-position: 50% 100%; mask-image: linear-gradient(180deg, transparent, #000 22%); }
+
+/* ---------- Fields ---------- */
+.cr-auth-label { display: block; margin-bottom: 0.4rem; font-size: 0.9rem; font-weight: 600; color: #0b1430; }
+.cr-auth-field { position: relative; }
+.cr-auth-field > svg { position: absolute; left: 1rem; top: 50%; width: 1.15rem; height: 1.15rem; color: #6a2cc4; transform: translateY(-50%); pointer-events: none; }
+.cr-auth-input {
+  width: 100%;
+  min-height: 3.1rem;
+  padding: 0.7rem 1rem 0.7rem 2.9rem;
+  border: 1px solid rgba(11, 26, 62, 0.22);
+  border-radius: 0.8rem;
+  background: #fff;
+  color: #0b1430;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.cr-auth-input::placeholder { color: #66708c; }
+.cr-auth-input:focus { border-color: #8b3bea; outline: none; box-shadow: 0 0 0 4px rgba(139, 59, 234, 0.16); }
+.cr-auth-eye { position: absolute; right: 0.4rem; top: 50%; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 0.6rem; color: #56607c; transform: translateY(-50%); }
+.cr-auth-eye:hover { color: #6a2cc4; background: #f3efff; }
+.cr-auth-link { font-weight: 600; color: #6a2cc4; text-underline-offset: 3px; }
+.cr-auth-link:hover { text-decoration: underline; }
+.cr-auth-submit { width: 100%; background: linear-gradient(100deg, #2558d8, #7a2fd6); color: #fff; }
+.cr-auth-submit::before { background: #0b1430; }
+.cr-auth-submit:disabled { opacity: 0.65; }
+.cr-auth-note { border-radius: 0.8rem; padding: 0.75rem 1rem; font-size: 0.9rem; }

@@ -1,11 +1,10 @@
 /* Styles for the home page hero only. Every class starts with "cr-hero", so nothing here affects other sections. */
 
 .cr-hero {
-  --accent: #b9a4ff;
-  --base: #050b1e;
+  --accent: #6a2cc4;
   position: relative;
-  background: var(--base);
-  color: #fff;
+  background: #eceeff;
+  color: #0b1430;
 }
 
 .cr-hero-stage {
@@ -13,8 +12,10 @@
   overflow: hidden;
   isolation: isolate;
   background:
-    radial-gradient(60rem 42rem at 74% 42%, rgba(30, 58, 128, 0.42), transparent 70%),
-    linear-gradient(180deg, #071029 0%, var(--base) 55%, #040817 100%);
+    radial-gradient(46rem 34rem at 100% 100%, rgba(250, 120, 181, 0.4), transparent 70%),
+    radial-gradient(52rem 40rem at 78% 34%, rgba(139, 59, 234, 0.24), transparent 72%),
+    radial-gradient(48rem 30rem at 52% -6%, rgba(45, 104, 242, 0.26), transparent 70%),
+    linear-gradient(105deg, #ffffff 0%, #f4f3ff 42%, #d9e1ff 100%);
 }
 
 .cr-hero-canvas {
@@ -36,10 +37,27 @@
   z-index: -1;
   width: 100%;
   height: 100%;
-  mix-blend-mode: lighten;
   transition: opacity 0.9s ease;
 }
 .cr-hero[data-globe="on"] .cr-hero-poster { opacity: 0; }
+
+/* Day turns to dusk and then night behind the globe while the visitor scrolls
+   (desktop only, --scroll is set by HeroGlobe.js) */
+.cr-hero-night, .cr-hero-night::before { position: absolute; inset: 0; pointer-events: none; }
+.cr-hero-night {
+  z-index: -1;
+  opacity: clamp(0, (var(--scroll, 0) - 0.1) * 6.5, 1);
+  background:
+    radial-gradient(56rem 34rem at 100% 100%, rgba(250, 120, 181, 0.75), transparent 72%),
+    linear-gradient(115deg, #3f6df0 0%, #5a45dc 50%, #8b3bea 100%);
+}
+.cr-hero-night::before {
+  content: "";
+  opacity: clamp(0, (var(--scroll, 0) - 0.22) * 4.4, 1);
+  background:
+    radial-gradient(60rem 42rem at 60% 42%, rgba(30, 58, 128, 0.42), transparent 70%),
+    linear-gradient(180deg, #071029 0%, #050b1e 55%, #040817 100%);
+}
 
 /* Keeps the text readable when the globe moves behind it */
 .cr-hero-shade {
@@ -47,12 +65,12 @@
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: linear-gradient(90deg, rgba(5, 11, 30, 0.82) 0%, rgba(5, 11, 30, 0.45) 38%, transparent 58%);
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.5) 38%, transparent 56%);
   opacity: calc(1 - var(--scroll, 0) * 2.7);
 }
 
 .cr-hero-fade {
-  opacity: calc(1.2 - var(--scroll, 0) * 4);
+  opacity: calc(1.2 - var(--scroll, 0) * 6);
   transform: translateY(calc(var(--scroll, 0) * -7rem));
 }
 /* Keyboard users always see the link they are on */
@@ -81,7 +99,7 @@
   white-space: nowrap;
   transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease, background-color 0.45s ease;
 }
-.cr-hero-cta:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+.cr-hero-cta:focus-visible { outline: 2px solid #6a2cc4; outline-offset: 4px; }
 .cr-hero-cta:active { transform: scale(0.985); }
 
 .cr-hero-arrow {
@@ -127,8 +145,8 @@
 }
 
 .cr-hero-secondary {
-  color: #fff;
-  background: rgba(10, 20, 48, 0.55);
+  color: #0b1430;
+  background: rgba(255, 255, 255, 0.72);
   backdrop-filter: blur(10px);
 }
 .cr-hero-secondary .cr-hero-arrow { color: var(--accent); }
@@ -137,11 +155,11 @@
   content: "";
   position: absolute;
   inset: 0;
-  padding: 1px;
+  padding: 1.5px;
   border-radius: inherit;
   background: conic-gradient(
     from var(--cr-hero-turn),
-    rgba(255, 255, 255, 0.3) 0deg, #5b8bff 95deg, #a66bff 145deg, #fa8fc1 195deg, rgba(255, 255, 255, 0.3) 360deg
+    #a9b8f5 0deg, #2d68f2 95deg, #8b3bea 145deg, #fa78b5 195deg, #a9b8f5 360deg
   );
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
   pointer-events: none;
@@ -160,7 +178,7 @@
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 20px 48px -14px rgba(139, 59, 234, 1);
   }
   .cr-hero-primary:hover .cr-hero-sweep::before { transform: translateX(300%) skewX(-18deg); transition: transform 0.95s ease; }
-  .cr-hero-secondary:hover { background: rgba(18, 32, 72, 0.7); }
+  .cr-hero-secondary:hover { background: #fff; }
   .cr-hero-secondary:hover::before { animation: cr-hero-turn 2.4s linear infinite; }
 }
 @keyframes cr-hero-turn {
@@ -175,10 +193,12 @@
 
 /* ---------- End scene: message and sister companies ---------- */
 .cr-hero-end {
+  --accent: #cbbaff;
   position: relative;
-  padding: 3.5rem 1.25rem 7rem;
+  padding: 3.5rem 1.25rem 6rem;
   text-align: center;
-  background: linear-gradient(180deg, transparent, rgba(4, 8, 23, 0.9) 4rem);
+  color: #fff;
+  background: linear-gradient(135deg, #2558d8, #7a2fd6);
 }
 .cr-hero-link { display: none; }
 .cr-hero-companies { display: grid; gap: 2rem; margin-top: 1.5rem; }

@@ -30,7 +30,7 @@ export default function ServicesGrid() {
           <Link key={s.slug} href={`/services/${s.slug}`} className="cr-card">
             <span className="cr-card-img block aspect-[3/2]">
               <Image
-                src={`/images/scenes/home/${IMAGES[s.icon] || "business-setup"}.webp`}
+                src={`/images/light/home/${IMAGES[s.icon] || "business-setup"}.webp`}
                 alt=""
                 width={900}
                 height={600}

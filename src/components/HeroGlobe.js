@@ -86,6 +86,9 @@ export default function HeroGlobe() {
           small: window.matchMedia("(max-width: 1023px)").matches,
           getLayout,
           getProgress,
+          light: true,
+          routeWidth: 1.25,
+          sunDepth: 0.85,
           onReady: () => !gone && hero.setAttribute("data-globe", "on"),
           onLost: showPoster,
         });

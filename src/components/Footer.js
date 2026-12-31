@@ -29,7 +29,7 @@ export default function Footer() {
   return (
     <footer className="cr-foot cr-theme">
       <FooterGlobe>
-        <Image src="/images/scenes/home/cta-earth.webp" alt="" width={1920} height={494} sizes="100vw" />
+        <Image src="/images/light/home/cta-earth.webp" alt="" width={1920} height={494} sizes="100vw" />
       </FooterGlobe>
 
       <div className="cr-foot-body mx-auto grid max-w-[84rem] gap-x-10 gap-y-12 px-4 pb-32 sm:px-6 md:grid-cols-2 lg:grid-cols-[1.25fr_1.7fr_1fr]">

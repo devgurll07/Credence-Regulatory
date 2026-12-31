@@ -16,13 +16,13 @@ const goals = [
   {
     title: "Our Mission",
     text: "Make international expansion simple, compliant and stress-free.",
-    image: "/images/scenes/about/mission.webp",
+    image: "/images/light/about/mission.webp",
     alt: "Arrow in the centre of a gold and navy target",
   },
   {
     title: "Our Vision",
     text: "Be the most trusted regulatory partner for global businesses.",
-    image: "/images/scenes/about/vision.webp",
+    image: "/images/light/about/vision.webp",
     alt: "Telescope pointed at the Earth",
   },
 ];
@@ -31,25 +31,25 @@ const reasons = [
   {
     title: "Compliance First",
     text: "Every filing and document is checked against current legal requirements before submission.",
-    image: "/images/scenes/about/compliance-first.webp",
+    image: "/images/light/about/compliance-first.webp",
     alt: "Certificate, stamp and a shield with a check mark",
   },
   {
     title: "Transparent Process",
     text: "Clear timelines, a clear document list and regular updates on your case.",
-    image: "/images/scenes/about/transparent-process.webp",
+    image: "/images/light/about/transparent-process.webp",
     alt: "Checklist beside a magnifying glass",
   },
   {
     title: "Global Perspective",
     text: "We understand cross-border requirements and support clients from different countries.",
-    image: "/images/scenes/about/global-perspective.webp",
+    image: "/images/light/about/global-perspective.webp",
     alt: "Desk globe with a plane and flags",
   },
   {
     title: "Dedicated Support",
     text: "One point of contact, reachable on phone, email and WhatsApp.",
-    image: "/images/scenes/about/dedicated-support.webp",
+    image: "/images/light/about/dedicated-support.webp",
     alt: "Headset, chat bubble and phone",
   },
 ];
@@ -73,10 +73,10 @@ export default function AboutPage() {
     <main className="cr-home cr-theme">
       {/* HEADER */}
       <section className="cr-banner">
-        <Image src="/images/scenes/about/about-hero.webp" alt="" width={1920} height={820} sizes="100vw" priority />
+        <Image src="/images/light/about/about-hero.webp" alt="" width={1920} height={820} sizes="100vw" priority />
         <div className="mx-auto max-w-7xl px-4 pb-6 pt-14 sm:px-6 md:py-32 lg:py-40">
           <div className="max-w-xl lg:max-w-2xl">
-            <p className="font-medium text-[#b9a4ff]">About Credence Regulatory</p>
+            <p className="font-semibold text-[#6a2cc4]">About Credence Regulatory</p>
             <h1 className="mt-4">
               Your Trusted Partner for Cross-Border <span>Business Compliance</span>
             </h1>
@@ -110,7 +110,7 @@ export default function AboutPage() {
             </Reveal>
 
             <Reveal>
-              <VideoBox title="Who We Are" src="/videos/who-we-are.mp4" poster="/images/scenes/about/who-we-are-poster.webp" />
+              <VideoBox title="Who We Are" src="/videos/who-we-are.mp4" poster="/images/light/about/who-we-are-poster.webp" />
             </Reveal>
           </div>
 

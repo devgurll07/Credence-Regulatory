@@ -7,7 +7,7 @@ import Stars from "./Stars";
 function Card({ r }) {
   const initial = (r.name || "?").trim().charAt(0).toUpperCase();
   return (
-    <figure className="flex h-full flex-col rounded-2xl bg-white p-6 text-[#3b4562] ring-1 ring-[#b9a4ff]/30 transition duration-300 hover:ring-2 hover:ring-[#b9a4ff]">
+    <figure className="flex h-full flex-col rounded-2xl bg-white p-6 text-[#3b4562] ring-1 ring-[#8b3bea]/15 transition duration-300 hover:ring-2 hover:ring-[#8b3bea]/60">
       <Stars rating={r.rating || 5} className="text-lg" />
       <blockquote className="mt-3 flex-1 break-words leading-relaxed">
         &ldquo;{r.quote}&rdquo;
@@ -56,7 +56,7 @@ export default function ReviewsSlider({ reviews }) {
   }, [paused, showAll, reviews.length]);
 
   const arrow =
-    "cr-nav-btn cr-line-light h-11 w-11 !px-0 text-lg";
+    "cr-nav-btn cr-nav-line h-11 w-11 !px-0 text-lg";
 
   return (
     <div>
@@ -68,7 +68,7 @@ export default function ReviewsSlider({ reviews }) {
           {average && (
             <div className="mt-3 flex flex-wrap items-center gap-2 sm:gap-3">
               <Stars rating={Math.round(average * 2) / 2} className="text-xl sm:text-2xl" />
-              <span className="text-xl font-semibold text-white sm:text-2xl">{average.toFixed(1)} / 5</span>
+              <span className="text-xl font-semibold text-ink sm:text-2xl">{average.toFixed(1)} / 5</span>
               <span className="text-sm">
                 based on total review{rated.length > 1 ? "s" : ""}
               </span>
@@ -112,7 +112,7 @@ export default function ReviewsSlider({ reviews }) {
         <div className="mt-6 text-center sm:mt-8">
           <button
             onClick={() => setShowAll(!showAll)}
-            className="cr-nav-btn cr-btn-brand cr-btn-big"
+            className="cr-nav-btn cr-nav-solid cr-btn-big"
           >
             {showAll ? "Show Less" : "View All Reviews"}
           </button>
