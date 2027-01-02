@@ -228,7 +228,7 @@ export default function Hero() {
           </p>
 
           <div className="cr-hero-step mt-8 lg:mt-[clamp(1.5rem,5svh,3rem)]">
-            <p className="text-sm font-medium text-[#cbbaff]">Our sister companies</p>
+            <p className="text-sm font-medium text-[#cbbaff]">Our subsidiary companies</p>
             <svg className="cr-hero-link" viewBox="0 0 720 56" fill="none" aria-hidden="true">
               <path d="M150 50C270 2 450 2 570 50" pathLength="1" />
               <circle cx="150" cy="50" r="4" />

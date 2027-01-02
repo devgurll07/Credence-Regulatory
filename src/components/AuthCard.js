@@ -4,15 +4,16 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Mail, Phone, User } from "lucide-react";
-import { supabaseBrowser } from "../lib/supabaseClient";
+import { supabaseBrowser, isOffline, OFFLINE_TEXT } from "../lib/supabaseClient";
 import AuthShell from "./AuthShell";
 import { Field, PasswordField } from "./AuthFields";
 import CountryPicker, { findCountry } from "./CountryPicker";
 
 const OAUTH = process.env.NEXT_PUBLIC_ENABLE_OAUTH === "true";
 
-function friendly(msg = "") {
-  const m = msg.toLowerCase();
+function friendly(err) {
+  if (isOffline(err)) return OFFLINE_TEXT;
+  const m = (err?.message || "").toLowerCase();
   if (m.includes("invalid login")) return "Incorrect email or password.";
   if (m.includes("already registered") || m.includes("already been registered"))
     return "This email is already registered. Please log in.";
@@ -77,7 +78,7 @@ export default function AuthCard({ mode = "login" }) {
     try {
       if (mode === "login") {
         const { error } = await supabaseBrowser.auth.signInWithPassword({ email, password: f.password });
-        if (error) return setError(friendly(error.message));
+        if (error) return setError(friendly(error));
         router.replace("/");
         router.refresh();
       } else if (mode === "signup") {
@@ -94,7 +95,7 @@ export default function AuthCard({ mode = "login" }) {
             },
           },
         });
-        if (error) return setError(friendly(error.message));
+        if (error) return setError(friendly(error));
         if (data.user && data.user.identities && data.user.identities.length === 0) {
           return setError("This email is already registered. Please log in.");
         }
@@ -108,7 +109,7 @@ export default function AuthCard({ mode = "login" }) {
         const { error } = await supabaseBrowser.auth.resetPasswordForEmail(email, {
           redirectTo: `${window.location.origin}/reset-password`,
         });
-        if (error) return setError(friendly(error.message));
+        if (error) return setError(friendly(error));
         setInfo("If this email is registered, a reset link has been sent. Please check your inbox.");
       }
     } catch {
@@ -124,7 +125,7 @@ export default function AuthCard({ mode = "login" }) {
       provider,
       options: { redirectTo: window.location.origin },
     });
-    if (error) setError(friendly(error.message));
+    if (error) setError(friendly(error));
   }
 
   const [title, sub] = titles[mode];

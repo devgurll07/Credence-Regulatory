@@ -14,7 +14,7 @@ const company = [
   { href: "/contact", title: "Contact" },
 ];
 
-const sisters = [
+const subsidiaries = [
   { href: "https://www.deenislawchamber.com/", title: "Deenis Law Chamber" },
   { href: "https://www.jdntechindia.com/", title: "JDN Corporate Tech India LLP" },
 ];
@@ -74,9 +74,9 @@ export default function Footer() {
             </ul>
           </div>
           <div>
-            <h2 className="cr-foot-title">Sister companies</h2>
+            <h2 className="cr-foot-title">Subsidiary companies</h2>
             <ul className="mt-5 space-y-1.5 text-[15px]">
-              {sisters.map((l) => (
+              {subsidiaries.map((l) => (
                 <li key={l.href}>
                   <a href={l.href} target="_blank" rel="noopener noreferrer" className="cr-foot-link">{l.title}</a>
                 </li>

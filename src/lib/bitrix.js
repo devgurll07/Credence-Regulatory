@@ -9,6 +9,7 @@ export async function sendToBitrix(e) {
     const res = await fetch(url, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
+      signal: AbortSignal.timeout(10000), // never keeps the visitor waiting for longer
       body: JSON.stringify({
         fields: {
           TITLE: `Website enquiry: ${e.service}`,

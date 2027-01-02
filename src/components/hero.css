@@ -197,7 +197,7 @@
 .cr-hero-services a:hover { color: var(--accent); }
 .cr-hero-services a:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 
-/* ---------- End scene: message and sister companies ---------- */
+/* ---------- End scene: message and subsidiary companies ---------- */
 .cr-hero-end {
   --accent: #cbbaff;
   position: relative;

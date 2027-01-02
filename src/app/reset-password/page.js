@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { supabaseBrowser } from "../../lib/supabaseClient";
+import { supabaseBrowser, isOffline, OFFLINE_TEXT } from "../../lib/supabaseClient";
 import AuthShell from "../../components/AuthShell";
 import { PasswordField } from "../../components/AuthFields";
 
@@ -33,7 +33,7 @@ export default function ResetPassword() {
     setLoading(true);
     const { error } = await supabaseBrowser.auth.updateUser({ password: f.password });
     setLoading(false);
-    if (error) return setError("Could not update the password. Please request a new reset link.");
+    if (error) return setError(isOffline(error) ? OFFLINE_TEXT : "Could not update the password. Please request a new reset link.");
     setDone(true);
     setTimeout(() => router.replace("/"), 1500);
   }

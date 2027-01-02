@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { supabaseBrowser } from "../../../lib/supabaseClient";
+import { supabaseBrowser, isOffline, OFFLINE_TEXT } from "../../../lib/supabaseClient";
 
 export default function AdminLogin() {
   const router = useRouter();
@@ -16,7 +16,7 @@ export default function AdminLogin() {
     const { email, password } = Object.fromEntries(new FormData(e.target));
     const { error } = await supabaseBrowser.auth.signInWithPassword({ email, password });
     setLoading(false);
-    if (error) return setError("Invalid email or password.");
+    if (error) return setError(isOffline(error) ? OFFLINE_TEXT : "Invalid email or password.");
     router.push("/admin");
   }
 
